@@ -122,7 +122,12 @@ async def async_fetch_todo_items(
     accepts several targets and returns them keyed by entity id, which is
     then flattened since the matching doesn't care which list an item is on.
     """
-    if not entity_ids:
+    # While Home Assistant starts, the to-do integration or a list may not be
+    # there yet; the listener on the lists asks again once they are.
+    entity_ids = [
+        entity_id for entity_id in entity_ids if hass.states.get(entity_id) is not None
+    ]
+    if not entity_ids or not hass.services.has_service("todo", "get_items"):
         return []
     try:
         response = await hass.services.async_call(

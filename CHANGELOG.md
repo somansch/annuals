@@ -2,6 +2,11 @@
 
 All notable changes to this integration are documented here.
 
+## v3.6.1
+
+### Fixed
+- **No warning about the to-do lists while Home Assistant starts.** With to-do lists chosen in the settings, Annuals could ask for their items before Home Assistant had its to-do lists ready, and wrote "could not read to-do items" with an error trace into the log - seen under Home Assistant 2026.12. Nothing was lost, the items were read a moment later. Annuals now waits for the lists instead of asking too early. A chosen list that no longer exists is left out without a warning.
+
 ## v3.6.0
 
 ### Added
