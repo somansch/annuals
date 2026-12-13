@@ -1,0 +1,23 @@
+---
+title: "Timeline"
+description: "Begivenhederne som en vandret akse."
+---
+
+**Kortlayout** (Layout → Generelt) skifter hele kortet fra den klassiske liste med rækker til en **Timeline**: en kompakt vandret akse med et punkt pr. synlig begivenhed (størrelse og placering efter, hvor tæt den er på i dag), en overskriftssætning for den dag, der er nærmest eller senest, og en kontakt "Detaljer", der folder den fulde kronologiske liste ud. Praktisk til en smal kolonne i en visning med sektioner, hvor en fuld liste med rækker ikke kan være.
+
+![Timeline-layoutet, foldet sammen](../../../assets/docs/annuals-card-timeline-example-1.png)
+
+Et tryk på **Detaljer** folder den samme akse ud til den fulde kronologiske liste, fra den ældste til den fjerneste:
+
+![Timeline-layoutet med listen Detaljer foldet ud](../../../assets/docs/annuals-card-timeline-example-2.png)
+
+- **Overskrift** (Layout → Timeline): som standard viser overskriften én sætning pr. begivenhed, der deler den allernæste (eller seneste) dag, uden loft og uden at hente noget ind fra senere dage. **Maks. antal begivenheder pr. dag** begrænser, hvor mange overskriftslinjer en enkelt dag med sammenfaldende begivenheder bidrager med – alt ud over loftet for den dag får stadig sit eget punkt på aksen, bare uden en overskriftslinje. **Vis altid N kommende** viser altid mindst så mange overskriftslinjer i alt og henter om nødvendigt flere dage ind ud over den allernæste (hver stadig med loftet ovenfor). Begge er valgfrie; lad dem stå tomme for den oprindelige opførsel med én dag uden loft.
+- **Indstillinger** (Layout → Timeline): **Vis fuldt navn** viser hver begivenheds fulde navn (for- og efternavn) i stedet for kun fornavnet overalt, hvor layoutet bruger et navn – i overskriften, i et punkts værktøjstip og i listen, der kan foldes ud. **Vis helligdagssuffiks** tilføjer det importerede land (+ delregion) efter en helligdags navn, f.eks. "Pioneer Day (US-UT)". **Vis dato** tilføjer den korte kalenderdato i parentes allersidst, f.eks. "...er om 3 dage (6. aug.)" – udeladt på begivenhedens egen dag, da sætningen dér allerede slutter med "...er i dag". **Vis sted** / **Vis klokkeslæt** / **Vis beskrivelse** tilføjer hver især det sted, det tidsrum eller den beskrivelse, som en [indlejret ekstern kalenderbegivenhed](../card-settings/#eksterne-kalendere) har, i den samme parentes til sidst – se dér for detaljer; **Vis klokkeslæt** viser også en [engangsbegivenheds eget tidspunkt](../one-time/#et-tidspunkt-på-dagen). **Dato ved klik på nedtælling** (slået fra som standard) gør netop nedtællingen sidst i sætningen klikbar og skifter "...er om 2 dage" ud med "...er man. 3. aug. 2026" og tilbage igen – i overskriften, i et punkts værktøjstip og i den udfoldede liste, hver med sin egen tilstand. I modsætning til **Vis dato** virker denne også på begivenhedens egen dag, da "hvilken dag er 'i dag'?" er præcis det, du ville klikke for at finde ud af.
+- **„Mere”-knap** (Layout → Timeline): knappen i bunden ved siden af "Detaljer" udfører sin egen indstillelige handling – typisk handlingen Gå til, der peger på et betjeningspanel med det fulde listelayout – og er helt skjult, så længe den står på "Intet".
+- Fanen **Design** (Layout → Design) viser dette layouts egne elementer, og kun mens Timeline er det aktive kortlayout. **Overskrift**, **Værktøjstip**, **Liste (Detaljer)** og **Detaljer-/Mere-knap** får hver en farve og en skrifttype. **Akselinje** og **Skillelinje** får hver en tykkelse, en stil (ubrudt, stiplet eller prikket) og en farve – den anden for den lodrette linje, der markerer grænsen mellem tidligere og kommende begivenheder, og som kun tegnes, når tidligere begivenheder er synlige. Under dem styrer [Udform rækker efter begivenhedstype](../card-design/#rækkefarver) hver types punkt- og ikonfarve på aksen, i overskriften og i listen og erstatter den indbyggede standardpalet.
+
+Badgene for VIP, Important og [opgaver](../card-settings/#opgaver) får hver deres egen badgefarve til Timeline (Layout → Fremhævning), uafhængigt af listelayoutets, da de to layouts tegner dem forskelligt: her erstatter en VIP-stjerne selve punktet, mens et Important-udråbstegn sidder lige til venstre for det og en opgavenål lige til højre – mod et badge i hjørnet af rækkens ikon i listen. Kun det aktive layouts farvefelt vises, da hvert af dem farver præcis ét layout.
+
+Alt ovenfor – punktfarver pr. begivenhedstype, skrifttyper og farver for overskrift, værktøjstip og liste samt ikoner – kan tilpasses temaet lige så godt som det klassiske listelayout:
+
+![Timeline-layoutet med egne skrifttyper, farver og farver pr. begivenhedstype](/annuals/docs/annuals-card-timeline-example-3.gif)

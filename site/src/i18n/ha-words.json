@@ -1,0 +1,344 @@
+{
+  "en": {
+    "actions": {
+      "default": "Default",
+      "more-info": "More info",
+      "navigate": "Navigate",
+      "none": "Nothing",
+      "perform-action": "Perform action",
+      "toggle": "Toggle",
+      "url": "URL",
+      "assist": "Assist"
+    },
+    "settings": "Settings",
+    "devices_services": "Devices & services",
+    "add_integration": "Add integration",
+    "add_card": "Add card",
+    "navigation_path": "Navigation path",
+    "url_path": "URL path",
+    "action": "Action"
+  },
+  "cs": {
+    "actions": {
+      "default": "Výchozí",
+      "more-info": "Více informací",
+      "navigate": "Navigace",
+      "none": "Nic",
+      "perform-action": "Provést akci",
+      "toggle": "Přepínač",
+      "url": "URL",
+      "assist": "Assist"
+    },
+    "settings": "Nastavení",
+    "devices_services": "Zařízení a služby",
+    "add_integration": "Přidat integraci",
+    "add_card": "Přidat kartu",
+    "navigation_path": "Cesta stránky",
+    "url_path": "Cesta URL",
+    "action": "Akce"
+  },
+  "da": {
+    "actions": {
+      "default": "Standard",
+      "more-info": "Flere oplysninger",
+      "navigate": "Gå til",
+      "none": "Intet",
+      "perform-action": "Udfør handling",
+      "toggle": "Omskift",
+      "url": "Webadresse",
+      "assist": "Assist"
+    },
+    "settings": "Indstillinger",
+    "devices_services": "Enheder & tjenester",
+    "add_integration": "Tilføj integration",
+    "add_card": "Tilføj kort",
+    "navigation_path": "Navigationssti",
+    "url_path": "Webadresse",
+    "action": "Handling"
+  },
+  "de": {
+    "actions": {
+      "default": "Standard",
+      "more-info": "Detailansicht",
+      "navigate": "Navigieren",
+      "none": "Nichts",
+      "perform-action": "Aktion ausführen",
+      "toggle": "Umschalten",
+      "url": "URL",
+      "assist": "Assist"
+    },
+    "settings": "Einstellungen",
+    "devices_services": "Geräte & Dienste",
+    "add_integration": "Integration hinzufügen",
+    "add_card": "Karte hinzufügen",
+    "navigation_path": "Navigationspfad",
+    "url_path": "URL-Pfad",
+    "action": "Aktion"
+  },
+  "es": {
+    "actions": {
+      "default": "Predeterminado",
+      "more-info": "Más información",
+      "navigate": "Navegar",
+      "none": "Nada",
+      "perform-action": "Realizar una acción",
+      "toggle": "Alternar",
+      "url": "URL",
+      "assist": "Assist"
+    },
+    "settings": "Configuración",
+    "devices_services": "Dispositivos y servicios",
+    "add_integration": "Añadir integración",
+    "add_card": "Añadir tarjeta",
+    "navigation_path": "Ruta de navegación",
+    "url_path": "Ruta de la URL",
+    "action": "Acción"
+  },
+  "fr": {
+    "actions": {
+      "default": "Par défaut",
+      "more-info": "Plus d'infos",
+      "navigate": "Naviguer",
+      "none": "Ne rien faire",
+      "perform-action": "Effectuer une action",
+      "toggle": "Basculer",
+      "url": "URL",
+      "assist": "Assist"
+    },
+    "settings": "Paramètres",
+    "devices_services": "Appareils et services",
+    "add_integration": "Ajouter une intégration",
+    "add_card": "Ajouter une carte",
+    "navigation_path": "Chemin de navigation",
+    "url_path": "Chemin de l'URL",
+    "action": "Action"
+  },
+  "it": {
+    "actions": {
+      "default": "predefinito",
+      "more-info": "Ulteriori informazioni",
+      "navigate": "Vai a",
+      "none": "Niente",
+      "perform-action": "Esegui azione",
+      "toggle": "Commuta",
+      "url": "URL",
+      "assist": "Assist"
+    },
+    "settings": "Impostazioni",
+    "devices_services": "Dispositivi e servizi",
+    "add_integration": "Aggiungi integrazione",
+    "add_card": "Aggiungi scheda",
+    "navigation_path": "Percorso di navigazione",
+    "url_path": "Percorso URL",
+    "action": "Azione"
+  },
+  "lt": {
+    "actions": {
+      "default": "Numatytas",
+      "more-info": "Daugiau informacijos",
+      "navigate": "Naršyti",
+      "none": "Nieko",
+      "perform-action": "Atlikite veiksmą",
+      "toggle": "Perjungti",
+      "url": "Internetinis adresas",
+      "assist": "Assist"
+    },
+    "settings": "Nustatymai",
+    "devices_services": "Prietaisai ir paslaugos",
+    "add_integration": "Pridėti integraciją",
+    "add_card": "Pridėti kortelę",
+    "navigation_path": "Navigacijos kelias",
+    "url_path": "URL kelias",
+    "action": "Veiksmas"
+  },
+  "nb": {
+    "actions": {
+      "default": "Standard",
+      "more-info": "Mer info",
+      "navigate": "Navigere",
+      "none": "Ingenting",
+      "perform-action": "Utfør handling",
+      "toggle": "Veksle",
+      "url": "URL",
+      "assist": "Assist"
+    },
+    "settings": "Innstillinger",
+    "devices_services": "Enheter og tjenester",
+    "add_integration": "Legg til integrasjon",
+    "add_card": "Legg til kort",
+    "navigation_path": "Navigasjonsbane",
+    "url_path": "URL-bane",
+    "action": "Handling"
+  },
+  "nl": {
+    "actions": {
+      "default": "Standaard",
+      "more-info": "Meer informatie",
+      "navigate": "Navigeer",
+      "none": "Niets",
+      "perform-action": "Voer actie uit",
+      "toggle": "Omschakelen",
+      "url": "URL",
+      "assist": "Assist"
+    },
+    "settings": "Instellingen",
+    "devices_services": "Apparaten en diensten",
+    "add_integration": "Integratie toevoegen",
+    "add_card": "Kaart toevoegen",
+    "navigation_path": "Navigatiepad",
+    "url_path": "URL-pad",
+    "action": "Actie"
+  },
+  "pl": {
+    "actions": {
+      "default": "Domyślnie",
+      "more-info": "Więcej informacji",
+      "navigate": "Przejdź",
+      "none": "Nic",
+      "perform-action": "Wykonaj akcję",
+      "toggle": "Przełącz",
+      "url": "URL",
+      "assist": "Assist"
+    },
+    "settings": "Ustawienia",
+    "devices_services": "Urządzenia oraz usługi",
+    "add_integration": "Dodaj integrację",
+    "add_card": "Dodaj kartę",
+    "navigation_path": "Ścieżka",
+    "url_path": "Ścieżka adresu URL",
+    "action": "Akcja"
+  },
+  "pt-BR": {
+    "actions": {
+      "default": "Padrão",
+      "more-info": "Mais informações",
+      "navigate": "Navegar",
+      "none": "Nada",
+      "perform-action": "Executar ação",
+      "toggle": "Alternar",
+      "url": "URL",
+      "assist": "Assist"
+    },
+    "settings": "Configurações",
+    "devices_services": "Dispositivos e serviços",
+    "add_integration": "Adicionar integração",
+    "add_card": "Adicionar cartão",
+    "navigation_path": "Caminho de navegação",
+    "url_path": "Caminho de URL",
+    "action": "Ação"
+  },
+  "ru": {
+    "actions": {
+      "default": "По умолчанию",
+      "more-info": "Показать дополнительную информацию",
+      "navigate": "Перейти на страницу",
+      "none": "Ничего не делать",
+      "perform-action": "Выполнить действие",
+      "toggle": "Переключить",
+      "url": "Перейти по URL-адресу",
+      "assist": "Assist"
+    },
+    "settings": "Настройки",
+    "devices_services": "Устройства и службы",
+    "add_integration": "Добавить интеграцию",
+    "add_card": "Добавить карточку",
+    "navigation_path": "Путь навигации",
+    "url_path": "URL-адрес",
+    "action": "Действие"
+  },
+  "sk": {
+    "actions": {
+      "default": "Predvolený",
+      "more-info": "Viac informácií",
+      "navigate": "Navigovať",
+      "none": "Nič",
+      "perform-action": "Vykonať akciu",
+      "toggle": "Prepnúť",
+      "url": "URL",
+      "assist": "Assist"
+    },
+    "settings": "Nastavenia",
+    "devices_services": "Zariadenia a služby",
+    "add_integration": "Pridať integráciu",
+    "add_card": "Pridať kartu",
+    "navigation_path": "Navigačná cesta",
+    "url_path": "Cesta URL",
+    "action": "Akcia"
+  },
+  "sv": {
+    "actions": {
+      "default": "Standard",
+      "more-info": "Mer information",
+      "navigate": "Navigera",
+      "none": "Ingenting",
+      "perform-action": "Utför åtgärd",
+      "toggle": "Växla",
+      "url": "URL",
+      "assist": "Assist"
+    },
+    "settings": "Inställningar",
+    "devices_services": "Enheter och tjänster",
+    "add_integration": "Lägg till integration",
+    "add_card": "Lägg till kort",
+    "navigation_path": "Sökväg",
+    "url_path": "URL-sökväg",
+    "action": "Åtgärd"
+  },
+  "tr": {
+    "actions": {
+      "default": "Varsayılan",
+      "more-info": "Daha fazla bilgi",
+      "navigate": "Gezinme",
+      "none": "Hiçbir şey",
+      "perform-action": "Eylem gerçekleştir",
+      "toggle": "Geçiş",
+      "url": "URL",
+      "assist": "Assist"
+    },
+    "settings": "Ayarlar",
+    "devices_services": "Cihazlar ve hizmetler",
+    "add_integration": "Entegrasyon ekle",
+    "add_card": "Kart Ekle",
+    "navigation_path": "Gezinme yolu",
+    "url_path": "URL Yolu",
+    "action": "Eylem"
+  },
+  "zh-Hans": {
+    "actions": {
+      "default": "默认",
+      "more-info": "更多信息",
+      "navigate": "前往",
+      "none": "无",
+      "perform-action": "执行动作",
+      "toggle": "切换",
+      "url": "网址",
+      "assist": "Assist"
+    },
+    "settings": "设置",
+    "devices_services": "设备与服务",
+    "add_integration": "添加集成",
+    "add_card": "添加卡片",
+    "navigation_path": "导航路径",
+    "url_path": "网址路径",
+    "action": "动作"
+  },
+  "zh-Hant": {
+    "actions": {
+      "default": "預設",
+      "more-info": "更多資訊",
+      "navigate": "導航",
+      "none": "空白",
+      "perform-action": "執行操作",
+      "toggle": "開關",
+      "url": "網址",
+      "assist": "Assist"
+    },
+    "settings": "設定",
+    "devices_services": "裝置與服務",
+    "add_integration": "增加整合",
+    "add_card": "增加面板",
+    "navigation_path": "導航路徑",
+    "url_path": "網址路徑",
+    "action": "操作"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "title": "Annuals per Home Assistant",
+    "description": "Prova la scheda per la plancia dell'integrazione Annuals per Home Assistant: la scheda vera, alimentata dai compleanni, dalle festività e dagli appuntamenti di una famiglia inventata."
+  },
+  "nav": {
+    "label": "Sezioni",
+    "try": "Prova la scheda dal vivo",
+    "install": "Installazione",
+    "theme": "Passa dal tema chiaro a quello scuro",
+    "language": "Lingua di questa pagina",
+    "docs": "Documentazione"
+  },
+  "suggest": {
+    "text": "Questa pagina è disponibile anche in italiano.",
+    "go": "Cambia",
+    "close": "Chiudi"
+  },
+  "hero": {
+    "eyebrow": "Integrazione per Home Assistant",
+    "title_before": "Compleanni, festività e ogni altro giorno che conta, ",
+    "title_em": "sulla tua plancia",
+    "title_after": ".",
+    "lede": "Annuals conta i giorni che mancano a ogni data annuale e dice quale ricorrenza è – il 30° compleanno di Anna, non solo il compleanno di Anna. Con festività, promemoria e una scheda che si legge come elenco, agenda o timeline.",
+    "marketplace": "Apri nel Marketplace",
+    "reasons": [
+      [
+        "30°",
+        "Sapere quale ricorrenza è",
+        "Inserisci l'anno una volta sola e ogni evento dice quale occorrenza arriva. Le cifre tonde si contrassegnano da sole come importanti, e i familiari stretti possono essere contrassegnati come VIP."
+      ],
+      [
+        "11 tipi",
+        "Più dei compleanni",
+        "Anniversari, onomastici, anniversari della morte, animali, anniversari lavorativi, date tue secondo una regola come la seconda domenica di maggio, ed eventi unici che si eliminano da soli."
+      ],
+      [
+        "250+",
+        "Le festività di un paese in pochi clic",
+        "Festività pubbliche e bancarie e vacanze scolastiche di oltre 250 paesi e territori, scelte una per una, e i giorni in cui una borsa è chiusa, da New York a Tokyo."
+      ],
+      [
+        "CSV · ICS",
+        "Porta con te il tuo elenco",
+        "Importa un'intera lista di contatti da un file CSV, un calendario ICS o una vCard, ed esportala di nuovo come backup."
+      ],
+      [
+        "7 · 1 · 0",
+        "Avvisato in tempo",
+        "Un blueprint ti avvisa una settimana prima, il giorno prima e il giorno stesso: sul telefono, su un altoparlante o come attività in una lista. Senza YAML."
+      ],
+      [
+        "Niente YAML",
+        "Una scheda, molte letture",
+        "Un elenco, un'agenda, una timeline o una sola riga, con i tuoi calendari e le tue attività accanto agli eventi. Ogni colore, carattere e colonna si imposta nell'editor visivo."
+      ]
+    ]
+  },
+  "playground": {
+    "eyebrow": "Area di prova",
+    "title": "Cambiala. Riempi il calendario. Guarda come lo segue.",
+    "text": "A sinistra c'è l'editor visivo della scheda, con tutte le sue opzioni – senza YAML e senza card-mod. La seconda scheda è la famiglia: di chi è la giornata oggi e cosa conosce Annuals – persone, festività, giorni di borsa ed eventi unici.",
+    "tab_editor": "Editor della scheda",
+    "tab_station": "Famiglia",
+    "format": "Inizia con",
+    "editor_hint": "Questo è l'editor della scheda, così come lo mostra Home Assistant. La famiglia ha una lista di attività e un calendario di famiglia da scegliere in Impostazioni → Eventi.",
+    "wrong": "Cosa sta succedendo",
+    "sources": "Cosa conosce Annuals",
+    "ha_language": "Lingua di Home Assistant",
+    "tip": "Fai clic sulla puntina di un'icona per completarne l'attività. Con la navigazione calendario attiva, sfoglia i mesi.",
+    "yaml_head": "Cosa salva la plancia",
+    "reset": "Ripristina",
+    "copy": "Copia",
+    "yaml_note": "Solo ciò che hai cambiato. Tutto il resto segue i valori predefiniti della scheda, così una versione successiva può migliorarli.",
+    "note": "La scheda in questa pagina è il file fornito con l'integrazione. Le persone, le loro date, le attività e gli appuntamenti che ci sono dietro sono inventati. Le festività sono vere: appartengono al paese associato alla lingua scelta e vengono dalla libreria usata da Annuals. I pulsanti che aggiungono, modificano ed eliminano gli eventi dalla scheda richiedono Home Assistant e qui non sono mostrati."
+  },
+  "scenarios": {
+    "birthday": [
+      "Un compleanno oggi",
+      "{name} compie 30 anni oggi: un evento VIP, un traguardo importante, e un regalo ancora nella lista di attività."
+    ],
+    "ordinary": [
+      "Un giorno qualunque",
+      "Oggi niente. Il prossimo evento è tra qualche giorno."
+    ],
+    "quiet": [
+      "Ancora nulla di inserito",
+      "Annuals non ha eventi. La scheda lo dice, con parole che puoi cambiare."
+    ]
+  },
+  "install": {
+    "eyebrow": "Installazione",
+    "title": "Quattro passi fino alla scheda.",
+    "steps": [
+      [
+        "Installa l'integrazione",
+        "Tramite il Marketplace (HACS), dove si trova nell'elenco predefinito, oppure a mano."
+      ],
+      [
+        "Aggiungi l'integrazione",
+        "{settings} → {devices_services} → {add_integration}: cerca Annuals. Questo crea le Impostazioni di Annuals e i calendari; non c'è nulla da compilare."
+      ],
+      [
+        "Aggiungi i tuoi eventi",
+        "Nella pagina dell'integrazione, aggiungi un evento: un nome, un tipo e un giorno. Oppure importa un file CSV, un calendario ICS, una vCard o le festività di un paese."
+      ],
+      [
+        "Metti la scheda su una plancia",
+        "{add_card} → Annuals. Tutto ciò che vedi in questa pagina si imposta nel suo editor visivo."
+      ]
+    ],
+    "docs": "Leggi la documentazione"
+  },
+  "foot": {
+    "unofficial": "Non ufficiale.",
+    "disclaimer": "Le date delle festività e dei giorni di borsa arrivano dalla libreria open source holidays così come sono; possono essere incomplete o errate. Annuals non è affiliato a Home Assistant né ad alcuna delle borse che elenca.",
+    "simulated": "La famiglia in questa pagina è inventata: le persone, le loro date, le attività e gli appuntamenti sono di fantasia. Nessun dato lascia il tuo browser.",
+    "more": "Altre integrazioni:",
+    "more_text": "Dai un'occhiata a {hub} per scoprire le mie altre integrazioni.",
+    "thanks": "Se una delle mie integrazioni ti è stata utile, un caffè o una birra mi farebbe piacere.",
+    "coffee": "Buy me a ☕/🍺"
+  },
+  "client": {
+    "copied": "Copiato"
+  },
+  "docs": {
+    "groups": {
+      "start": "Per iniziare",
+      "features": "Funzioni",
+      "entities": "Entità",
+      "automations": "Automazioni",
+      "card": "Scheda per la plancia",
+      "help": "Aiuto"
+    },
+    "menu": "Documentazione",
+    "on_this_page": "In questa pagina",
+    "prev": "Precedente",
+    "next": "Successiva"
+  },
+  "sources": {
+    "people": "Le persone e i loro giorni",
+    "holidays": "Festività",
+    "market": "Giorni di borsa",
+    "one_time": "Eventi unici"
+  }
+}

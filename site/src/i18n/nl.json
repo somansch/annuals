@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "title": "Annuals voor Home Assistant",
+    "description": "Probeer de dashboardkaart van de integratie Annuals voor Home Assistant uit: de echte kaart, gevoed met de verjaardagen, feestdagen en afspraken van een verzonnen huishouden."
+  },
+  "nav": {
+    "label": "Onderdelen",
+    "try": "Probeer de kaart live",
+    "install": "Installatie",
+    "theme": "Wisselen tussen licht en donker",
+    "language": "Taal van deze pagina",
+    "docs": "Documentatie"
+  },
+  "suggest": {
+    "text": "Deze pagina is er ook in het Nederlands.",
+    "go": "Wisselen",
+    "close": "Sluiten"
+  },
+  "hero": {
+    "eyebrow": "Integratie voor Home Assistant",
+    "title_before": "Verjaardagen, feestdagen en elke andere dag die telt, ",
+    "title_em": "op je dashboard",
+    "title_after": ".",
+    "lede": "Annuals telt de dagen tot elke jaarlijkse datum en zegt de hoeveelste het is – Anna's 30e verjaardag, niet alleen Anna's verjaardag. Met feestdagen, herinneringen en een kaart die je leest als lijst, agenda of tijdlijn.",
+    "marketplace": "Openen in de Marketplace",
+    "reasons": [
+      [
+        "30e",
+        "Weten de hoeveelste het is",
+        "Voer het jaar één keer in en elk evenement zegt de hoeveelste keer eraan komt. Ronde getallen markeren zichzelf als belangrijk, en naaste familie kun je als VIP markeren."
+      ],
+      [
+        "11 types",
+        "Meer dan verjaardagen",
+        "Jaardagen, naamdagen, sterfdagen, huisdieren, werkjubilea, eigen datums volgens een regel zoals de tweede zondag van mei, en eenmalige evenementen die zichzelf opruimen."
+      ],
+      [
+        "250+",
+        "De feestdagen van een land in een paar klikken",
+        "Officiële feestdagen, bankfeestdagen en schoolvakanties van meer dan 250 landen en gebieden, stuk voor stuk te kiezen, en de dagen waarop een beurs gesloten is, van New York tot Tokio."
+      ],
+      [
+        "CSV · ICS",
+        "Neem je lijst mee",
+        "Importeer een hele contactlijst uit een CSV-bestand, een ICS-kalender of een vCard, en exporteer haar weer als back-up."
+      ],
+      [
+        "7 · 1 · 0",
+        "Op tijd herinnerd",
+        "Een blueprint herinnert je een week van tevoren, de dag ervoor en op de dag zelf: op je telefoon, via een speaker of als taak. Geen YAML."
+      ],
+      [
+        "Geen YAML",
+        "Eén kaart, veel weergaven",
+        "Een lijst, een agenda, een tijdlijn of één regel, met je eigen kalenders en taken naast de evenementen. Elke kleur, elk lettertype en elke kolom stel je in de visuele editor in."
+      ]
+    ]
+  },
+  "playground": {
+    "eyebrow": "Uitproberen",
+    "title": "Verander hem. Vul de kalender. Kijk hoe hij volgt.",
+    "text": "Links staat de eigen visuele editor van de kaart, met elke optie die hij heeft – zonder YAML en zonder card-mod. Het tweede tabblad is het huishouden: wiens dag het vandaag is en wat Annuals kent – mensen, feestdagen, beursdagen en eenmalige evenementen.",
+    "tab_editor": "Kaarteditor",
+    "tab_station": "Huishouden",
+    "format": "Beginnen met",
+    "editor_hint": "Dit is de eigen editor van de kaart, zoals Home Assistant hem toont. Het huishouden heeft een takenlijst en een familiekalender, te kiezen onder Instellingen → Evenementen.",
+    "wrong": "Wat er aan de hand is",
+    "sources": "Wat Annuals kent",
+    "ha_language": "Taal van Home Assistant",
+    "tip": "Klik op de pin bij een icoon om de taak af te vinken. Met de kalendernavigatie aan blader je door de maanden.",
+    "yaml_head": "Wat het dashboard opslaat",
+    "reset": "Herstellen",
+    "copy": "Kopiëren",
+    "yaml_note": "Alleen wat je hebt gewijzigd. Al het andere volgt de standaardwaarden van de kaart, zodat een latere versie ze kan verbeteren.",
+    "note": "De kaart op deze pagina is het bestand dat de integratie meelevert. De mensen, hun datums, de taken en de afspraken erachter zijn verzonnen. De feestdagen zijn echt: ze horen bij het land dat bij de gekozen taal past en komen uit de bibliotheek die Annuals gebruikt. De knoppen waarmee je vanaf de kaart evenementen toevoegt, bewerkt en verwijdert, hebben Home Assistant nodig en worden hier niet getoond."
+  },
+  "scenarios": {
+    "birthday": [
+      "Vandaag een verjaardag",
+      "{name} wordt vandaag 30: VIP, een belangrijke mijlpaal, en een cadeau dat nog op de takenlijst staat."
+    ],
+    "ordinary": [
+      "Een gewone dag",
+      "Vandaag niets. Het volgende evenement is over een paar dagen."
+    ],
+    "quiet": [
+      "Nog niets ingevoerd",
+      "Annuals heeft geen evenementen. De kaart zegt dat, met een tekst die je kunt wijzigen."
+    ]
+  },
+  "install": {
+    "eyebrow": "Installeren",
+    "title": "Vier stappen naar de kaart.",
+    "steps": [
+      [
+        "Installeer de integratie",
+        "Via de Marketplace (HACS), waar ze in de standaardlijst staat, of met de hand."
+      ],
+      [
+        "Voeg de integratie toe",
+        "{settings} → {devices_services} → {add_integration}: zoek naar Annuals. Dit maakt de Annuals-instellingen en de kalenders aan; je hoeft niets in te vullen."
+      ],
+      [
+        "Voeg je evenementen toe",
+        "Voeg op de pagina van de integratie een evenement toe: een naam, een type en een dag. Of importeer een CSV-bestand, een ICS-kalender, een vCard of de feestdagen van een land."
+      ],
+      [
+        "Zet de kaart op een dashboard",
+        "{add_card} → Annuals. Alles op deze pagina stel je in de visuele editor van de kaart in."
+      ]
+    ],
+    "docs": "Lees de documentatie"
+  },
+  "foot": {
+    "unofficial": "Onofficieel.",
+    "disclaimer": "Feestdagen en beursdagen komen uit de opensourcebibliotheek holidays, zoals ze zijn; ze kunnen onvolledig of onjuist zijn. Annuals is niet verbonden met Home Assistant of met een van de vermelde beurzen.",
+    "simulated": "Het huishouden op deze pagina is verzonnen: de mensen, hun datums, de taken en de afspraken zijn bedacht. Er verlaten geen gegevens je browser.",
+    "more": "Meer integraties:",
+    "more_text": "Kijk op {hub} om mijn andere integraties te ontdekken.",
+    "thanks": "Als een van mijn integraties je heeft geholpen, ben ik blij met een kop koffie of een biertje.",
+    "coffee": "Buy me a ☕/🍺"
+  },
+  "client": {
+    "copied": "Gekopieerd"
+  },
+  "docs": {
+    "groups": {
+      "start": "Aan de slag",
+      "features": "Functies",
+      "entities": "Entiteiten",
+      "automations": "Automatiseringen",
+      "card": "Dashboardkaart",
+      "help": "Hulp"
+    },
+    "menu": "Documentatie",
+    "on_this_page": "Op deze pagina",
+    "prev": "Vorige",
+    "next": "Volgende"
+  },
+  "sources": {
+    "people": "Mensen en hun dagen",
+    "holidays": "Feestdagen",
+    "market": "Beursdagen",
+    "one_time": "Eenmalige evenementen"
+  }
+}

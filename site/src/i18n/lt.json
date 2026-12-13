@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "title": "Annuals, skirta Home Assistant",
+    "description": "Išbandykite Home Assistant integracijos Annuals prietaisų skydelio kortelę: tikrą kortelę, kuriai gimtadienius, šventes ir susitikimus teikia išgalvotas namų ūkis."
+  },
+  "nav": {
+    "label": "Skyriai",
+    "try": "Išbandyti kortelę gyvai",
+    "install": "Diegimas",
+    "theme": "Perjungti šviesų ir tamsų režimą",
+    "language": "Šio puslapio kalba",
+    "docs": "Dokumentacija"
+  },
+  "suggest": {
+    "text": "Šis puslapis yra ir lietuvių kalba.",
+    "go": "Perjungti",
+    "close": "Uždaryti"
+  },
+  "hero": {
+    "eyebrow": "Home Assistant integracija",
+    "title_before": "Gimtadieniai, šventės ir visos kitos svarbios dienos ",
+    "title_em": "jūsų prietaisų skydelyje",
+    "title_after": ".",
+    "lede": "Annuals skaičiuoja dienas iki kiekvienos kasmetinės datos ir pasako, kelinta ji – 30-asis Annos gimtadienis, o ne tiesiog Annos gimtadienis. Su valstybinėmis šventėmis, priminimais ir kortele, kuri skaitoma kaip sąrašas, darbotvarkė arba laiko juosta.",
+    "marketplace": "Atidaryti Marketplace",
+    "reasons": [
+      [
+        "30-asis",
+        "Žinokite, kelintas jis",
+        "Metus įveskite vieną kartą, ir kiekvienas įvykis pasakys, kelintas kartas bus kitas. Apvalūs skaičiai patys pažymimi kaip svarbūs, o artimą šeimą galima pažymėti kaip VIP."
+      ],
+      [
+        "11 tipų",
+        "Ne tik gimtadieniai",
+        "Sukaktys, vardadieniai, atminimo dienos, augintiniai, darbo sukaktys, jūsų pačių datos pagal taisyklę, pavyzdžiui, antrasis gegužės sekmadienis, ir vienkartiniai įvykiai, kurie paskui patys pasišalina."
+      ],
+      [
+        "250+",
+        "Šalies šventės keliais spustelėjimais",
+        "Daugiau nei 250 šalių ir teritorijų valstybinės šventės, bankų šventės ir mokyklų atostogos, pasirenkamos po vieną, ir dienos, kai birža uždaryta, nuo Niujorko iki Tokijo."
+      ],
+      [
+        "CSV · ICS",
+        "Atsineškite savo sąrašą",
+        "Importuokite visą kontaktų sąrašą iš CSV failo, ICS kalendoriaus arba vCard ir vėl eksportuokite jį kaip atsarginę kopiją."
+      ],
+      [
+        "7 · 1 · 0",
+        "Priminta laiku",
+        "Brėžinys primena prieš savaitę, išvakarėse ir pačią dieną: telefone, per garsiakalbį arba kaip užduotis. Be YAML."
+      ],
+      [
+        "Be YAML",
+        "Viena kortelė, daug vaizdų",
+        "Sąrašas, darbotvarkė, laiko juosta arba viena eilutė, šalia įvykių – jūsų pačių kalendoriai ir užduotys. Kiekviena spalva, šriftas ir stulpelis nustatomi vizualiajame redaktoriuje."
+      ]
+    ]
+  },
+  "playground": {
+    "eyebrow": "Bandymų aikštelė",
+    "title": "Keiskite ją. Pildykite kalendorių. Stebėkite, kaip ji seka.",
+    "text": "Kairėje yra pačios kortelės vizualusis redaktorius su visomis jos parinktimis – be YAML ir be card-mod. Antrasis skirtukas yra namų ūkis: kieno diena šiandien ir ką Annuals žino – žmones, šventes, biržų dienas ir vienkartinius įvykius.",
+    "tab_editor": "Kortelės redaktorius",
+    "tab_station": "Namų ūkis",
+    "format": "Pradėti nuo",
+    "editor_hint": "Tai pačios kortelės redaktorius, toks, kokį jį rodo Home Assistant. Namų ūkis turi užduočių sąrašą ir šeimos kalendorių, kuriuos galima pasirinkti skiltyje Nustatymai → Įvykiai.",
+    "wrong": "Kas vyksta",
+    "sources": "Ką Annuals žino",
+    "ha_language": "Home Assistant kalba",
+    "tip": "Spustelėkite smeigtuką ant piktogramos, kad pažymėtumėte jos užduotį kaip atliktą. Įjungę kalendoriaus naršymą, verskite mėnesius.",
+    "yaml_head": "Ką išsaugo prietaisų skydelis",
+    "reset": "Atkurti",
+    "copy": "Kopijuoti",
+    "yaml_note": "Tik tai, ką pakeitėte. Visa kita atitinka kortelės numatytąsias reikšmes, todėl vėlesnė versija gali jas patobulinti.",
+    "note": "Šio puslapio kortelė yra tas pats failas, kurį pateikia integracija. Žmonės, jų datos, užduotys ir susitikimai už jos yra išgalvoti. Šventės tikros: jos priklauso šaliai, atitinkančiai pasirinktą kalbą, ir gaunamos iš bibliotekos, kurią naudoja Annuals. Mygtukams, kuriais įvykiai pridedami, redaguojami ir ištrinami iš kortelės, reikia Home Assistant, todėl čia jie nerodomi."
+  },
+  "scenarios": {
+    "birthday": [
+      "Šiandien gimtadienis",
+      "{name} šiandien švenčia 30-metį: VIP, svarbus jubiliejus, o dovana vis dar užduočių sąraše."
+    ],
+    "ordinary": [
+      "Įprasta diena",
+      "Šiandien nieko nėra. Kitas įvykis – po kelių dienų."
+    ],
+    "quiet": [
+      "Dar nieko neįvesta",
+      "Annuals neturi įvykių. Kortelė tai pasako žodžiais, kuriuos galite pakeisti."
+    ]
+  },
+  "install": {
+    "eyebrow": "Diegimas",
+    "title": "Keturi žingsniai iki kortelės.",
+    "steps": [
+      [
+        "Įdiekite integraciją",
+        "Per Marketplace (HACS), kur ji yra numatytajame sąraše, arba rankiniu būdu."
+      ],
+      [
+        "Pridėkite integraciją",
+        "{settings} → {devices_services} → {add_integration}: suraskite Annuals. Taip sukuriami „Annuals nustatymai“ ir kalendoriai; pildyti nieko nereikia."
+      ],
+      [
+        "Pridėkite savo įvykius",
+        "Integracijos puslapyje pridėkite įvykį: vardą, tipą ir dieną. Arba importuokite CSV failą, ICS kalendorių, vCard ar šalies valstybines šventes."
+      ],
+      [
+        "Įdėkite kortelę į prietaisų skydelį",
+        "{add_card} → Annuals. Viskas, kas yra šiame puslapyje, nustatoma jos vizualiajame redaktoriuje."
+      ]
+    ],
+    "docs": "Skaityti dokumentaciją"
+  },
+  "foot": {
+    "unofficial": "Neoficialu.",
+    "disclaimer": "Švenčių ir biržų datos gaunamos iš atvirojo kodo bibliotekos holidays tokios, kokios yra; jos gali būti neišsamios arba klaidingos. Annuals nėra susijusi nei su Home Assistant, nei su jokia joje išvardyta birža.",
+    "simulated": "Šio puslapio namų ūkis yra išgalvotas: žmonės, jų datos, užduotys ir susitikimai sugalvoti. Jokie duomenys nepalieka jūsų naršyklės.",
+    "more": "Daugiau integracijų:",
+    "more_text": "Užsukite į {hub} ir susipažinkite su kitomis mano integracijomis.",
+    "thanks": "Jei kuri nors mano integracija jums padėjo, džiaugčiausi kava ar alumi.",
+    "coffee": "Buy me a ☕/🍺"
+  },
+  "client": {
+    "copied": "Nukopijuota"
+  },
+  "docs": {
+    "groups": {
+      "start": "Pradžia",
+      "features": "Funkcijos",
+      "entities": "Subjektai",
+      "automations": "Automatizavimai",
+      "card": "Prietaisų skydelio kortelė",
+      "help": "Pagalba"
+    },
+    "menu": "Dokumentacija",
+    "on_this_page": "Šiame puslapyje",
+    "prev": "Ankstesnis",
+    "next": "Kitas"
+  },
+  "sources": {
+    "people": "Žmonės ir jų dienos",
+    "holidays": "Valstybinės šventės",
+    "market": "Biržų dienos",
+    "one_time": "Vienkartiniai įvykiai"
+  }
+}

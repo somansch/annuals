@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "title": "Home Assistant için Annuals",
+    "description": "Home Assistant için Annuals entegrasyonunun kontrol paneli kartını deneyin: gerçek kart, uydurma bir hanenin doğum günleri, tatilleri ve randevularıyla beslenir."
+  },
+  "nav": {
+    "label": "Bölümler",
+    "try": "Kartı canlı deneyin",
+    "install": "Kurulum",
+    "theme": "Açık ve koyu arasında geçiş yap",
+    "language": "Bu sayfanın dili",
+    "docs": "Belgeler"
+  },
+  "suggest": {
+    "text": "Bu sayfa Türkçe olarak da mevcut.",
+    "go": "Geç",
+    "close": "Kapat"
+  },
+  "hero": {
+    "eyebrow": "Home Assistant entegrasyonu",
+    "title_before": "Doğum günleri, tatiller ve önemli olan diğer tüm günler, ",
+    "title_em": "kontrol panelinizde",
+    "title_after": ".",
+    "lede": "Annuals her yıllık tarihe kaç gün kaldığını sayar ve bunun kaçıncısı olduğunu söyler – yalnızca Anna'nın doğum günü değil, 30. doğum günü. Resmi tatiller, hatırlatmalar ve liste, ajanda veya zaman çizelgesi olarak okunan bir kartla.",
+    "marketplace": "Marketplace'te aç",
+    "reasons": [
+      [
+        "30.",
+        "Kaçıncısı olduğunu bilin",
+        "Yılı bir kez girin; her etkinlik sırada kaçıncısının olduğunu söyler. Yuvarlak sayılar kendilerini önemli olarak işaretler, yakın aile ise VIP olarak işaretlenebilir."
+      ],
+      [
+        "11 tür",
+        "Doğum günlerinden fazlası",
+        "Yıl dönümleri, isim günleri, ölüm yıl dönümleri, evcil hayvanlar, iş yıl dönümleri, mayısın ikinci pazarı gibi bir kurala bağlı kendi tarihleriniz ve geçtikten sonra kendini silen tek seferlik etkinlikler."
+      ],
+      [
+        "250+",
+        "Birkaç tıklamayla bir ülkenin tatilleri",
+        "250'den fazla ülke ve bölgenin resmi, banka ve okul tatilleri, tek tek seçilerek; ayrıca New York'tan Tokyo'ya bir borsanın kapalı olduğu günler."
+      ],
+      [
+        "CSV · ICS",
+        "Listenizi yanınızda getirin",
+        "Bir CSV dosyasından, ICS takviminden veya vCard'dan bütün bir kişi listesini içe aktarın ve yedek olarak yeniden dışa aktarın."
+      ],
+      [
+        "7 · 1 · 0",
+        "Zamanında hatırlatılır",
+        "Bir taslak size bir hafta önce, bir gün önce ve o gün hatırlatır: telefonunuzda, bir hoparlörde veya yapılacak öğesi olarak. YAML yok."
+      ],
+      [
+        "YAML yok",
+        "Tek kart, birçok görünüm",
+        "Bir liste, bir ajanda, bir zaman çizelgesi veya tek bir satır; etkinliklerin yanında kendi takvimleriniz ve yapılacaklarınızla. Her renk, yazı tipi ve sütun görsel düzenleyicide ayarlanır."
+      ]
+    ]
+  },
+  "playground": {
+    "eyebrow": "Deneme alanı",
+    "title": "Değiştirin. Takvimi doldurun. Kartın izlediğini görün.",
+    "text": "Solda kartın kendi görsel düzenleyicisi var, sahip olduğu her seçenekle – YAML ve card-mod olmadan. İkinci sekme hanedir: bugün kimin günü olduğu ve Annuals'ın neleri bildiği – kişiler, tatiller, borsa günleri ve tek seferlik etkinlikler.",
+    "tab_editor": "Kart düzenleyicisi",
+    "tab_station": "Hane",
+    "format": "Şununla başla",
+    "editor_hint": "Bu, kartın kendi düzenleyicisidir, Home Assistant'ın gösterdiği gibi. Hanenin, Ayarlar → Etkinlikler altında seçilebilecek bir yapılacaklar listesi ve bir aile takvimi var.",
+    "wrong": "Neler oluyor",
+    "sources": "Annuals'ın bildikleri",
+    "ha_language": "Home Assistant'ın dili",
+    "tip": "Yapılacak öğesini tamamlamak için bir simgenin üzerindeki raptiyeye tıklayın. Takvim gezinmesi açıkken aylar arasında gezinin.",
+    "yaml_head": "Kontrol panelinin sakladığı",
+    "reset": "Sıfırla",
+    "copy": "Kopyala",
+    "yaml_note": "Yalnızca değiştirdikleriniz. Geri kalan her şey kartın varsayılanlarını izler; böylece sonraki bir sürüm onları iyileştirebilir.",
+    "note": "Bu sayfadaki kart, entegrasyonla birlikte gelen dosyadır. Arkasındaki kişiler, tarihleri, yapılacaklar ve randevular uydurmadır. Tatiller gerçektir: seçilen dile karşılık gelen ülkeye aittir ve Annuals'ın kullandığı kütüphaneden gelir. Karttan etkinlik ekleyen, düzenleyen ve silen düğmeler Home Assistant gerektirir ve burada gösterilmez."
+  },
+  "scenarios": {
+    "birthday": [
+      "Bugün bir doğum günü",
+      "{name} bugün 30 yaşına giriyor: bir VIP, önemli bir dönüm noktası ve yapılacaklar listesinde hâlâ bekleyen bir hediye."
+    ],
+    "ordinary": [
+      "Sıradan bir gün",
+      "Bugün bir şey yok. Sonraki etkinliğe birkaç gün var."
+    ],
+    "quiet": [
+      "Henüz hiçbir şey girilmedi",
+      "Annuals'ta etkinlik yok. Kart bunu, değiştirebileceğiniz sözlerle söyler."
+    ]
+  },
+  "install": {
+    "eyebrow": "Kurulum",
+    "title": "Karta dört adım.",
+    "steps": [
+      [
+        "Entegrasyonu kurun",
+        "Varsayılan listede yer aldığı Marketplace (HACS) üzerinden ya da elle."
+      ],
+      [
+        "Entegrasyonu ekleyin",
+        "{settings} → {devices_services} → {add_integration}: Annuals'ı arayın. Bu, Annuals Ayarları'nı ve takvimleri kurar; doldurulacak bir şey yoktur."
+      ],
+      [
+        "Etkinliklerinizi ekleyin",
+        "Entegrasyonun sayfasında bir etkinlik ekleyin: bir ad, bir tür ve bir gün. Ya da bir CSV dosyasını, ICS takvimini, vCard'ı veya bir ülkenin resmi tatillerini içe aktarın."
+      ],
+      [
+        "Kartı bir kontrol paneline koyun",
+        "{add_card} → Annuals. Bu sayfadaki her şey kartın görsel düzenleyicisinde ayarlanır."
+      ]
+    ],
+    "docs": "Belgeleri okuyun"
+  },
+  "foot": {
+    "unofficial": "Resmi değildir.",
+    "disclaimer": "Tatil ve borsa tarihleri açık kaynaklı holidays kütüphanesinden olduğu gibi gelir; eksik veya yanlış olabilir. Annuals'ın Home Assistant ile veya listelediği borsaların herhangi biriyle bir bağlantısı yoktur.",
+    "simulated": "Bu sayfadaki hane uydurmadır: kişiler, tarihleri, yapılacaklar ve randevular hayal ürünüdür. Hiçbir veri tarayıcınızdan çıkmaz.",
+    "more": "Diğer entegrasyonlar:",
+    "more_text": "Diğer entegrasyonlarımı keşfetmek için {hub} sayfasına göz atın.",
+    "thanks": "Entegrasyonlarımdan biri işinize yaradıysa bir kahve ya da bira beni sevindirir.",
+    "coffee": "Buy me a ☕/🍺"
+  },
+  "client": {
+    "copied": "Kopyalandı"
+  },
+  "docs": {
+    "groups": {
+      "start": "Başlarken",
+      "features": "Özellikler",
+      "entities": "Varlıklar",
+      "automations": "Otomasyonlar",
+      "card": "Kontrol paneli kartı",
+      "help": "Yardım"
+    },
+    "menu": "Belgeler",
+    "on_this_page": "Bu sayfada",
+    "prev": "Önceki",
+    "next": "Sonraki"
+  },
+  "sources": {
+    "people": "Kişiler ve günleri",
+    "holidays": "Resmi tatiller",
+    "market": "Borsa günleri",
+    "one_time": "Tek seferlik etkinlikler"
+  }
+}

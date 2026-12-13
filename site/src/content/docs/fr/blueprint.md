@@ -1,0 +1,23 @@
+---
+title: "Blueprint de rappel"
+description: "Des rappels à l'avance, sans écrire de YAML."
+---
+
+Un [blueprint](https://github.com/somansch/annuals/blob/main/blueprints/automation/annuals/annual_reminders.yaml) d'automatisation prêt à l'emploi couvre le cas courant « rappelle-le-moi à l'avance » sans que vous ayez à écrire de YAML :
+
+[![Ouvrir votre instance Home Assistant et afficher la boîte de dialogue d'import de blueprint avec un blueprint prérempli.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fsomansch%2Fannuals%2Fmain%2Fblueprints%2Fautomation%2Fannuals%2Fannual_reminders.yaml)
+
+- **Choisissez** soit une liste d'événements choisis à la main, soit tous les événements d'un ou de plusieurs types (par ex. tous les anniversaires et anniversaires de mariage) - inutile de lister les entités une par une ou de mettre à jour l'automatisation quand vous ajoutez un événement.
+- **Filtrer** par VIP et/ou Important, chacun réglé indépendamment sur « doit être » (Must be) ou « ne doit PAS être » (Must NOT be) - et quand les deux sont actifs, choisir s'ils doivent correspondre ensemble (AND) ou si l'un des deux suffit (OR).
+- **Événements sur plusieurs jours (Multi-day events)** : pour un événement ponctuel avec une date de fin (un voyage, une conférence), décompter jusqu'au jour où il commence, au jour où il finit, ou les deux - chacun avec les mêmes seuils de « jours avant ». Le rappel de la fin a sa propre tâche, cocher « faire les valises » n'avale donc pas le rappel du retour.
+- **Filtrer les jours fériés** par **catégorie** (Officiel, Vacances scolaires, Bancaire, …) et selon la **partie d'une période de plusieurs jours** qui peut donner un rappel - le début, la fin ou les jours individuels. Tout ce à quoi le filtre ne s'applique pas le passe ; ainsi *Officiel (Public) + Vacances scolaires (School)* avec *Début des vacances (Start of the break)* rappelle chaque jour férié officiel, et les vacances scolaires seulement le jour où elles commencent plutôt que chacun de leurs quarante-cinq jours. Les deux sont de simples filtres restrictifs et restent en dehors de la logique AND/OR de VIP/Important.
+- **Plusieurs délais** à la fois, par ex. `7,1,0` pour une semaine avant, la veille et le jour même - chacun est un signal unique, pas un rappel insistant.
+- **Notifier partout**, chaque canal dans sa propre section repliable - à combiner librement :
+  - **Notification de l'application mobile (Mobile App Notify)** : une notification push vers un ou plusieurs appareils via la Companion App, chacune avec un bouton « Terminé » (Done) à toucher - et avec la photo de la personne, là où l'événement en a une (voir **Personne** sous [Ajouter un événement](../events/)).
+  - **Notifications (Notifications)** : s'afficher dans la cloche de notification de Home Assistant, et/ou tenir à jour une entrée de statut pour le tableau de bord (`input_text`) destinée à une carte Markdown/Entité.
+  - **Annonce vocale (Text-to-Speech Announcement)** : dire le rappel sur un ou plusieurs lecteurs multimédias via n'importe quel moteur TTS - plusieurs rappels dus le même jour sont annoncés l'un après l'autre, jamais en même temps.
+  - **Actions personnalisées (Custom Actions)** : tout le reste avec l'éditeur d'actions habituel - e-mail/SMTP, WhatsApp/Telegram/Signal/ntfy, ce que vous voulez.
+- **Texte personnalisable** : le titre et le message de la notification sont des modèles que vous pouvez modifier, avec des variables pour le nom de l'événement, son type, son numéro d'occurrence, les jours restants et plus encore - le type d'événement et la formule du compte à rebours (`{{ ev_type }}`, `{{ reminder_message }}`) arrivent déjà traduits dans la langue configurée de Home Assistant.
+- **Suivi optionnel par liste de tâches** : chaque rappel dû devient une tâche dans une liste de votre choix, avec pour texte le titre de la notification - la date/heure d'échéance et la description sont définies automatiquement à partir de la date de l'événement et du message de la notification, il n'y a donc rien de plus à remplir. La terminer (depuis la liste, par le bouton « Terminé » (Done) de la notification mobile, ou directement depuis la [carte de tableau de bord](../card-settings/#tâches)) règle le rappel pour de bon : une fois la tâche cochée, cet événement est aussi ignoré par tous les canaux ci-dessus, et n'est pas recréé par un délai ultérieur ou une exécution manuelle.
+
+Consultez les descriptions des champs du blueprint lui-même (visibles lorsque vous créez une automatisation à partir de lui) pour tous les détails de chaque option.

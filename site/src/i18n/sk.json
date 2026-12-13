@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "title": "Annuals pre Home Assistant",
+    "description": "Vyskúšajte kartu panela z integrácie Annuals pre Home Assistant: skutočnú kartu s narodeninami, sviatkami a termínmi vymyslenej domácnosti."
+  },
+  "nav": {
+    "label": "Sekcie",
+    "try": "Vyskúšať kartu naživo",
+    "install": "Inštalácia",
+    "theme": "Prepnúť medzi svetlým a tmavým vzhľadom",
+    "language": "Jazyk tejto stránky",
+    "docs": "Dokumentácia"
+  },
+  "suggest": {
+    "text": "Táto stránka je dostupná aj v slovenčine.",
+    "go": "Prepnúť",
+    "close": "Zavrieť"
+  },
+  "hero": {
+    "eyebrow": "Integrácia pre Home Assistant",
+    "title_before": "Narodeniny, sviatky a každý ďalší dôležitý deň ",
+    "title_em": "na vašom paneli",
+    "title_after": ".",
+    "lede": "Annuals počíta dni do každého ročného dátumu a povie, koľký v poradí to je – Annine 30. narodeniny, nielen Annine narodeniny. So štátnymi sviatkami, pripomienkami a kartou, ktorá sa číta ako zoznam, agenda alebo časová os.",
+    "marketplace": "Otvoriť v Marketplace",
+    "reasons": [
+      [
+        "30.",
+        "Vedieť, koľké to sú",
+        "Rok zadáte raz a každá udalosť povie, koľký výskyt príde najbližšie. Okrúhle čísla sa samy označia ako dôležité a blízku rodinu môžete označiť ako VIP."
+      ],
+      [
+        "11 typov",
+        "Viac než narodeniny",
+        "Výročia, meniny, spomienky, maznáčiky, pracovné výročia, vlastné dátumy podľa pravidla, napríklad druhá májová nedeľa, a jednorazové udalosti, ktoré po sebe samy upracú."
+      ],
+      [
+        "250+",
+        "Sviatky krajiny na pár kliknutí",
+        "Štátne a bankové sviatky a školské prázdniny z viac ako 250 krajín a území, vyberané po jednom, a dni, keď je burza zatvorená, od New Yorku po Tokio."
+      ],
+      [
+        "CSV · ICS",
+        "Prineste si svoj zoznam",
+        "Importujte celý zoznam kontaktov zo súboru CSV, kalendára ICS alebo vCard a znova ho exportujte ako zálohu."
+      ],
+      [
+        "7 · 1 · 0",
+        "Pripomenuté včas",
+        "Blueprint vám udalosť pripomenie týždeň vopred, deň vopred a v daný deň: na telefóne, na reproduktore alebo ako úlohu. Bez YAML."
+      ],
+      [
+        "Bez YAML",
+        "Jedna karta, veľa podôb",
+        "Zoznam, agenda, časová os alebo jediný riadok, s vašimi vlastnými kalendármi a úlohami popri udalostiach. Každá farba, písmo a stĺpec sa nastavuje vo vizuálnom editore."
+      ]
+    ]
+  },
+  "playground": {
+    "eyebrow": "Ihrisko",
+    "title": "Zmeňte ju. Naplňte kalendár. Sledujte, ako sa prispôsobí.",
+    "text": "Vľavo je vlastný vizuálny editor karty so všetkými možnosťami, ktoré má – bez YAML a bez card-mod. Druhá záložka je domácnosť: kto má dnes svoj deň a o čom Annuals vie – ľudia, sviatky, burzové dni a jednorazové udalosti.",
+    "tab_editor": "Editor karty",
+    "tab_station": "Domácnosť",
+    "format": "Začať s",
+    "editor_hint": "Toto je vlastný editor karty tak, ako ho zobrazuje Home Assistant. Domácnosť má zoznam úloh a rodinný kalendár, ktoré si môžete vybrať v časti Nastavenia → Udalosti.",
+    "wrong": "Čo sa práve deje",
+    "sources": "O čom Annuals vie",
+    "ha_language": "Jazyk Home Assistant",
+    "tip": "Kliknutím na špendlík na ikone odškrtnete jej úlohu. So zapnutou navigáciou v kalendári môžete listovať mesiacmi.",
+    "yaml_head": "Čo si panel ukladá",
+    "reset": "Obnoviť",
+    "copy": "Kopírovať",
+    "yaml_note": "Iba to, čo ste zmenili. Všetko ostatné sa riadi predvolenými hodnotami karty, takže ich neskoršia verzia môže vylepšiť.",
+    "note": "Karta na tejto stránke je súbor, ktorý integrácia dodáva. Ľudia, ich dátumy, úlohy a termíny za ňou sú vymyslené. Sviatky sú skutočné: patria krajine, ktorá zodpovedá zvolenému jazyku, a pochádzajú z knižnice, ktorú Annuals používa. Tlačidlá, ktorými sa udalosti pridávajú, upravujú a odstraňujú priamo z karty, potrebujú Home Assistant a tu sa nezobrazujú."
+  },
+  "scenarios": {
+    "birthday": [
+      "Dnes sú narodeniny",
+      "{name} má dnes 30 rokov: VIP, dôležitý míľnik a darček je stále na zozname úloh."
+    ],
+    "ordinary": [
+      "Obyčajný deň",
+      "Dnes nič. Najbližšia udalosť je o niekoľko dní."
+    ],
+    "quiet": [
+      "Zatiaľ nič nezadané",
+      "Annuals nemá žiadne udalosti. Karta to povie slovami, ktoré môžete zmeniť."
+    ]
+  },
+  "install": {
+    "eyebrow": "Inštalácia",
+    "title": "Štyri kroky ku karte.",
+    "steps": [
+      [
+        "Nainštalujte integráciu",
+        "Cez Marketplace (HACS), kde je v predvolenom zozname, alebo ručne."
+      ],
+      [
+        "Pridajte integráciu",
+        "{settings} → {devices_services} → {add_integration}: vyhľadajte Annuals. Tým sa vytvoria Nastavenia Annuals a kalendáre; nie je čo vypĺňať."
+      ],
+      [
+        "Pridajte svoje udalosti",
+        "Na stránke integrácie pridajte udalosť: meno, typ a deň. Alebo importujte súbor CSV, kalendár ICS, vCard či štátne sviatky krajiny."
+      ],
+      [
+        "Umiestnite kartu na panel",
+        "{add_card} → Annuals. Všetko na tejto stránke sa nastavuje v jej vizuálnom editore."
+      ]
+    ],
+    "docs": "Prečítať dokumentáciu"
+  },
+  "foot": {
+    "unofficial": "Neoficiálne.",
+    "disclaimer": "Dátumy sviatkov a burzových dní pochádzajú z open-source knižnice holidays tak, ako sú; môžu byť neúplné alebo nesprávne. Annuals nie je nijako spojená s Home Assistant ani so žiadnou z búrz, ktoré uvádza.",
+    "simulated": "Domácnosť na tejto stránke je vymyslená: ľudia, ich dátumy, úlohy aj termíny sú vymyslené. Žiadne údaje neopúšťajú váš prehliadač.",
+    "more": "Ďalšie integrácie:",
+    "more_text": "Pozrite si {hub} a preskúmajte moje ďalšie integrácie.",
+    "thanks": "Ak vám niektorá z mojich integrácií pomohla, poteší ma káva alebo pivo.",
+    "coffee": "Buy me a ☕/🍺"
+  },
+  "client": {
+    "copied": "Skopírované"
+  },
+  "docs": {
+    "groups": {
+      "start": "Začíname",
+      "features": "Funkcie",
+      "entities": "Entity",
+      "automations": "Automatizácie",
+      "card": "Karta panela",
+      "help": "Pomoc"
+    },
+    "menu": "Dokumentácia",
+    "on_this_page": "Na tejto stránke",
+    "prev": "Predchádzajúce",
+    "next": "Ďalšie"
+  },
+  "sources": {
+    "people": "Ľudia a ich dni",
+    "holidays": "Štátne sviatky",
+    "market": "Burzové dni",
+    "one_time": "Jednorazové udalosti"
+  }
+}

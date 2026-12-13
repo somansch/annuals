@@ -1,0 +1,23 @@
+---
+title: "Timeline"
+description: "De evenementen als horizontale as."
+---
+
+**Kaartlayout** (Lay-out → Algemeen) schakelt de hele kaart van de klassieke lijst met rijen om naar een **Timeline**: een compacte horizontale as met een punt per zichtbaar evenement (met een grootte en plek naar hoe dicht het bij vandaag ligt), een kopzin voor de dag die het eerst komt of het laatst was, en een schakelaar "Details" die de volledige chronologische lijst uitklapt. Handig voor een smalle kolom in een sectieweergave waar een volledige lijst niet past.
+
+![Timeline-layout, ingeklapt](../../../assets/docs/annuals-card-timeline-example-1.png)
+
+Tik je op **Details**, dan klapt dezelfde as uit tot de volledige chronologische lijst, van de oudste tot de verste:
+
+![Timeline-layout, uitgeklapte Details-lijst](../../../assets/docs/annuals-card-timeline-example-2.png)
+
+- **Kop** (Lay-out → Timeline): standaard toont de kop één zin per evenement op de eerstvolgende (of meest recente) dag, zonder maximum en zonder iets van latere dagen. **Max. evenementen per dag** begrenst hoeveel kopregels één dag met meerdere evenementen levert - alles boven het maximum voor die dag krijgt nog steeds een eigen punt op de as, alleen geen kopregel. **Altijd N komende tonen** toont altijd minstens zoveel kopregels in totaal en haalt er zo nodig dagen na de eerstvolgende bij (voor elk geldt nog steeds het maximum hierboven). Beide zijn optioneel; laat ze leeg voor het oorspronkelijke gedrag: één dag zonder maximum.
+- **Opties** (Lay-out → Timeline): **Volledige naam tonen** toont van elk evenement de volledige naam (voor- + achternaam) in plaats van alleen de voornaam, overal waar de layout een naam gebruikt - de kop, de tooltip van een punt en de uitklapbare lijst. **Feestdagsuffix tonen** voegt het geïmporteerde land (+ regio) toe achter de naam van een feestdag, bijv. "Pioneer Day (US-UT)". **Datum tonen** voegt helemaal aan het einde de korte datum tussen haakjes toe, bijv. "...is over 3 dagen (6 aug)" - niet op de dag van het evenement zelf, omdat de zin daar al eindigt met "...is vandaag". **Locatie tonen** / **Tijd tonen** / **Beschrijving tonen** voegen elk de eigen locatie/tijd/beschrijving van een [ingesloten extern kalenderevenement](../card-settings/#externe-kalenders) toe in datzelfde stuk tussen haakjes aan het einde - zie daar voor details; **Tijd tonen** toont ook de [eigen tijd van een eenmalig evenement](../one-time/#een-tijdstip). **Datum bij klik op aftelling** (standaard uit) maakt alleen de aftelling aan het einde van de zin aantikbaar en wisselt "...is over 2 dagen" om voor "...is ma 3 aug 2026" en terug - zowel in de kop als in de tooltip van een punt en de uitgeklapte lijst, elk met een eigen stand. Anders dan **Datum tonen** werkt dit ook op de dag van het evenement zelf, want "welke dag is 'vandaag'?" is precies wat je met een tik wilt weten.
+- **„Meer”-knop** (Lay-out → Timeline): de knop in de voettekst naast "Details" voert een eigen instelbare actie uit - meestal een Navigeer-actie naar een dashboard met de volledige lijstlayout - en is helemaal verborgen zolang hij op "Niets" staat.
+- Het tabblad **Ontwerp** (Lay-out → Ontwerp) toont de eigen elementen van deze layout, en alleen zolang Timeline de actieve kaartlayout is. **Kop**, **Tooltip**, **Lijst (Details)** en **Details-/Meer-knop** krijgen elk een kleur en een lettertype. **Timeline-lijn** en **Scheidingslijn** krijgen elk een dikte, een stijl (doorlopend, gestreept of gestippeld) en een kleur – de tweede is de verticale lijn op de grens tussen voorbije en toekomstige evenementen, die alleen wordt getekend als er voorbije evenementen zichtbaar zijn. Daaronder bepaalt [Rijen vormgeven per evenementtype](../card-design/#rijkleuren) de kleur van de punt en het icoon van elk type op de as, in de kop en in de lijst, in plaats van het ingebouwde standaardpalet.
+
+De badges VIP, Important en [taken](../card-settings/#taken) krijgen elk een eigen badgekleur voor de Timeline (Lay-out → Markeren), los van die van de lijstlayout, omdat de twee layouts ze anders tekenen: hier vervangt een VIP-ster de punt zelf, terwijl een Important-uitroepteken er direct links van staat en een taakpin direct rechts - tegenover een badge in de hoek van het rij-icoon in de lijst. Alleen het kleurveld van de actieve layout wordt getoond, omdat elk veld precies één layout kleurt.
+
+Alles hierboven - kleuren van de punten per evenementtype, lettertypen en kleuren van kop/tooltip/lijst, iconen - is net zo vrij vorm te geven als de klassieke lijstlayout:
+
+![Timeline-layout met eigen lettertypen, kleuren en kleuren per evenementtype](/annuals/docs/annuals-card-timeline-example-3.gif)

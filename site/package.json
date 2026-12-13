@@ -1,0 +1,18 @@
+{
+  "name": "annuals-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync-card.mjs",
+    "dev": "node scripts/sync-card.mjs && astro dev",
+    "build": "node scripts/sync-card.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource/roboto": "^5.3.1",
+    "@mdi/svg": "^7.4.47",
+    "astro": "^7.5.1"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "title": "Annuals dla Home Assistant",
+    "description": "Wypróbuj kartę panelu integracji Annuals dla Home Assistant: prawdziwą kartę z urodzinami, świętami i terminami zmyślonej rodziny."
+  },
+  "nav": {
+    "label": "Sekcje",
+    "try": "Wypróbuj kartę na żywo",
+    "install": "Instalacja",
+    "theme": "Przełącz między jasnym a ciemnym",
+    "language": "Język tej strony",
+    "docs": "Dokumentacja"
+  },
+  "suggest": {
+    "text": "Ta strona jest dostępna także po polsku.",
+    "go": "Przełącz",
+    "close": "Zamknij"
+  },
+  "hero": {
+    "eyebrow": "Integracja dla Home Assistant",
+    "title_before": "Urodziny, święta i każdy inny ważny dzień ",
+    "title_em": "na twoim panelu",
+    "title_after": ".",
+    "lede": "Annuals odlicza dni do każdej corocznej daty i mówi, który to już raz – 30. urodziny Anny, a nie po prostu urodziny Anny. Ze świętami, przypomnieniami i kartą, którą czyta się jak listę, terminarz lub oś czasu.",
+    "marketplace": "Otwórz w Marketplace",
+    "reasons": [
+      [
+        "30.",
+        "Wiedz, który to już raz",
+        "Wpisz rok jeden raz, a każde wydarzenie powie, które wystąpienie będzie następne. Okrągłe liczby same oznaczają się jako ważne, a najbliższą rodzinę możesz oznaczyć jako VIP."
+      ],
+      [
+        "11 typów",
+        "Więcej niż urodziny",
+        "Rocznice, imieniny, rocznice śmierci, zwierzaki, jubileusze pracy, własne daty według reguły, np. druga niedziela maja, oraz wydarzenia jednorazowe, które same po sobie sprzątają."
+      ],
+      [
+        "250+",
+        "Święta danego kraju w kilka kliknięć",
+        "Święta państwowe i bankowe oraz ferie szkolne z ponad 250 krajów i terytoriów, wybierane pojedynczo, a do tego dni, w które giełda jest zamknięta, od Nowego Jorku po Tokio."
+      ],
+      [
+        "CSV · ICS",
+        "Zabierz swoją listę ze sobą",
+        "Zaimportuj całą listę kontaktów z pliku CSV, kalendarza ICS lub vCard i wyeksportuj ją z powrotem jako kopię zapasową."
+      ],
+      [
+        "7 · 1 · 0",
+        "Przypomnienie na czas",
+        "Schemat przypomina tydzień wcześniej, dzień wcześniej i w dniu wydarzenia: na telefonie, na głośniku lub jako zadanie na liście. Bez YAML."
+      ],
+      [
+        "Bez YAML",
+        "Jedna karta, wiele odsłon",
+        "Lista, terminarz, oś czasu lub pojedynczy wiersz, z twoimi kalendarzami i zadaniami obok wydarzeń. Każdy kolor, czcionkę i kolumnę ustawia się w edytorze wizualnym."
+      ]
+    ]
+  },
+  "playground": {
+    "eyebrow": "Plac zabaw",
+    "title": "Zmień ją. Wypełnij kalendarz. Patrz, jak za nim podąża.",
+    "text": "Po lewej jest własny edytor wizualny karty ze wszystkimi jej opcjami – bez YAML i bez card-mod. Druga karta to domownicy: czyj dzień jest dzisiaj i o czym wie Annuals – ludzie, święta, dni giełdowe i wydarzenia jednorazowe.",
+    "tab_editor": "Edytor karty",
+    "tab_station": "Domownicy",
+    "format": "Zacznij od",
+    "editor_hint": "To własny edytor karty, taki, jakim pokazuje go Home Assistant. Domownicy mają listę zadań i kalendarz rodzinny, które możesz wybrać w Ustawienia → Wydarzenia.",
+    "wrong": "Co się dzieje",
+    "sources": "O czym wie Annuals",
+    "ha_language": "Język Home Assistant",
+    "tip": "Kliknij pinezkę na ikonie, aby odhaczyć zadanie. Przy włączonej nawigacji kalendarza możesz przeglądać kolejne miesiące.",
+    "yaml_head": "Co zapisuje panel",
+    "reset": "Resetuj",
+    "copy": "Kopiuj",
+    "yaml_note": "Tylko to, co zmienisz. Cała reszta wynika z ustawień domyślnych karty, więc późniejsza wersja może je ulepszyć.",
+    "note": "Karta na tej stronie to plik, który dostarcza integracja. Ludzie, ich daty, zadania i terminy, które za nią stoją, są zmyślone. Święta są prawdziwe: należą do kraju pasującego do wybranego języka i pochodzą z biblioteki, której używa Annuals. Przyciski, które dodają, edytują i usuwają wydarzenia z poziomu karty, wymagają Home Assistant i nie są tutaj pokazane."
+  },
+  "scenarios": {
+    "birthday": [
+      "Dzisiaj są urodziny",
+      "{name} kończy dziś 30 lat: VIP, ważny jubileusz i prezent, który wciąż czeka na liście zadań."
+    ],
+    "ordinary": [
+      "Zwykły dzień",
+      "Dzisiaj nic się nie dzieje. Do następnego wydarzenia zostało kilka dni."
+    ],
+    "quiet": [
+      "Nic jeszcze nie wpisano",
+      "Annuals nie ma żadnych wydarzeń. Karta o tym informuje, tekstem, który możesz zmienić."
+    ]
+  },
+  "install": {
+    "eyebrow": "Instalacja",
+    "title": "Cztery kroki do karty.",
+    "steps": [
+      [
+        "Zainstaluj integrację",
+        "Przez Marketplace (HACS), gdzie jest na liście domyślnej, albo ręcznie."
+      ],
+      [
+        "Dodaj integrację",
+        "{settings} → {devices_services} → {add_integration}: wyszukaj Annuals. To tworzy Ustawienia Annuals i kalendarze; nie trzeba niczego wypełniać."
+      ],
+      [
+        "Dodaj swoje wydarzenia",
+        "Na stronie integracji dodaj wydarzenie: nazwę, typ i dzień. Albo zaimportuj plik CSV, kalendarz ICS, vCard lub święta wybranego kraju."
+      ],
+      [
+        "Umieść kartę na panelu",
+        "{add_card} → Annuals. Wszystko, co widzisz na tej stronie, ustawia się w jej edytorze wizualnym."
+      ]
+    ],
+    "docs": "Przeczytaj dokumentację"
+  },
+  "foot": {
+    "unofficial": "Nieoficjalne.",
+    "disclaimer": "Daty świąt i dni giełdowych pochodzą z biblioteki open source holidays w takiej postaci, w jakiej są; mogą być niepełne lub błędne. Annuals nie jest powiązane z Home Assistant ani z żadną z wymienionych giełd.",
+    "simulated": "Domownicy na tej stronie są zmyśleni: ludzie, ich daty, zadania i terminy są wymyślone. Żadne dane nie opuszczają twojej przeglądarki.",
+    "more": "Więcej integracji:",
+    "more_text": "Zajrzyj na {hub}, aby poznać moje pozostałe integracje.",
+    "thanks": "Jeśli któraś z moich integracji ci pomogła, ucieszy mnie kawa albo piwo.",
+    "coffee": "Buy me a ☕/🍺"
+  },
+  "client": {
+    "copied": "Skopiowano"
+  },
+  "docs": {
+    "groups": {
+      "start": "Pierwsze kroki",
+      "features": "Funkcje",
+      "entities": "Encje",
+      "automations": "Automatyzacje",
+      "card": "Karta panelu",
+      "help": "Pomoc"
+    },
+    "menu": "Dokumentacja",
+    "on_this_page": "Na tej stronie",
+    "prev": "Wstecz",
+    "next": "Dalej"
+  },
+  "sources": {
+    "people": "Ludzie i ich dni",
+    "holidays": "Święta",
+    "market": "Dni giełdowe",
+    "one_time": "Wydarzenia jednorazowe"
+  }
+}

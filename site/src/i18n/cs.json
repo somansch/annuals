@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "title": "Annuals pro Home Assistant",
+    "description": "Vyzkoušejte kartu integrace Annuals pro ovládací panel Home Assistant: skutečnou kartu s narozeninami, svátky a schůzkami vymyšlené domácnosti."
+  },
+  "nav": {
+    "label": "Oddíly",
+    "try": "Vyzkoušet kartu naživo",
+    "install": "Instalace",
+    "theme": "Přepnout mezi světlým a tmavým vzhledem",
+    "language": "Jazyk této stránky",
+    "docs": "Dokumentace"
+  },
+  "suggest": {
+    "text": "Tato stránka je k dispozici také v češtině.",
+    "go": "Přepnout",
+    "close": "Zavřít"
+  },
+  "hero": {
+    "eyebrow": "Integrace pro Home Assistant",
+    "title_before": "Narozeniny, svátky a každý další důležitý den ",
+    "title_em": "na vašem ovládacím panelu",
+    "title_after": ".",
+    "lede": "Annuals počítá dny do každého výročního data a řekne, o kolikáté výročí jde – Anniny 30. narozeniny, ne jen Anniny narozeniny. Se svátky, připomínkami a kartou, která se čte jako seznam, diář nebo časová osa.",
+    "marketplace": "Otevřít v Marketplace",
+    "reasons": [
+      [
+        "30.",
+        "Vězte, kolikáté to je",
+        "Rok zadáte jednou a každá událost řekne, které výročí přijde příště. Kulatá čísla se sama označí jako důležitá a blízkou rodinu můžete označit jako VIP."
+      ],
+      [
+        "11 typů",
+        "Víc než narozeniny",
+        "Výročí, jmeniny, výročí úmrtí, mazlíčci, pracovní výročí, vlastní data podle pravidla, jako je druhá neděle v květnu, a jednorázové události, které po sobě samy uklidí."
+      ],
+      [
+        "250+",
+        "Svátky celé země na pár kliknutí",
+        "Státní a bankovní svátky a školní prázdniny z více než 250 zemí a území, vybírané jednotlivě, a dny, kdy je zavřená burza, od New Yorku po Tokio."
+      ],
+      [
+        "CSV · ICS",
+        "Vezměte si svůj seznam s sebou",
+        "Importujte celý seznam kontaktů ze souboru CSV, kalendáře ICS nebo vCard a exportujte ho zase jako zálohu."
+      ],
+      [
+        "7 · 1 · 0",
+        "Připomenuto včas",
+        "Šablona (blueprint) vám událost připomene týden předem, den předem a v daný den: na telefonu, na reproduktoru nebo jako úkol. Bez YAML."
+      ],
+      [
+        "Bez YAML",
+        "Jedna karta, mnoho podob",
+        "Seznam, diář, časová osa nebo jediný řádek, s vašimi vlastními kalendáři a úkoly vedle událostí. Každá barva, písmo i sloupec se nastavuje ve vizuálním editoru."
+      ]
+    ]
+  },
+  "playground": {
+    "eyebrow": "Hřiště",
+    "title": "Změňte ji. Naplňte kalendář. Sledujte, jak ho následuje.",
+    "text": "Vlevo je vlastní vizuální editor karty se všemi jejími volbami – bez YAML a bez card-mod. Druhá záložka je domácnost: čí den dnes je a o čem Annuals ví – lidé, svátky, burzovní dny a jednorázové události.",
+    "tab_editor": "Editor karty",
+    "tab_station": "Domácnost",
+    "format": "Začít s",
+    "editor_hint": "Toto je vlastní editor karty, jak ho zobrazuje Home Assistant. Domácnost má seznam úkolů a rodinný kalendář, které lze vybrat v Nastavení → Události.",
+    "wrong": "Co se právě děje",
+    "sources": "O čem Annuals ví",
+    "ha_language": "Jazyk Home Assistant",
+    "tip": "Kliknutím na špendlík na ikoně odškrtnete příslušný úkol. Se zapnutou navigací v kalendáři můžete listovat po měsících.",
+    "yaml_head": "Co si dashboard ukládá",
+    "reset": "Obnovit",
+    "copy": "Kopírovat",
+    "yaml_note": "Jen to, co jste změnili. Vše ostatní se řídí výchozími hodnotami karty, takže je pozdější verze může vylepšit.",
+    "note": "Karta na této stránce je soubor, který integrace dodává. Lidé, jejich data, úkoly a schůzky za ní jsou vymyšlené. Svátky jsou skutečné: patří zemi, která odpovídá zvolenému jazyku, a pocházejí z knihovny, kterou Annuals používá. Tlačítka, která přidávají, upravují a mažou události přímo z karty, potřebují Home Assistant a zde se nezobrazují."
+  },
+  "scenarios": {
+    "birthday": [
+      "Dnes jsou narozeniny",
+      "{name} dnes slaví 30. narozeniny: VIP, významné výročí a dárek stále na seznamu úkolů."
+    ],
+    "ordinary": [
+      "Obyčejný den",
+      "Dnes nic. Další událost je za několik dní."
+    ],
+    "quiet": [
+      "Zatím nic nezadáno",
+      "Annuals nemá žádné události. Karta to říká slovy, která můžete změnit."
+    ]
+  },
+  "install": {
+    "eyebrow": "Instalace",
+    "title": "Čtyři kroky ke kartě.",
+    "steps": [
+      [
+        "Nainstalujte integraci",
+        "Přes Marketplace (HACS), kde je ve výchozím seznamu, nebo ručně."
+      ],
+      [
+        "Přidejte integraci",
+        "{settings} → {devices_services} → {add_integration}: vyhledejte Annuals. Tím se založí Nastavení Annuals a kalendáře; není třeba nic vyplňovat."
+      ],
+      [
+        "Přidejte své události",
+        "Na stránce integrace přidejte událost: jméno, typ a den. Nebo importujte soubor CSV, kalendář ICS, vCard či svátky některé země."
+      ],
+      [
+        "Umístěte kartu na ovládací panel",
+        "{add_card} → Annuals. Vše na této stránce se nastavuje v jejím vizuálním editoru."
+      ]
+    ],
+    "docs": "Přečíst dokumentaci"
+  },
+  "foot": {
+    "unofficial": "Neoficiální.",
+    "disclaimer": "Data svátků a burzovních dnů pocházejí z open-source knihovny holidays tak, jak jsou; mohou být neúplná nebo chybná. Annuals není nijak spojen s Home Assistant ani s žádnou z uvedených burz.",
+    "simulated": "Domácnost na této stránce je vymyšlená: lidé, jejich data, úkoly i schůzky jsou smyšlené. Žádná data neopouštějí váš prohlížeč.",
+    "more": "Další integrace:",
+    "more_text": "Podívejte se na {hub} a prozkoumejte mé další integrace.",
+    "thanks": "Pokud vám některá z mých integrací pomohla, potěší mě káva nebo pivo.",
+    "coffee": "Buy me a ☕/🍺"
+  },
+  "client": {
+    "copied": "Zkopírováno"
+  },
+  "docs": {
+    "groups": {
+      "start": "Začínáme",
+      "features": "Funkce",
+      "entities": "Entity",
+      "automations": "Automatizace",
+      "card": "Karta pro dashboard",
+      "help": "Nápověda"
+    },
+    "menu": "Dokumentace",
+    "on_this_page": "Na této stránce",
+    "prev": "Předchozí",
+    "next": "Další"
+  },
+  "sources": {
+    "people": "Lidé a jejich dny",
+    "holidays": "Svátky",
+    "market": "Burzovní dny",
+    "one_time": "Jednorázové události"
+  }
+}

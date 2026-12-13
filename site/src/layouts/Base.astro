@@ -1,0 +1,96 @@
+---
+// The frame of every page: head, the language suggestion, the header with
+// the four-colour band, the footer.
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
+import "../styles/global.css";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { SITE } from "../site.config.js";
+import { DEFAULT_LOCALE, LOCALES, localeUrl } from "../i18n/index.js";
+
+// `path`: the page's address below its language's root, "" for the landing page.
+const { lang, title, description, path = "" } = Astro.props;
+const t = LOCALES[lang].strings;
+
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const home = localeUrl(base, lang);
+// The released version, as the integration's manifest names it.
+const version = JSON.parse(
+  readFileSync(join(process.cwd(), "..", "custom_components", SITE.domain, "manifest.json"), "utf8")
+).version;
+
+const locales = Object.entries(LOCALES).map(([code, locale]) => ({
+  code,
+  name: locale.name,
+  url: localeUrl(base, code) + path,
+  suggest: locale.strings.suggest,
+}));
+const shell = { locales: locales.map(({ code, url, suggest }) => ({ code, url, suggest })) };
+---
+
+<!doctype html>
+<html lang={lang} data-base={base}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="icon" type="image/png" href={`${base}card/logo.png`} />
+    {locales.map((locale) => <link rel="alternate" hreflang={locale.code} href={new URL(locale.url, Astro.site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(localeUrl(base, DEFAULT_LOCALE) + path, Astro.site)} />
+    <script is:inline>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch (err) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="suggest" class="suggest" hidden>
+      <span id="suggest-text"></span>
+      <a id="suggest-go" class="suggest-go" href={home}></a>
+      <button id="suggest-close" type="button">&times;</button>
+    </div>
+
+    <header class="top">
+      <a class="brand" href={home}>
+        <img src={`${base}card/logo.png`} alt="" width="28" height="28" />
+        <span>{SITE.name}</span>
+      </a>
+      <span class="version">v{version}</span>
+      <nav aria-label={t.nav.label}>
+        <a href={`${home}docs/`} aria-current={path.startsWith("docs/") && path !== "docs/installation/" ? "page" : undefined}>{t.nav.docs}</a>
+        {SITE.demo && <a href={`${home}#playground`}>{t.nav.try}</a>}
+        <a href={`${home}docs/installation/`} aria-current={path === "docs/installation/" ? "page" : undefined}>{t.nav.install}</a>
+        <a href={SITE.repo}>GitHub</a>
+      </nav>
+      <select id="site-language" class="language-select" aria-label={t.nav.language}>
+        {locales.map((locale) => <option value={locale.code} data-url={locale.url} selected={locale.code === lang}>{locale.name}</option>)}
+      </select>
+      <button id="theme" class="icon-button" type="button" aria-label={t.nav.theme}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" /></svg>
+      </button>
+    </header>
+
+    <slot />
+
+    <footer class="foot">
+      <p><strong>{t.foot.unofficial}</strong> {t.foot.disclaimer}</p>
+      <slot name="foot" />
+      <p><strong>{t.foot.more}</strong> {t.foot.more_text.split("{hub}")[0]}<a href={SITE.hub}>somansch.github.io</a>{t.foot.more_text.split("{hub}")[1]} {t.foot.thanks} <a href={SITE.coffee}>{t.foot.coffee}</a></p>
+    </footer>
+
+    <script type="application/json" id="shell" set:html={JSON.stringify(shell).replace(/</g, "\\u003c")} />
+    <script>
+      import "../demo/shell.js";
+    </script>
+    <slot name="scripts" />
+  </body>
+</html>

@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "title": "Annuals para Home Assistant",
+    "description": "Prueba la tarjeta de panel de la integración Annuals para Home Assistant: la tarjeta real, con los cumpleaños, festivos y citas de un hogar inventado."
+  },
+  "nav": {
+    "label": "Secciones",
+    "try": "Probar la tarjeta en vivo",
+    "install": "Instalación",
+    "theme": "Cambiar entre claro y oscuro",
+    "language": "Idioma de esta página",
+    "docs": "Documentación"
+  },
+  "suggest": {
+    "text": "Esta página también está disponible en español.",
+    "go": "Cambiar",
+    "close": "Cerrar"
+  },
+  "hero": {
+    "eyebrow": "Integración para Home Assistant",
+    "title_before": "Cumpleaños, festivos y cualquier otro día que cuenta, ",
+    "title_em": "en tu panel",
+    "title_after": ".",
+    "lede": "Annuals cuenta los días hasta cada fecha anual y dice cuál es: el 30.º cumpleaños de Anna, no solo el cumpleaños de Anna. Con festivos, recordatorios y una tarjeta que se lee como lista, agenda o línea de tiempo.",
+    "marketplace": "Abrir en el Marketplace",
+    "reasons": [
+      [
+        "30.º",
+        "Saber cuál es",
+        "Introduce el año una vez y cada evento dice qué ocurrencia viene. Los números redondos se marcan solos como importantes, y a la familia cercana puedes marcarla como VIP."
+      ],
+      [
+        "11 tipos",
+        "Más que cumpleaños",
+        "Aniversarios, onomásticas, aniversarios de fallecimiento, mascotas, aniversarios laborales, fechas propias según una regla, como el segundo domingo de mayo, y eventos puntuales que se eliminan solos."
+      ],
+      [
+        "250+",
+        "Los festivos de un país en unos clics",
+        "Festivos oficiales, festivos bancarios y vacaciones escolares de más de 250 países y territorios, elegidos uno a uno, y los días en que una bolsa está cerrada, de Nueva York a Tokio."
+      ],
+      [
+        "CSV · ICS",
+        "Trae tu lista",
+        "Importa una lista de contactos completa desde un archivo CSV, un calendario ICS o una vCard, y vuelve a exportarla como copia de seguridad."
+      ],
+      [
+        "7 · 1 · 0",
+        "Recordatorio a tiempo",
+        "Un plano te avisa una semana antes, el día anterior y el mismo día: en tu móvil, en un altavoz o como tarea pendiente. Sin YAML."
+      ],
+      [
+        "Sin YAML",
+        "Una tarjeta, muchas lecturas",
+        "Una lista, una agenda, una línea de tiempo o una sola línea, con tus propios calendarios y tareas junto a los eventos. Cada color, fuente y columna se ajusta en el editor visual."
+      ]
+    ]
+  },
+  "playground": {
+    "eyebrow": "Zona de pruebas",
+    "title": "Cámbiala. Llena el calendario. Mira cómo lo sigue.",
+    "text": "A la izquierda está el editor visual de la propia tarjeta, con todas las opciones que tiene, sin YAML y sin card-mod. La segunda pestaña es el hogar: de quién es el día hoy y qué conoce Annuals: personas, festivos, días bursátiles y eventos puntuales.",
+    "tab_editor": "Editor de la tarjeta",
+    "tab_station": "Hogar",
+    "format": "Empezar con",
+    "editor_hint": "Este es el editor de la propia tarjeta, tal como lo muestra Home Assistant. El hogar tiene una lista de tareas pendientes y un calendario familiar que puedes elegir en Ajustes → Eventos.",
+    "wrong": "Qué está pasando",
+    "sources": "Qué conoce Annuals",
+    "ha_language": "Idioma de Home Assistant",
+    "tip": "Haz clic en la chincheta de un icono para marcar su tarea como completada. Con la navegación de calendario activada, pasa de un mes a otro.",
+    "yaml_head": "Lo que guarda el panel",
+    "reset": "Restablecer",
+    "copy": "Copiar",
+    "yaml_note": "Solo lo que has cambiado. Todo lo demás sigue los valores predeterminados de la tarjeta, para que una versión posterior pueda mejorarlos.",
+    "note": "La tarjeta de esta página es el archivo que incluye la integración. Las personas, sus fechas, las tareas y las citas que hay detrás son inventadas. Los festivos son reales: pertenecen al país que corresponde al idioma elegido y vienen de la biblioteca que usa Annuals. Los botones que añaden, editan y eliminan eventos desde la tarjeta necesitan Home Assistant y no se muestran aquí."
+  },
+  "scenarios": {
+    "birthday": [
+      "Hoy hay un cumpleaños",
+      "{name} cumple 30 años hoy: un VIP, un hito importante y un regalo que sigue en la lista de tareas."
+    ],
+    "ordinary": [
+      "Un día normal",
+      "Hoy no hay nada. El próximo evento es dentro de unos días."
+    ],
+    "quiet": [
+      "Todavía no hay nada",
+      "Annuals no tiene eventos. La tarjeta lo dice, con un texto que puedes cambiar."
+    ]
+  },
+  "install": {
+    "eyebrow": "Instalar",
+    "title": "Cuatro pasos hasta la tarjeta.",
+    "steps": [
+      [
+        "Instala la integración",
+        "A través del Marketplace (HACS), donde está en la lista predeterminada, o a mano."
+      ],
+      [
+        "Añade la integración",
+        "{settings} → {devices_services} → {add_integration}: busca Annuals. Esto crea los Ajustes de Annuals y los calendarios; no hay nada que rellenar."
+      ],
+      [
+        "Añade tus eventos",
+        "En la página de la integración, añade un evento: un nombre, un tipo y un día. O importa un archivo CSV, un calendario ICS, una vCard o los festivos de un país."
+      ],
+      [
+        "Pon la tarjeta en un panel",
+        "{add_card} → Annuals. Todo lo que ves en esta página se ajusta en su editor visual."
+      ]
+    ],
+    "docs": "Leer la documentación"
+  },
+  "foot": {
+    "unofficial": "No oficial.",
+    "disclaimer": "Las fechas de los festivos y de las bolsas vienen de la biblioteca de código abierto holidays tal como son; pueden estar incompletas o ser erróneas. Annuals no está afiliado a Home Assistant ni a ninguna de las bolsas que incluye.",
+    "simulated": "El hogar de esta página es inventado: las personas, sus fechas, las tareas y las citas son ficticias. Ningún dato sale de tu navegador.",
+    "more": "Más integraciones:",
+    "more_text": "Echa un vistazo a {hub} para descubrir mis otras integraciones.",
+    "thanks": "Si alguna de mis integraciones te ha ayudado, me alegraría un café o una cerveza.",
+    "coffee": "Buy me a ☕/🍺"
+  },
+  "client": {
+    "copied": "Copiado"
+  },
+  "docs": {
+    "groups": {
+      "start": "Primeros pasos",
+      "features": "Funciones",
+      "entities": "Entidades",
+      "automations": "Automatizaciones",
+      "card": "Tarjeta de panel",
+      "help": "Ayuda"
+    },
+    "menu": "Documentación",
+    "on_this_page": "En esta página",
+    "prev": "Anterior",
+    "next": "Siguiente"
+  },
+  "sources": {
+    "people": "Personas y sus días",
+    "holidays": "Festivos",
+    "market": "Días bursátiles",
+    "one_time": "Eventos puntuales"
+  }
+}

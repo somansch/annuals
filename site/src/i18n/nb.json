@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "title": "Annuals for Home Assistant",
+    "description": "Prøv dashbordkortet til integrasjonen Annuals for Home Assistant: det ekte kortet, matet med bursdagene, helligdagene og avtalene til en oppdiktet husholdning."
+  },
+  "nav": {
+    "label": "Seksjoner",
+    "try": "Prøv kortet live",
+    "install": "Installasjon",
+    "theme": "Bytt mellom lyst og mørkt",
+    "language": "Språket på denne siden",
+    "docs": "Dokumentasjon"
+  },
+  "suggest": {
+    "text": "Denne siden finnes også på norsk bokmål.",
+    "go": "Bytt",
+    "close": "Lukk"
+  },
+  "hero": {
+    "eyebrow": "Integrasjon for Home Assistant",
+    "title_before": "Bursdager, helligdager og alle andre dager som teller, ",
+    "title_em": "på dashbordet ditt",
+    "title_after": ".",
+    "lede": "Annuals teller dagene til hver årlige dato og sier hvilken i rekken det er – Annas 30. bursdag, ikke bare Annas bursdag. Med helligdager, påminnelser og et kort som kan leses som en liste, en agenda eller en tidslinje.",
+    "marketplace": "Åpne i Marketplace",
+    "reasons": [
+      [
+        "30.",
+        "Vit hvilken i rekken det er",
+        "Skriv inn året én gang, så sier hver hendelse hvilken i rekken som kommer neste gang. Runde tall merker seg selv som viktige, og nær familie kan merkes som VIP."
+      ],
+      [
+        "11 typer",
+        "Mer enn bursdager",
+        "Jubileer, navnedager, minnedager, kjæledyr, arbeidsjubileer, dine egne datoer etter en regel som den andre søndagen i mai, og engangshendelser som rydder opp etter seg selv."
+      ],
+      [
+        "250+",
+        "Et lands helligdager med noen få klikk",
+        "Offentlige helligdager, bankfridager og skoleferier fra mer enn 250 land og territorier, valgt én for én, og dagene en børs er stengt, fra New York til Tokyo."
+      ],
+      [
+        "CSV · ICS",
+        "Ta med deg listen din",
+        "Importer en hel kontaktliste fra en CSV-fil, en ICS-kalender eller et vCard, og eksporter den igjen som sikkerhetskopi."
+      ],
+      [
+        "7 · 1 · 0",
+        "Påminnet i tide",
+        "En blåkopi minner deg på det en uke før, dagen før og på selve dagen: på telefonen, på en høyttaler eller som et gjøremål. Uten YAML."
+      ],
+      [
+        "Uten YAML",
+        "Ett kort, mange måter å lese det på",
+        "En liste, en agenda, en tidslinje eller én enkelt linje, med dine egne kalendere og gjøremål ved siden av hendelsene. Hver farge, skrift og kolonne stilles inn i den visuelle editoren."
+      ]
+    ]
+  },
+  "playground": {
+    "eyebrow": "Lekeplass",
+    "title": "Endre det. Fyll kalenderen. Se det følge med.",
+    "text": "Til venstre står kortets egen visuelle editor, med alle valgene det har – uten YAML og uten card-mod. Den andre fanen er husholdningen: hvem sin dag det er i dag, og hva Annuals vet om – mennesker, helligdager, børsdager og engangshendelser.",
+    "tab_editor": "Korteditor",
+    "tab_station": "Husholdning",
+    "format": "Begynn med",
+    "editor_hint": "Dette er kortets egen editor, slik Home Assistant viser den. Husholdningen har en gjøremålsliste og en familiekalender som du kan velge under Innstillinger → Hendelser.",
+    "wrong": "Hva som skjer",
+    "sources": "Hva Annuals vet om",
+    "ha_language": "Språket i Home Assistant",
+    "tip": "Klikk på nålen på et ikon for å krysse av gjøremålet. Med kalendernavigeringen på blar du gjennom månedene.",
+    "yaml_head": "Det dashbordet lagrer",
+    "reset": "Tilbakestill",
+    "copy": "Kopier",
+    "yaml_note": "Bare det du har endret. Alt annet følger kortets standardverdier, slik at en senere versjon kan forbedre dem.",
+    "note": "Kortet på denne siden er filen integrasjonen leverer. Menneskene, datoene deres, gjøremålene og avtalene bak det er oppdiktet. Helligdagene er ekte: De hører til landet som passer til det valgte språket, og kommer fra biblioteket Annuals bruker. Knappene som legger til, redigerer og sletter hendelser fra kortet, trenger Home Assistant og vises ikke her."
+  },
+  "scenarios": {
+    "birthday": [
+      "Bursdag i dag",
+      "{name} fyller 30 i dag: en VIP, en viktig milepæl, og en gave som fortsatt står på gjøremålslisten."
+    ],
+    "ordinary": [
+      "En vanlig dag",
+      "Ingenting i dag. Neste hendelse er noen dager unna."
+    ],
+    "quiet": [
+      "Ingenting lagt inn ennå",
+      "Annuals har ingen hendelser. Kortet sier det, med en tekst du kan endre."
+    ]
+  },
+  "install": {
+    "eyebrow": "Installer",
+    "title": "Fire steg til kortet.",
+    "steps": [
+      [
+        "Installer integrasjonen",
+        "Gjennom Marketplace (HACS), der den står i standardlisten, eller for hånd."
+      ],
+      [
+        "Legg til integrasjonen",
+        "{settings} → {devices_services} → {add_integration}: søk etter Annuals. Dette setter opp Annuals-innstillinger og kalenderne; det er ingenting å fylle ut."
+      ],
+      [
+        "Legg til hendelsene dine",
+        "På integrasjonens side legger du til en hendelse: et navn, en type og en dag. Eller importer en CSV-fil, en ICS-kalender, et vCard eller helligdagene i et land."
+      ],
+      [
+        "Sett kortet på et dashbord",
+        "{add_card} → Annuals. Alt på denne siden stilles inn i den visuelle editoren."
+      ]
+    ],
+    "docs": "Les dokumentasjonen"
+  },
+  "foot": {
+    "unofficial": "Uoffisiell.",
+    "disclaimer": "Helligdager og børsdager kommer fra det åpne biblioteket holidays slik de er; de kan være ufullstendige eller feil. Annuals er ikke tilknyttet Home Assistant eller noen av børsene det lister opp.",
+    "simulated": "Husholdningen på denne siden er oppdiktet: menneskene, datoene deres, gjøremålene og avtalene er funnet på. Ingen data forlater nettleseren din.",
+    "more": "Flere integrasjoner:",
+    "more_text": "Ta en titt på {hub} for å utforske de andre integrasjonene mine.",
+    "thanks": "Hvis en av integrasjonene mine har hjulpet deg, blir jeg glad for en kaffe eller en øl.",
+    "coffee": "Buy me a ☕/🍺"
+  },
+  "client": {
+    "copied": "Kopiert"
+  },
+  "docs": {
+    "groups": {
+      "start": "Kom i gang",
+      "features": "Funksjoner",
+      "entities": "Entiteter",
+      "automations": "Automasjoner",
+      "card": "Dashbordkort",
+      "help": "Hjelp"
+    },
+    "menu": "Dokumentasjon",
+    "on_this_page": "På denne siden",
+    "prev": "Forrige",
+    "next": "Neste"
+  },
+  "sources": {
+    "people": "Mennesker og dagene deres",
+    "holidays": "Helligdager",
+    "market": "Børsdager",
+    "one_time": "Engangshendelser"
+  }
+}

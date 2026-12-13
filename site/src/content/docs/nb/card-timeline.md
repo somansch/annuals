@@ -1,0 +1,23 @@
+---
+title: "Timeline"
+description: "Hendelsene som en vannrett akse."
+---
+
+**Kortlayout** (Layout → Generelt) bytter hele kortet fra den klassiske radlisten til en **Timeline**: en kompakt vannrett akse med et punkt per synlig hendelse (størrelse og plassering etter hvor nær i dag den er), en overskriftssetning for dagen som er nærmest eller sist passert, og en «Detaljer»-knapp som folder ut hele den kronologiske listen. Praktisk for en smal kolonne i en seksjonsvisning, der en full radliste ikke får plass.
+
+![Timeline-oppsettet, sammenfoldet](../../../assets/docs/annuals-card-timeline-example-1.png)
+
+Et trykk på **Detaljer** folder ut den samme aksen til hele den kronologiske listen, fra den eldste til den som er lengst frem i tid:
+
+![Timeline-oppsettet med utvidet Detaljer-liste](../../../assets/docs/annuals-card-timeline-example-2.png)
+
+- **Overskrift** (Layout → Timeline): Som standard viser overskriften én setning per hendelse som deler den aller neste (eller sist passerte) dagen, uten noen grense og uten at noe hentes fra senere dager. **Maks hendelser per dag** begrenser hvor mange overskriftslinjer én dag med flere hendelser bidrar med – alt utover grensen for den dagen får fortsatt sitt eget punkt på aksen, bare uten en overskriftslinje. **Vis alltid N kommende** viser alltid minst så mange overskriftslinjer i alt, og henter om nødvendig inn flere dager utover den aller neste (hver fortsatt underlagt grensen over). Begge er valgfrie; la dem stå tomme for den opprinnelige oppførselen med én dag uten grense.
+- **Alternativer** (Layout → Timeline): **Vis fullt navn** viser det fulle navnet til hver hendelse (for- og etternavn) i stedet for bare fornavnet, overalt der oppsettet bruker et navn – overskriften, verktøytipset til et punkt og den utvidbare listen. **Vis helligdagssuffiks** legger til det importerte landet (+ delregion) etter navnet på en helligdag, f.eks. «Pioneer Day (US-UT)». **Vis dato** legger til den korte kalenderdatoen i parentes helt til slutt, f.eks. «...er om 3 dager (6. aug.)» – utelates på hendelsens egen dag, siden setningen der allerede slutter med «...er i dag». **Vis sted** / **Vis klokkeslett** / **Vis beskrivelse** legger hver til stedet, tidsrommet eller beskrivelsen til en [hendelse fra en innebygd ekstern kalender](../card-settings/#eksterne-kalendere) i den samme parentesen på slutten – se der for detaljer; **Vis klokkeslett** viser også [klokkeslettet til en engangshendelse](../one-time/#et-klokkeslett). **Dato ved klikk på nedtelling** (av som standard) gjør bare nedtellingen på slutten av setningen trykkbar og bytter «...er om 2 dager» med «...er man. 3. aug. 2026» og tilbake – i overskriften, i verktøytipset til et punkt og i den utvidede listen, hver med sin egen tilstand. I motsetning til **Vis dato** virker denne også på hendelsens egen dag, siden «hvilken dag er ‘i dag’?» er nettopp det du ville trykket for å finne ut.
+- **«Mer»-knapp** (Layout → Timeline): Knappen i bunnteksten ved siden av «Detaljer» kjører sin egen konfigurerbare handling – typisk handlingen Navigere, som peker på et dashbord med det fulle listeoppsettet – og er helt skjult så lenge den står på «Ingenting».
+- Fanen **Design** (Layout → Design) viser elementene som hører til dette oppsettet, og bare mens Timeline er det aktive oppsettet. **Overskrift**, **Verktøytips**, **Liste (Detaljer)** og **Detaljer-/Mer-knapp** får hver en farge og en skrift. **Akselinje** og **Skillelinje** får hver en tykkelse, en stil (heltrukket, stiplet eller prikket) og en farge – den andre for den loddrette linjen som markerer grensen mellom tidligere og kommende hendelser, og som bare tegnes når tidligere hendelser er synlige. Under dem styrer [Utform rader etter hendelsestype](../card-design/#radfarger) fargen på punktet og ikonet til hver type på aksen, i overskriften og i listen, i stedet for den innebygde standardpaletten.
+
+Merkene for VIP, Important og [gjøremål](../card-settings/#gjøremål) får hver sin egen merkefarge for Timeline (Layout → Fremheving), uavhengig av listeoppsettets, siden de to oppsettene tegner dem forskjellig: Her erstatter en VIP-stjerne selve punktet, mens et utropstegn for Important står rett til venstre for det og en gjøremålsnål rett til høyre – mot et hjørnemerke på radikonet i listen. Bare fargefeltet for det aktive oppsettet vises, siden hvert av dem farger nøyaktig ett oppsett.
+
+Alt ovenfor – farger på punktene per hendelsestype, skrift og farge for overskrift/verktøytips/liste, ikoner – kan tilpasses like mye som i det klassiske listeoppsettet:
+
+![Timeline-oppsettet med egne skrifter, farger og farger per hendelsestype](/annuals/docs/annuals-card-timeline-example-3.gif)

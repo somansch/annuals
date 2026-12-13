@@ -1,0 +1,13 @@
+---
+import Page from "../../components/Page.astro";
+import { DEFAULT_LOCALE, LOCALES } from "../../i18n/index.js";
+
+export function getStaticPaths() {
+  return Object.keys(LOCALES)
+    .filter((lang) => lang !== DEFAULT_LOCALE)
+    .map((lang) => ({ params: { lang } }));
+}
+const { lang } = Astro.params;
+---
+
+<Page lang={lang} />

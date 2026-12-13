@@ -1,0 +1,23 @@
+---
+title: "Erinnerungs-Blueprint"
+description: "Rechtzeitige Erinnerungen, ohne YAML zu schreiben."
+---
+
+Ein fertiger Automations-[Blueprint](https://github.com/somansch/annuals/blob/main/blueprints/automation/annuals/annual_reminders.yaml) deckt den üblichen Fall „Erinnere mich rechtzeitig“ ab, ohne dass du selbst YAML schreiben musst:
+
+[![Deine Home-Assistant-Instanz öffnen und den Dialog zum Importieren eines Blueprints mit einem bestimmten Blueprint vorausgefüllt anzeigen.](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fsomansch%2Fannuals%2Fmain%2Fblueprints%2Fautomation%2Fannuals%2Fannual_reminders.yaml)
+
+- **Auswählen (Events to remind about)** kannst du entweder eine von Hand zusammengestellte Liste von Ereignissen oder jedes Ereignis eines oder mehrerer Typen (z. B. alle Geburtstage und Hochzeitstage) – du musst Entitäten nicht einzeln aufführen und die Automation nicht anpassen, wenn du ein neues Ereignis hinzufügst.
+- **Filtern (Filters)** nach VIP und/oder Important, jeweils unabhängig auf „muss sein“ (Must be) oder „darf NICHT sein“ (Must NOT be) gestellt – und sind beide aktiv, wählst du, ob sie gemeinsam zutreffen müssen (AND) oder eines reicht (OR).
+- **Mehrtägige Ereignisse (Multi-day events)**: Bei einem einmaligen Ereignis mit Enddatum (eine Urlaubsreise, eine Konferenz) zählst du bis zu dem Tag herunter, an dem es beginnt, an dem es endet, oder bis zu beiden – jeweils mit denselben Werten für die „Tage vorher“. Die Erinnerung an das Ende bekommt ihren eigenen To-do-Eintrag, sodass ein Haken bei „Koffer packen“ nicht die Erinnerung an die Heimreise verschluckt.
+- **Feiertage filtern (Holiday filters)** nach **Kategorie** (Gesetzlich, Schulferien, Banken, …) und danach, welcher **Teil mehrtägiger Ferien** erinnern darf – Beginn, Ende oder die einzelnen Tage. Alles, worauf der Filter nicht zutrifft, lässt er durch; *Gesetzlich + Schulferien (Public + School)* mit *Beginn der Ferien (Start of the break)* erinnert also an jeden gesetzlichen Feiertag und an Schulferien nur an dem Tag, an dem sie beginnen, statt an allen fünfundvierzig Tagen. Beide schränken nur ein und bleiben aus der AND-OR-Logik für VIP/Important heraus.
+- **Mehrere Vorlaufzeiten** in einem, z. B. `7,1,0` für eine Woche vorher, den Tag davor und den Tag selbst – jede ist ein einmaliger Hinweis, kein ständiges Nachhaken.
+- **Überall benachrichtigen**, jeder Weg in seinem eigenen aufklappbaren Abschnitt – frei kombinierbar:
+  - **Benachrichtigung per mobiler App (Mobile App Notify)**: Push an ein oder mehrere Geräte über die Companion App, jeweils mit einem antippbaren „Done“-Knopf – und mit dem Bild der Person, wo das Ereignis eines hat (siehe **Person** unter [Ereignis hinzufügen](../events/)).
+  - **Benachrichtigungen (Notifications)**: erscheinen an der eigenen Benachrichtigungsglocke von Home Assistant und/oder halten einen Status-Helfer fürs Dashboard (`input_text`) aktuell, für eine Markdown- oder Entitätskarte.
+  - **Sprachausgabe (Text-to-Speech Announcement)**: spricht die Erinnerung auf einem oder mehreren Mediaplayern über eine beliebige TTS-Engine – mehrere fällige Erinnerungen am selben Tag werden nacheinander angesagt, nie übereinander.
+  - **Eigene Aktionen (Custom Actions)**: alles andere mit dem normalen Aktionseditor – E-Mail/SMTP, WhatsApp/Telegram/Signal/ntfy, was auch immer.
+- **Anpassbarer Text**: Titel und Nachricht der Benachrichtigung sind Templates, die du bearbeiten kannst, mit Variablen für Name, Typ, Jubiläumszahl, verbleibende Tage und mehr – der Ereignistyp und die Countdown-Formulierung (`{{ ev_type }}`, `{{ reminder_message }}`) kommen bereits übersetzt in der eingestellten Sprache von Home Assistant.
+- **Optionale Verfolgung per To-do-Liste (To-do Tracking)**: Jede fällige Erinnerung wird zu einem Eintrag auf einer To-do-Liste deiner Wahl, mit dem fertigen Titel der Benachrichtigung als Text – Fälligkeitsdatum/-uhrzeit und Beschreibung werden automatisch aus dem eigenen Datum des Ereignisses und der Nachricht gesetzt, du musst also nichts weiter ausfüllen. Hakst du ihn ab (in der Liste, über den „Done“-Knopf der mobilen Benachrichtigung oder direkt auf der [Dashboard-Karte](../card-settings/#to-dos)), ist die Erinnerung endgültig erledigt: Danach lassen auch alle Wege oben dieses Ereignis aus, und weder eine spätere Vorlaufzeit noch ein Ausführen von Hand legt sie neu an.
+
+Alle Einzelheiten zu jeder Option stehen in den eigenen Feldbeschreibungen des Blueprints (sichtbar, wenn du daraus eine Automation erstellst).

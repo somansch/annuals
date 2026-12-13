@@ -1,0 +1,82 @@
+---
+// A page of the documentation: the side bar, the text, and what is on it.
+import { getCollection, render } from "astro:content";
+import Base from "./Base.astro";
+import { SITE, SIDEBAR } from "../site.config.js";
+import { DEFAULT_LOCALE, LOCALES, localeUrl, docPath } from "../i18n/index.js";
+
+const { lang, slug } = Astro.props;
+const t = LOCALES[lang].strings;
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const home = localeUrl(base, lang);
+
+// A page that is not translated yet is shown in the default language.
+const all = await getCollection("docs");
+const byId = Object.fromEntries(all.map((entry) => [entry.id, entry]));
+// The collection's ids are lower case, also for a language such as zh-Hans.
+const find = (page) => byId[`${lang.toLowerCase()}/${page}`] || byId[`${DEFAULT_LOCALE}/${page}`];
+
+const groups = SIDEBAR.map(({ group, pages }) => ({
+  group,
+  label: t.docs.groups[group],
+  pages: pages.filter(find).map((page) => ({ slug: page, title: find(page).data.title, url: home + docPath(page) })),
+})).filter((group) => group.pages.length);
+const flat = groups.flatMap((group) => group.pages.map((page) => ({ ...page, group: group.label })));
+const index = flat.findIndex((page) => page.slug === slug);
+const here = flat[index];
+const previous = flat[index - 1];
+const next = flat[index + 1];
+
+const entry = find(slug);
+const { Content, headings } = await render(entry);
+const toc = headings.filter((heading) => heading.depth === 2);
+---
+
+<Base lang={lang} title={`${entry.data.title} · ${SITE.name}`} description={entry.data.description} path={docPath(slug)}>
+  <main class="doc">
+    <aside class="doc-side">
+      <details class="doc-menu" open>
+        <summary>{t.docs.menu}</summary>
+        <nav aria-label={t.docs.menu}>
+          {groups.map((group) => (
+            <div class="doc-group">
+              <p>{group.label}</p>
+              <ul>
+                {group.pages.map((page) => (
+                  <li><a href={page.url} aria-current={page.slug === slug ? "page" : undefined}>{page.title}</a></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+      </details>
+    </aside>
+
+    <article class="doc-body">
+      <p class="eyebrow" data-n={String(index + 1).padStart(2, "0")}>{here.group}</p>
+      <h1>{entry.data.title}</h1>
+      <div class="prose">
+        <Content />
+      </div>
+      <nav class="doc-pager" aria-label={`${t.docs.prev} / ${t.docs.next}`}>
+        {previous ? <a href={previous.url}><span>← {t.docs.prev}</span>{previous.title}</a> : <span />}
+        {next ? <a class="is-next" href={next.url}><span>{t.docs.next} →</span>{next.title}</a> : <span />}
+      </nav>
+    </article>
+
+    <aside class="doc-toc">
+      {toc.length > 1 && (
+        <nav aria-label={t.docs.on_this_page}>
+          <p>{t.docs.on_this_page}</p>
+          <ul>
+            {toc.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}
+          </ul>
+        </nav>
+      )}
+    </aside>
+  </main>
+
+  <script is:inline>
+    if (matchMedia("(max-width: 960px)").matches) document.querySelector(".doc-menu").open = false;
+  </script>
+</Base>

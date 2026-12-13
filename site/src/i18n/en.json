@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "title": "Annuals for Home Assistant",
+    "description": "Try the dashboard card of the Annuals integration for Home Assistant: the real card, fed by a made-up household's birthdays, holidays and appointments."
+  },
+  "nav": {
+    "label": "Sections",
+    "try": "Try the card live",
+    "install": "Installation",
+    "theme": "Switch between light and dark",
+    "language": "Language of this page",
+    "docs": "Documentation"
+  },
+  "suggest": {
+    "text": "This page is also available in English.",
+    "go": "Switch",
+    "close": "Close"
+  },
+  "hero": {
+    "eyebrow": "Home Assistant integration",
+    "title_before": "Birthdays, holidays and every other day that counts, ",
+    "title_em": "on your dashboard",
+    "title_after": ".",
+    "lede": "Annuals counts the days to every yearly date and says which one it is – Anna's 30th, not just Anna's birthday. With public holidays, reminders and a card that reads as a list, an agenda or a timeline.",
+    "marketplace": "Open in the Marketplace",
+    "reasons": [
+      [
+        "30th",
+        "Know which one it is",
+        "Enter the year once and every event says which occurrence comes next. Round numbers mark themselves as important, and close family can be flagged VIP."
+      ],
+      [
+        "11 types",
+        "More than birthdays",
+        "Anniversaries, name days, memorials, pets, work anniversaries, your own dates on a rule such as the second Sunday in May, and one-time events that clean up after themselves."
+      ],
+      [
+        "250+",
+        "A country's holidays in a few clicks",
+        "Public, bank and school holidays of more than 250 countries and territories, picked one by one, and the days a stock exchange is closed, from New York to Tokyo."
+      ],
+      [
+        "CSV · ICS",
+        "Bring your list along",
+        "Import a whole contact list from a CSV file, an ICS calendar or a vCard, and export it again as a backup."
+      ],
+      [
+        "7 · 1 · 0",
+        "Reminded in time",
+        "A blueprint reminds you a week before, the day before and on the day: on your phone, on a speaker or as a to-do item. No YAML."
+      ],
+      [
+        "No YAML",
+        "One card, many readings",
+        "A list, an agenda, a timeline or a single line, with your own calendars and to-dos beside the events. Every colour, font and column is set in the visual editor."
+      ]
+    ]
+  },
+  "playground": {
+    "eyebrow": "Playground",
+    "title": "Change it. Fill the calendar. Watch it follow.",
+    "text": "On the left is the card's own visual editor, with every option it has – no YAML and no card-mod. The second tab is the household: whose day it is today and what Annuals knows about – people, holidays, stock exchange days and one-time events.",
+    "tab_editor": "Card editor",
+    "tab_station": "Household",
+    "format": "Start with",
+    "editor_hint": "This is the card's own editor, as Home Assistant shows it. The household has a to-do list and a family calendar to pick under Settings → Events.",
+    "wrong": "What is going on",
+    "sources": "What Annuals knows about",
+    "ha_language": "Home Assistant's language",
+    "tip": "Click the pin on an icon to tick off its to-do. With the calendar navigation on, page through the months.",
+    "yaml_head": "What the dashboard stores",
+    "reset": "Reset",
+    "copy": "Copy",
+    "yaml_note": "Only what you changed. Everything else follows the card's defaults, so a later version can improve them.",
+    "note": "The card on this page is the file the integration ships. The people, their dates, the to-dos and the appointments behind it are made up. The holidays are real: they belong to the country that goes with the chosen language, from the library Annuals uses. The buttons that add, edit and delete events from the card need Home Assistant and are not shown here."
+  },
+  "scenarios": {
+    "birthday": [
+      "A birthday today",
+      "{name} turns 30 today: a VIP, an important milestone, and a gift still on the to-do list."
+    ],
+    "ordinary": [
+      "An ordinary day",
+      "Nothing today. The next event is a few days away."
+    ],
+    "quiet": [
+      "Nothing entered yet",
+      "Annuals has no events. The card says so, in words you can change."
+    ]
+  },
+  "install": {
+    "eyebrow": "Install",
+    "title": "Four steps to the card.",
+    "steps": [
+      [
+        "Install the integration",
+        "Through the Marketplace (HACS), where it is in the default list, or by hand."
+      ],
+      [
+        "Add the integration",
+        "{settings} → {devices_services} → {add_integration}: search for Annuals. This sets up Annuals Settings and the calendars; there is nothing to fill in."
+      ],
+      [
+        "Add your events",
+        "On the integration's page, add an event: a name, a type and a day. Or import a CSV file, an ICS calendar, a vCard or a country's public holidays."
+      ],
+      [
+        "Put the card on a dashboard",
+        "{add_card} → Annuals. Everything on this page is set in its visual editor."
+      ]
+    ],
+    "docs": "Read the documentation"
+  },
+  "foot": {
+    "unofficial": "Unofficial.",
+    "disclaimer": "Holiday and stock exchange dates come from the open-source holidays library as they are; they can be incomplete or wrong. Annuals is not affiliated with Home Assistant or with any of the stock exchanges it lists.",
+    "simulated": "The household on this page is made up: the people, their dates, the to-dos and the appointments are invented. No data leaves your browser.",
+    "more": "More integrations:",
+    "more_text": "Have a look at {hub} to explore my other integrations.",
+    "thanks": "If one of my integrations has helped you, I'd be glad about a coffee or a beer.",
+    "coffee": "Buy me a ☕/🍺"
+  },
+  "client": {
+    "copied": "Copied"
+  },
+  "docs": {
+    "groups": {
+      "start": "Getting started",
+      "features": "Features",
+      "entities": "Entities",
+      "automations": "Automations",
+      "card": "Dashboard card",
+      "help": "Help"
+    },
+    "menu": "Documentation",
+    "on_this_page": "On this page",
+    "prev": "Previous",
+    "next": "Next"
+  },
+  "sources": {
+    "people": "People and their days",
+    "holidays": "Public holidays",
+    "market": "Stock exchange days",
+    "one_time": "One-time events"
+  }
+}

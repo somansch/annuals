@@ -1,0 +1,16 @@
+---
+import Doc from "../../../layouts/Doc.astro";
+import { SIDEBAR } from "../../../site.config.js";
+import { DEFAULT_LOCALE, LOCALES } from "../../../i18n/index.js";
+
+export function getStaticPaths() {
+  const pages = SIDEBAR.flatMap(({ pages }) => pages);
+  return Object.keys(LOCALES)
+    .filter((lang) => lang !== DEFAULT_LOCALE)
+    .flatMap((lang) => pages.map((page) => ({ params: { lang, slug: page === "overview" ? undefined : page }, props: { page } })));
+}
+const { lang } = Astro.params;
+const { page } = Astro.props;
+---
+
+<Doc lang={lang} slug={page} />

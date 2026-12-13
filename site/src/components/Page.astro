@@ -1,0 +1,161 @@
+---
+// The landing page: what the integration gives you, the live demo, the short way in.
+import "@fontsource/roboto/400.css";
+import "@fontsource/roboto/500.css";
+import Base from "../layouts/Base.astro";
+import { SITE, CARD_LANGUAGES } from "../site.config.js";
+import { SCENARIOS, SOURCES, HOUSEHOLD_DEFAULTS } from "../demo/household.js";
+import { LOCALES, localeUrl, withHaWords } from "../i18n/index.js";
+
+const { lang } = Astro.props;
+const t = LOCALES[lang].strings;
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const home = localeUrl(base, lang);
+const marketplace = SITE.marketplace;
+
+// The languages of the card, for the household tab's own language field.
+const cardLanguages = Object.entries(CARD_LANGUAGES);
+
+// What the page's script needs in this language.
+const client = {
+  ...t.client,
+  copy: t.playground.copy,
+  hints: Object.fromEntries(SCENARIOS.map((id) => [id, t.scenarios[id][1]])),
+};
+---
+
+<Base lang={lang} title={t.meta.title} description={t.meta.description}>
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">{t.hero.eyebrow}</p>
+          <h1>{t.hero.title_before}<em>{t.hero.title_em}</em>{t.hero.title_after}</h1>
+          <p class="lede">{t.hero.lede}</p>
+          <div class="actions">
+            <a class="button primary" href="#playground">{t.nav.try}</a>
+            <a class="button" href={marketplace}>{t.hero.marketplace}</a>
+          </div>
+        </div>
+        <ol class="reasons">
+          {t.hero.reasons.map(([figure, title, text]) => (
+            <li>
+              <span class="figure">{figure}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="playground" class="playground">
+        <div class="section-head">
+          <p class="eyebrow">{t.playground.eyebrow}</p>
+          <h2>{t.playground.title}</h2>
+          <p>{t.playground.text}</p>
+        </div>
+
+        <div class="bench">
+          <div class="controls">
+            <div class="tabs" role="tablist">
+              <button type="button" role="tab" data-tab="editor" aria-selected="true">{t.playground.tab_editor}</button>
+              <button type="button" role="tab" data-tab="station" aria-selected="false">{t.playground.tab_station}</button>
+            </div>
+
+            <div class="panel" data-panel="editor">
+              <fieldset class="chips">
+                <legend>{t.playground.format}</legend>
+                {["list", "agenda", "minimal", "timeline"].map((id) => (
+                  <label>
+                    <input type="radio" name="preset" data-preset value={id} checked={id === "list"} />
+                    <span data-preset-name={id}>{id}</span>
+                  </label>
+                ))}
+              </fieldset>
+              <div class="editor-mount ha-theme" data-editor>
+                <div class="card-skeleton"></div>
+              </div>
+              <p class="hint">{t.playground.editor_hint}</p>
+            </div>
+
+            <div class="panel" data-panel="station" hidden>
+              <fieldset class="chips">
+                <legend>{t.playground.wrong}</legend>
+                {SCENARIOS.map((id) => (
+                  <label>
+                    <input type="radio" name="scenario" data-household="scenario" value={id} checked={id === HOUSEHOLD_DEFAULTS.scenario} />
+                    <span>{t.scenarios[id][0]}</span>
+                  </label>
+                ))}
+                <p id="scenario-hint" class="hint"></p>
+              </fieldset>
+
+              <fieldset class="chips">
+                <legend>{t.playground.sources}</legend>
+                {SOURCES.map((id) => (
+                  <label>
+                    <input type="checkbox" data-household={id} checked={HOUSEHOLD_DEFAULTS[id]} />
+                    <span>{t.sources[id]}</span>
+                  </label>
+                ))}
+              </fieldset>
+
+              <label class="field">
+                <span>{t.playground.ha_language}</span>
+                <select id="language">
+                  {cardLanguages.map(([code, name]) => <option value={code} selected={code === lang}>{name}</option>)}
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="stage">
+            <div class="stage-card ha-theme">
+              <div class="card-mount" data-card>
+                <div class="card-skeleton"></div>
+              </div>
+            </div>
+            <p class="stage-tip">{t.playground.tip}</p>
+            <p class="note">{t.playground.note}</p>
+            <div class="yaml">
+              <div class="yaml-head">
+                <span>{t.playground.yaml_head}</span>
+                <span class="yaml-actions">
+                  <button id="reset" type="button">{t.playground.reset}</button>
+                  <button id="copy" type="button">{t.playground.copy}</button>
+                </span>
+              </div>
+              <pre><code id="yaml">type: custom:annuals-card</code></pre>
+              <p class="yaml-note">{t.playground.yaml_note}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="install" class="install">
+        <div class="section-head">
+          <p class="eyebrow">{t.install.eyebrow}</p>
+          <h2>{t.install.title}</h2>
+        </div>
+        <ol class="steps">
+          {t.install.steps.map(([title, text]) => (
+            <li>
+              <h3>{title}</h3>
+              <p>{withHaWords(lang, text)}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="actions">
+          <a class="button primary" href={marketplace}>{t.hero.marketplace}</a>
+          <a class="button" href={`${home}docs/`}>{t.install.docs}</a>
+        </div>
+      </section>
+    </main>
+
+  <p slot="foot">{t.foot.simulated}</p>
+  <Fragment slot="scripts">
+    <script type="application/json" id="i18n" set:html={JSON.stringify(client).replace(/</g, "\\u003c")} />
+    <script>
+      import "../demo/playground.js";
+    </script>
+  </Fragment>
+</Base>

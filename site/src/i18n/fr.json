@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "title": "Annuals pour Home Assistant",
+    "description": "Essayez la carte de tableau de bord de l'intégration Annuals pour Home Assistant : la vraie carte, alimentée par les anniversaires, les jours fériés et les rendez-vous d'un foyer inventé."
+  },
+  "nav": {
+    "label": "Sections",
+    "try": "Essayer la carte en direct",
+    "install": "Installation",
+    "theme": "Basculer entre clair et sombre",
+    "language": "Langue de cette page",
+    "docs": "Documentation"
+  },
+  "suggest": {
+    "text": "Cette page existe aussi en français.",
+    "go": "Changer",
+    "close": "Fermer"
+  },
+  "hero": {
+    "eyebrow": "Intégration pour Home Assistant",
+    "title_before": "Anniversaires, jours fériés et tous les autres jours qui comptent, ",
+    "title_em": "sur votre tableau de bord",
+    "title_after": ".",
+    "lede": "Annuals compte les jours jusqu'à chaque date annuelle et dit de quelle occurrence il s'agit – les 30 ans d'Anna, pas seulement l'anniversaire d'Anna. Avec les jours fériés, des rappels et une carte qui se lit comme une liste, un agenda ou une timeline.",
+    "marketplace": "Ouvrir dans le Marketplace",
+    "reasons": [
+      [
+        "30e",
+        "Savoir quel anniversaire arrive",
+        "Saisissez l'année une fois, et chaque événement dit quelle occurrence vient ensuite. Les chiffres ronds se marquent eux-mêmes comme importants, et la famille proche peut être marquée VIP."
+      ],
+      [
+        "11 types",
+        "Plus que des anniversaires",
+        "Dates commémoratives, fêtes, anniversaires de décès, animaux, anniversaires professionnels, vos propres dates selon une règle comme le deuxième dimanche de mai, et des événements ponctuels qui s'effacent d'eux-mêmes ensuite."
+      ],
+      [
+        "250+",
+        "Les jours fériés d'un pays en quelques clics",
+        "Jours fériés officiels et bancaires et vacances scolaires de plus de 250 pays et territoires, choisis un par un, et les jours de fermeture d'une bourse, de New York à Tokyo."
+      ],
+      [
+        "CSV · ICS",
+        "Apportez votre liste",
+        "Importez toute une liste de contacts depuis un fichier CSV, un calendrier ICS ou une vCard, et exportez-la à nouveau comme sauvegarde."
+      ],
+      [
+        "7 · 1 · 0",
+        "Prévenu à temps",
+        "Un blueprint vous rappelle l'événement une semaine avant, la veille et le jour même : sur votre téléphone, sur un haut-parleur ou sous forme de tâche. Sans YAML."
+      ],
+      [
+        "Sans YAML",
+        "Une carte, plusieurs lectures",
+        "Une liste, un agenda, une timeline ou une seule ligne, avec vos propres calendriers et tâches à côté des événements. Chaque couleur, police et colonne se règle dans l'éditeur visuel."
+      ]
+    ]
+  },
+  "playground": {
+    "eyebrow": "Terrain d'essai",
+    "title": "Modifiez-la. Remplissez le calendrier. Regardez-la suivre.",
+    "text": "À gauche se trouve l'éditeur visuel de la carte, avec toutes ses options – sans YAML et sans card-mod. Le second onglet est le foyer : qui est à l'honneur aujourd'hui et ce qu'Annuals connaît – personnes, jours fériés, jours de bourse et événements ponctuels.",
+    "tab_editor": "Éditeur de la carte",
+    "tab_station": "Foyer",
+    "format": "Commencer par",
+    "editor_hint": "C'est l'éditeur de la carte, tel que Home Assistant l'affiche. Le foyer a une liste de tâches et un calendrier familial à choisir sous Paramètres → Événements.",
+    "wrong": "Ce qui se passe",
+    "sources": "Ce qu'Annuals connaît",
+    "ha_language": "Langue de Home Assistant",
+    "tip": "Cliquez sur l'épingle d'une icône pour cocher sa tâche. Avec la navigation calendaire activée, parcourez les mois.",
+    "yaml_head": "Ce que le tableau de bord enregistre",
+    "reset": "Réinitialiser",
+    "copy": "Copier",
+    "yaml_note": "Seulement ce que vous avez modifié. Tout le reste suit les valeurs par défaut de la carte, pour qu'une version ultérieure puisse les améliorer.",
+    "note": "La carte de cette page est le fichier livré avec l'intégration. Les personnes, leurs dates, les tâches et les rendez-vous derrière elle sont inventés. Les jours fériés sont réels : ce sont ceux du pays associé à la langue choisie, issus de la bibliothèque qu'Annuals utilise. Les boutons qui ajoutent, modifient et suppriment des événements depuis la carte ont besoin de Home Assistant et ne sont pas affichés ici."
+  },
+  "scenarios": {
+    "birthday": [
+      "Un anniversaire aujourd'hui",
+      "{name} fête ses 30 ans aujourd'hui : VIP, un cap important, et un cadeau encore sur la liste de tâches."
+    ],
+    "ordinary": [
+      "Un jour ordinaire",
+      "Rien aujourd'hui. Le prochain événement est dans quelques jours."
+    ],
+    "quiet": [
+      "Rien de saisi pour l'instant",
+      "Annuals n'a aucun événement. La carte le dit, avec un texte que vous pouvez changer."
+    ]
+  },
+  "install": {
+    "eyebrow": "Installation",
+    "title": "Quatre étapes jusqu'à la carte.",
+    "steps": [
+      [
+        "Installer l'intégration",
+        "Via le Marketplace (HACS), où elle figure dans la liste par défaut, ou à la main."
+      ],
+      [
+        "Ajouter l'intégration",
+        "{settings} → {devices_services} → {add_integration} : recherchez Annuals. Cela crée les Paramètres Annuals et les calendriers ; il n'y a rien à remplir."
+      ],
+      [
+        "Ajouter vos événements",
+        "Sur la page de l'intégration, ajoutez un événement : un nom, un type et un jour. Ou importez un fichier CSV, un calendrier ICS, une vCard ou les jours fériés d'un pays."
+      ],
+      [
+        "Placer la carte sur un tableau de bord",
+        "{add_card} → Annuals. Tout ce que montre cette page se règle dans son éditeur visuel."
+      ]
+    ],
+    "docs": "Lire la documentation"
+  },
+  "foot": {
+    "unofficial": "Non officiel.",
+    "disclaimer": "Les dates des jours fériés et des jours de bourse proviennent telles quelles de la bibliothèque open source holidays ; elles peuvent être incomplètes ou erronées. Annuals n'est affilié ni à Home Assistant ni à aucune des bourses qu'il répertorie.",
+    "simulated": "Le foyer de cette page est inventé : les personnes, leurs dates, les tâches et les rendez-vous sont fictifs. Aucune donnée ne quitte votre navigateur.",
+    "more": "Autres intégrations :",
+    "more_text": "Rendez-vous sur {hub} pour découvrir mes autres intégrations.",
+    "thanks": "Si l'une de mes intégrations vous a aidé, un café ou une bière me ferait plaisir.",
+    "coffee": "Buy me a ☕/🍺"
+  },
+  "client": {
+    "copied": "Copié"
+  },
+  "docs": {
+    "groups": {
+      "start": "Premiers pas",
+      "features": "Fonctionnalités",
+      "entities": "Entités",
+      "automations": "Automatisations",
+      "card": "Carte de tableau de bord",
+      "help": "Aide"
+    },
+    "menu": "Documentation",
+    "on_this_page": "Sur cette page",
+    "prev": "Précédent",
+    "next": "Suivant"
+  },
+  "sources": {
+    "people": "Les personnes et leurs jours",
+    "holidays": "Jours fériés",
+    "market": "Jours de bourse",
+    "one_time": "Événements ponctuels"
+  }
+}

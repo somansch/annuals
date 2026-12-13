@@ -1,0 +1,23 @@
+---
+title: "Laiko juosta"
+description: "Įvykiai kaip horizontali ašis."
+---
+
+**Išdėstymo stilius** (Išdėstymas → Bendra) visą kortelę perjungia iš įprasto eilučių sąrašo į **laiko juostą**: kompaktišką horizontalią ašį su tašku kiekvienam matomam įvykiui (dydis ir vieta priklauso nuo to, kiek jis arti šiandienos), antraštės sakiniu artimiausiai arba paskutinei praėjusiai dienai ir mygtuku „Išsamiau“, kuris išskleidžia visą chronologinį sąrašą. Patogu siauram skilčių rodinio stulpeliui, į kurį netelpa visas eilučių sąrašas.
+
+![Laiko juostos išdėstymas, suskleistas](../../../assets/docs/annuals-card-timeline-example-1.png)
+
+Bakstelėjus **Išsamiau**, ta pati ašis išsiskleidžia į visą chronologinį sąrašą, nuo seniausio iki tolimiausio:
+
+![Laiko juostos išdėstymas, išskleistas išsamus sąrašas](../../../assets/docs/annuals-card-timeline-example-2.png)
+
+- **Antraštė** (Išdėstymas → Laiko juosta): pagal numatytuosius nustatymus antraštė rodo po vieną sakinį kiekvienam artimiausios (arba paskutinės praėjusios) dienos įvykiui, be apribojimo ir nieko netraukdama iš vėlesnių dienų. **Daugiausia įvykių per dieną** riboja, kiek antraštės eilučių duoda viena diena su keliais įvykiais – visi tos dienos įvykiai virš ribos vis tiek turi savo tašką ašyje, tik be antraštės eilutės. **Visada rodyti N artėjančių** visada rodo iš viso bent tiek antraštės eilučių ir prireikus įtraukia tolesnes dienas po artimiausios (kiekvienai vis tiek galioja minėta riba). Abu neprivalomi; palikite bet kurį tuščią, kad liktų pradinė, neribota vienos dienos elgsena.
+- **Parinktys** (Išdėstymas → Laiko juosta): **Rodyti visą vardą** rodo visą kiekvieno įvykio vardą (vardą + pavardę), o ne tik vardą, visur, kur išdėstymas naudoja vardą – antraštėje, taško patarime ir išskleidžiamame sąraše. **Rodyti šventės priesagą** po šventės pavadinimo prideda importuotą šalį (+ regioną), pvz., „Pioneer Day (US-UT)“. **Rodyti datą** pačioje pabaigoje skliaustuose prideda trumpą kalendorinę datą, pvz., „...po 3 dienų (rugpj. 6)“ – pačią įvykio dieną ji praleidžiama, nes sakinys ten jau baigiasi „...šiandien“. **Rodyti vietą** / **Rodyti laiką** / **Rodyti aprašymą** į tuos pačius pabaigos skliaustus prideda [įterpto išorinio kalendoriaus įvykio](../card-settings/#išoriniai-kalendoriai) vietą / laiko intervalą / aprašymą – išsamiau žr. ten; **Rodyti laiką** rodo ir [vienkartinio įvykio laiką](../one-time/#paros-laikas). **Bakstelėti atskaitą datai** (pagal numatytuosius nustatymus išjungta) padaro bakstelimą tik atskaitą sakinio pabaigoje ir pakeičia „...po 2 dienų“ į „...pr., 2026 m. rugpjūčio 3 d.“ bei atgal – antraštėje, taško patarime ir išskleistame sąraše, kiekviename atskirai. Kitaip nei **Rodyti datą**, ši parinktis veikia ir pačią įvykio dieną, nes klausimas, kokia data yra „šiandien“, yra būtent tai, ką norėtumėte sužinoti bakstelėję.
+- **Mygtukas „Daugiau“** (Išdėstymas → Laiko juosta): poraštės mygtukas šalia „Išsamiau“ atlieka savo nustatomą veiksmą – paprastai veiksmą Naršyti į prietaisų skydelį su visu sąrašo išdėstymu – ir visai paslepiamas, kol paliktas „Nieko“.
+- Skirtukas **Dizainas** (Išdėstymas → Dizainas) išvardija šio išdėstymo elementus, ir tik tol, kol laiko juosta yra aktyvus išdėstymo stilius. **Antraštė**, **Patarimas**, **Sąrašas (Išsamiau)** ir **Mygtukai „Išsamiau“ / „Daugiau“** turi po spalvą ir šriftą. **Laiko juostos linija** ir **Skiriamoji linija** turi po plotį, stilių (ištisinė, brūkšninė arba taškinė) ir spalvą – antroji skirta vertikaliai linijai, žyminčiai ribą tarp praėjusių ir būsimų įvykių, kuri piešiama tik tada, kai matomi praėję įvykiai. Žemiau jų esantis [Eilučių dizainas pagal įvykio tipą](../card-design/#eilučių-spalvos) valdo kiekvieno tipo taško ir piktogramos spalvą ašyje, antraštėje ir sąraše ir pakeičia įtaisytą numatytąją paletę.
+
+VIP, svarbių įvykių ir [užduočių](../card-settings/#užduotys) ženkleliai turi po atskirą laiko juostai skirtą spalvą (Išdėstymas → Paryškinimas), nepriklausomą nuo sąrašo išdėstymo, nes abu išdėstymai juos piešia skirtingai: čia VIP žvaigždė pakeičia patį tašką, svarbaus įvykio šauktukas yra iš karto kairėje nuo jo, o užduoties smeigtukas – iš karto dešinėje, tuo tarpu sąraše ženklelis yra eilutės piktogramos kampe. Rodomas tik aktyvaus išdėstymo spalvos laukas, nes kiekvienas nuspalvina lygiai vieną išdėstymą.
+
+Viskas, kas aprašyta aukščiau – taškų spalvos pagal įvykio tipą, antraštės / patarimo / sąrašo šriftai ir spalvos, piktogramos – pritaikoma taip pat, kaip ir įprastame sąrašo išdėstyme:
+
+![Laiko juostos išdėstymas su savais šriftais, spalvomis ir įvykių tipų spalvomis](/annuals/docs/annuals-card-timeline-example-3.gif)

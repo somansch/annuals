@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "title": "Annuals für Home Assistant",
+    "description": "Probiere die Dashboard-Karte der Annuals-Integration für Home Assistant aus: die echte Karte mit den Geburtstagen, Feiertagen und Terminen eines erfundenen Haushalts."
+  },
+  "nav": {
+    "label": "Abschnitte",
+    "try": "Karte live ausprobieren",
+    "install": "Installation",
+    "theme": "Zwischen hell und dunkel wechseln",
+    "language": "Sprache dieser Seite",
+    "docs": "Dokumentation"
+  },
+  "suggest": {
+    "text": "Diese Seite gibt es auch auf Deutsch.",
+    "go": "Wechseln",
+    "close": "Schließen"
+  },
+  "hero": {
+    "eyebrow": "Home-Assistant-Integration",
+    "title_before": "Geburtstage, Feiertage und jeder andere wichtige Tag ",
+    "title_em": "auf deinem Dashboard",
+    "title_after": ".",
+    "lede": "Annuals zählt die Tage bis zu jedem jährlichen Datum und sagt, das wievielte Mal es ist – Annas 30. Geburtstag, nicht nur Annas Geburtstag. Mit Feiertagen, Erinnerungen und einer Karte, die sich als Liste, Agenda oder Timeline liest.",
+    "marketplace": "Im Marketplace öffnen",
+    "reasons": [
+      [
+        "30.",
+        "Wissen, der wievielte es ist",
+        "Gib das Jahr einmal ein, und jedes Ereignis sagt, das wievielte als Nächstes kommt. Runde Zahlen markieren sich selbst als wichtig, und enge Familie lässt sich als VIP kennzeichnen."
+      ],
+      [
+        "11 Typen",
+        "Mehr als Geburtstage",
+        "Jahrestage, Namenstage, Gedenktage, Haustiere, Dienstjubiläen, eigene Tage nach einer Regel wie dem zweiten Sonntag im Mai und einmalige Ereignisse, die sich danach selbst löschen."
+      ],
+      [
+        "250+",
+        "Feiertage eines Landes mit wenigen Klicks",
+        "Gesetzliche Feiertage, Bankfeiertage und Schulferien aus mehr als 250 Ländern und Gebieten, einzeln auswählbar, dazu die Tage, an denen eine Börse geschlossen ist, von New York bis Tokio."
+      ],
+      [
+        "CSV · ICS",
+        "Bring deine Liste mit",
+        "Importiere eine ganze Kontaktliste aus einer CSV-Datei, einem ICS-Kalender oder einer vCard, und exportiere sie wieder als Sicherung."
+      ],
+      [
+        "7 · 1 · 0",
+        "Rechtzeitig erinnert",
+        "Ein Blueprint erinnert dich eine Woche vorher, am Tag davor und am Tag selbst: auf dem Handy, über einen Lautsprecher oder als Aufgabe. Ohne YAML."
+      ],
+      [
+        "Kein YAML",
+        "Eine Karte, viele Ansichten",
+        "Eine Liste, eine Agenda, eine Timeline oder eine einzelne Zeile, mit deinen eigenen Kalendern und Aufgaben daneben. Jede Farbe, Schrift und Spalte stellst du im visuellen Editor ein."
+      ]
+    ]
+  },
+  "playground": {
+    "eyebrow": "Spielwiese",
+    "title": "Ändere sie. Fülle den Kalender. Sieh zu, wie sie folgt.",
+    "text": "Links ist der eigene visuelle Editor der Karte mit allen Optionen – ohne YAML und ohne card-mod. Der zweite Tab ist der Haushalt: wer heute dran ist und was Annuals kennt – Menschen, Feiertage, Börsentage und einmalige Ereignisse.",
+    "tab_editor": "Karteneditor",
+    "tab_station": "Haushalt",
+    "format": "Beginnen mit",
+    "editor_hint": "Das ist der eigene Editor der Karte, so wie Home Assistant ihn zeigt. Der Haushalt hat eine To-do-Liste und einen Familienkalender, die du unter Einstellungen → Ereignisse auswählen kannst.",
+    "wrong": "Was gerade los ist",
+    "sources": "Was Annuals kennt",
+    "ha_language": "Sprache von Home Assistant",
+    "tip": "Klicke auf den Pin an einem Symbol, um die Aufgabe abzuhaken. Mit eingeschalteter Kalendernavigation blätterst du durch die Monate.",
+    "yaml_head": "Was das Dashboard speichert",
+    "reset": "Zurücksetzen",
+    "copy": "Kopieren",
+    "yaml_note": "Nur, was du geändert hast. Alles andere folgt den Vorgaben der Karte, damit eine spätere Version sie verbessern kann.",
+    "note": "Die Karte auf dieser Seite ist die Datei, die die Integration mitliefert. Die Menschen, ihre Daten, die Aufgaben und die Termine dahinter sind erfunden. Die Feiertage sind echt: Sie gehören zu dem Land, das zur gewählten Sprache passt, und stammen aus der Bibliothek, die Annuals nutzt. Die Knöpfe zum Hinzufügen, Bearbeiten und Löschen von Ereignissen brauchen Home Assistant und fehlen hier."
+  },
+  "scenarios": {
+    "birthday": [
+      "Heute ist Geburtstag",
+      "{name} wird heute 30: VIP, ein wichtiger runder Geburtstag, und ein Geschenk steht noch auf der Liste."
+    ],
+    "ordinary": [
+      "Ein normaler Tag",
+      "Heute ist nichts. Das nächste Ereignis ist ein paar Tage entfernt."
+    ],
+    "quiet": [
+      "Noch nichts eingetragen",
+      "Annuals hat keine Ereignisse. Die Karte sagt das, mit einem Text, den du ändern kannst."
+    ]
+  },
+  "install": {
+    "eyebrow": "Installieren",
+    "title": "Vier Schritte bis zur Karte.",
+    "steps": [
+      [
+        "Integration installieren",
+        "Über den Marketplace (HACS), wo sie in der Standardliste steht, oder von Hand."
+      ],
+      [
+        "Integration hinzufügen",
+        "{settings} → {devices_services} → {add_integration}: nach Annuals suchen. Das legt die Annuals-Einstellungen und die Kalender an; auszufüllen ist nichts."
+      ],
+      [
+        "Ereignisse eintragen",
+        "Füge auf der Seite der Integration ein Ereignis hinzu: Name, Typ und Tag. Oder importiere eine CSV-Datei, einen ICS-Kalender, eine vCard oder die Feiertage eines Landes."
+      ],
+      [
+        "Karte aufs Dashboard",
+        "{add_card} → Annuals. Alles auf dieser Seite wird im visuellen Editor eingestellt."
+      ]
+    ],
+    "docs": "Dokumentation lesen"
+  },
+  "foot": {
+    "unofficial": "Inoffiziell.",
+    "disclaimer": "Feiertage und Börsentage stammen unverändert aus der Open-Source-Bibliothek holidays; sie können unvollständig oder falsch sein. Annuals steht in keiner Verbindung zu Home Assistant oder einer der aufgeführten Börsen.",
+    "simulated": "Der Haushalt auf dieser Seite ist erfunden: die Menschen, ihre Daten, die Aufgaben und die Termine. Keine Daten verlassen deinen Browser.",
+    "more": "Weitere Integrationen:",
+    "more_text": "Schau auf {hub} vorbei, um meine anderen Integrationen zu erkunden.",
+    "thanks": "Wenn dir eine meiner Integrationen geholfen hat, freue ich mich über einen Kaffee oder ein Bier.",
+    "coffee": "Buy me a ☕/🍺"
+  },
+  "client": {
+    "copied": "Kopiert"
+  },
+  "docs": {
+    "groups": {
+      "start": "Erste Schritte",
+      "features": "Funktionen",
+      "entities": "Entitäten",
+      "automations": "Automationen",
+      "card": "Dashboard-Karte",
+      "help": "Hilfe"
+    },
+    "menu": "Dokumentation",
+    "on_this_page": "Auf dieser Seite",
+    "prev": "Zurück",
+    "next": "Weiter"
+  },
+  "sources": {
+    "people": "Menschen und ihre Tage",
+    "holidays": "Feiertage",
+    "market": "Börsentage",
+    "one_time": "Einmalige Ereignisse"
+  }
+}
