@@ -1297,7 +1297,6 @@ The recommended way. Annuals is in the default list of the Marketplace - the sto
 
 1. Click the button above, or open Marketplace (HACS) in Home Assistant and search for "Annuals"
 2. Click **Download**
-3. Restart Home Assistant
 
 ### Manual
 
