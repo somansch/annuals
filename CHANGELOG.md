@@ -2,6 +2,19 @@
 
 All notable changes to this integration are documented here.
 
+## v3.6.2
+
+No change to the integration or the card - this version brings the new website and the shorter README to the Marketplace.
+
+### Added
+- **A website with the documentation and a live demo of the card.** At [somansch.github.io/annuals](https://somansch.github.io/annuals/) you can try the card and its visual editor in the browser - as a list, an agenda, a minimal row or a timeline, on a made-up household - before installing anything. The documentation moved there too, in all 18 languages of the integration.
+
+### Changed
+- **The README is short now.** It keeps the overview, the quick start and the installation, and links to the website for everything else. A new badge in the header leads there.
+
+### Fixed
+- **What the documentation had wrong.** A one-time event with a time of day does show it on the card, and its calendar lists it as a timed entry - several places said Annuals events never have a time. Grandparents' Day in the United States is the Sunday after Labor Day, which a rule of the kind *first Sunday in September* does not describe; if you added it from that table, its date is a week early in most years. The entry for your own holiday names is called **Name and translations**.
+
 ## v3.6.1
 
 ### Fixed
@@ -473,7 +486,7 @@ The rule above changes nothing about **importing public holidays**: Thanksgiving
 - **Custom Lovelace card** (`custom:annuals-card`), bundled with the integration - no separate HACS frontend package needed. Configurable entirely through a visual editor (Config / Visibility / Layout tabs): event type filter, time window (days ahead/past, "soon" threshold), per-field show/hide, VIP/Important-only filters, per-field colors and fonts, past/today/soon row highlight tinting, VIP/Important badges with a choice of icon and color, and an optional card background color or image.
 - **VIP annual**: an optional per-event flag (settable in the event form or via CSV import) to permanently mark one event as VIP, independent of type or occurrence number. Exposed as the `vip` sensor attribute and as a dedicated filter/badge in the custom card.
 - **Important annual**: automatic milestone detection based on an event's upcoming occurrence number (e.g. an 18th, 30th, or 50th birthday). Configurable per event type under the new **Annual Settings** step (Annuals Settings hub entry → Configure), pre-filled with sensible cultural defaults. Exposed as the `important` sensor attribute and as a dedicated filter/badge in the custom card.
-- Full theming support for the custom card via `--annuals-*` CSS custom properties, each falling back to Home Assistant's own theme variables - see the README for the full list.
+- Full theming support for the custom card via `--annuals-*` CSS custom properties, each falling back to Home Assistant's own theme variables - see [CSS variables](https://somansch.github.io/annuals/docs/card-css/) for the full list.
 - Card editor UI (not just entity/config-flow text) now available in all 15 previously-supported languages, following the viewing user's own profile language.
 
 ### Changed
