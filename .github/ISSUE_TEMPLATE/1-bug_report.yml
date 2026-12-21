@@ -31,6 +31,7 @@ body:
         - Integration (setup, entities, actions)
         - Dashboard card
         - Card editor
+        - Blueprint
         - Not sure
     validations:
       required: true
