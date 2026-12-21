@@ -1,0 +1,79 @@
+name: "🐛 Bug report"
+description: "Something does not work as expected"
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check the [existing issues](https://github.com/somansch/annuals/issues?q=is%3Aissue) first.
+  - type: input
+    id: version
+    attributes:
+      label: "Annuals version"
+      description: "Settings > Devices & services > Annuals"
+      placeholder: "3.6.2"
+    validations:
+      required: true
+  - type: input
+    id: ha_version
+    attributes:
+      label: "Home Assistant version"
+      description: "Settings > About"
+      placeholder: "2026.12.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Where is the problem?"
+      options:
+        - Integration (setup, entities, actions)
+        - Dashboard card
+        - Card editor
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "What happened?"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "What did you expect?"
+    validations:
+      required: false
+  - type: textarea
+    id: config
+    attributes:
+      label: "Card YAML"
+      description: "For card problems. Edit the card > Show code editor."
+      render: yaml
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Log"
+      description: "Settings > System > Logs, search for annuals. Remove tokens and API keys before posting."
+      render: text
+    validations:
+      required: false
+  - type: input
+    id: browser
+    attributes:
+      label: "Browser or app"
+      description: "For card problems"
+      placeholder: "Chrome on Windows, Companion app on iOS..."
+    validations:
+      required: false
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: "Screenshot"
+      description: "Drag an image here"
+    validations:
+      required: false

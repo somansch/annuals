@@ -1,0 +1,29 @@
+name: "❓ Question"
+description: "Ask how to set it up or use it"
+title: "[Question]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The [documentation](https://somansch.github.io/annuals/) answers many questions on setup and card options.
+  - type: textarea
+    id: question
+    attributes:
+      label: "What would you like to know?"
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: "What have you tried?"
+    validations:
+      required: false
+  - type: textarea
+    id: config
+    attributes:
+      label: "Card YAML"
+      description: "If the question is about a card. Edit the card > Show code editor."
+      render: yaml
+    validations:
+      required: false
