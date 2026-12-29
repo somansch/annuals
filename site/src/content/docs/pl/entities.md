@@ -7,7 +7,7 @@ Każde dodane wydarzenie jest osobnym wpisem konfiguracji o tytule `<Type>: <Nam
 
 | Encja | Opis |
 |---|---|
-| `sensor.annuals_<type>_<name>` | Jedna na wydarzenie. Stan to liczba dni do następnego wystąpienia; nazwa wyświetlana to przetłumaczona nazwa wydarzenia poprzedzona typem (np. „Urodziny: Anna”). `<type>` w entity_id sprawia, że dwa wydarzenia o tej samej nazwie (np. urodziny i rocznica ślubu) nie kolidują ze sobą, i dotyczy każdego typu, także „Inne”. |
+| `sensor.annuals_<type>_<name>` | Jedna na wydarzenie. Stan to liczba dni do następnego wystąpienia (ujemna przy wydarzeniu jednorazowym [zachowanym po jego dacie](../one-time/#zachowywanie-wydarzenia-po-jego-dacie)); nazwa wyświetlana to przetłumaczona nazwa wydarzenia poprzedzona typem (np. „Urodziny: Anna”). `<type>` w entity_id sprawia, że dwa wydarzenia o tej samej nazwie (np. urodziny i rocznica ślubu) nie kolidują ze sobą, i dotyczy każdego typu, także „Inne”. |
 | `calendar.annuals_<type>` | Jedna na *typ* wydarzenia (łącznie jedenaście, razem ze Świętem i Giełdą), z nazwą w liczbie mnogiej (np. „Rocznice”), zbiera wszystkie wydarzenia danego typu ze wszystkich wpisów – otworzysz ją we wbudowanym panelu Kalendarz. |
 
 Atrybuty sensora każdego wydarzenia:
@@ -36,6 +36,7 @@ Atrybuty sensora każdego wydarzenia:
 | `category`, `country`, `subdivision`, `holiday_key` | Tylko wydarzenia `holiday` i `market` – kategoria zaimportowanego święta (zobacz [Święta](../holidays/)), kod kraju (dla wydarzenia `market` kod rynku, np. `XNYS`), kod regionu (pusty, jeśli żadnego nie wybrano) oraz stały klucz identyfikujący (np. „New Year's Day”), służący do połączenia daty rzeczywistej z jej zastępczym odpowiednikiem. Przy wszystkich innych typach `null` lub brak. |
 | `observed` | Tylko wydarzenia `holiday` – `true`, jeśli ta encja śledzi datę faktycznych obchodów święta (przesuniętą z weekendu), a nie jego datę dosłowną, zobacz [Święta](../holidays/). Przy wszystkich innych typach `false` lub brak. |
 | `end_date`, `days_until_end`, `duration_days`, `in_progress`, `reminder_message_end` | Tylko wielodniowe wydarzenia jednorazowe (zobacz [Wydarzenia trwające kilka dni](../one-time/#wydarzenia-trwające-kilka-dni)) – ostatni dzień jako data ISO, odliczanie do niego, liczba dni, które obejmuje wydarzenie, informacja, czy właśnie trwa, oraz przetłumaczona fraza odliczania do końca. Brak wszystkich przy wydarzeniach jednodniowych i przy każdym innym typie. |
+| `days_since` | Tylko wydarzenia jednorazowe [zachowane po ich dacie](../one-time/#zachowywanie-wydarzenia-po-jego-dacie) i dopiero po ich zakończeniu – liczba dni od ostatniego dnia wydarzenia. Brak wszędzie indziej. |
 | `break_part` | Tylko wydarzenia `holiday` – którą częścią wielodniowej przerwy jest ta encja: `start`, `end` lub `day` (zobacz [Ferie szkolne](../holidays/#ferie-szkolne-i-inne-przerwy-wielodniowe)). Przy świętach jednodniowych i wszystkich innych typach `null`, i właśnie dlatego filtr według tej wartości ich nie rusza. |
 
 Atrybuty kalendarza każdego typu (standardowe atrybuty encji kalendarza Home Assistant, odpowiadające bieżącemu albo najbliższemu wydarzeniu danego typu):

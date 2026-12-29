@@ -30,6 +30,7 @@ from .const import (
     CONF_IMPORTANT_THRESHOLDS,
     CONF_INTERVAL,
     CONF_INTERVAL_UNIT,
+    CONF_KEEP_AFTER,
     CONF_LANGUAGE,
     CONF_LAST_NAME,
     CONF_MONTH,
@@ -76,7 +77,7 @@ from .dates import (
     subdivision_name,
     weekday_rule,
 )
-from .helpers import holiday_span_suffix, reminder_in_days, ui_language
+from .helpers import holiday_span_suffix, reminder_days_ago, reminder_in_days, ui_language
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -214,12 +215,20 @@ class AnnualEventSensor(SensorEntity):
         # config_flow._validate_and_normalise), so the plain int() is safe.
         end_day: date | None = None
         in_progress = False
+        days_since: int | None = None
         if event_type == TYPE_ONE_TIME:
             occurrence, last_day = one_time_span(int(year), month, day, data.get(CONF_END_DATE))
             # Only reported for events that actually span several days, so a
             # plain one-time event's attributes stay exactly as they were.
             end_day = last_day if last_day != occurrence else None
             in_progress = occurrence <= today <= last_day
+            # Over, and kept after its date (see CONF_KEEP_AFTER in
+            # const.py). Counted from its last day, so a trip that ended
+            # yesterday is one day ago however long it was. An event that
+            # is over and not kept is only still here until the purge at
+            # midnight reaches it, and is left as it always was.
+            if last_day < today and data.get(CONF_KEEP_AFTER):
+                days_since = (today - last_day).days
             occurrence_num = None
             important = False
         elif interval_rule(data) is not None:
@@ -244,7 +253,19 @@ class AnnualEventSensor(SensorEntity):
         # "remind at 7, 1, 0"). It counts down to the start, hits 0 on the
         # first day, and stays there until the event is over - which the
         # "in_progress" attribute below is what distinguishes.
-        days = max(days_until(occurrence, today), 0) if in_progress else days_until(occurrence, today)
+        #
+        # The one exception is a one-time event kept after its date: there
+        # the count goes on past zero, -1 the day after its last day and so
+        # on, because "how long ago" is the whole reason it was kept. It
+        # carries on from the 0 the event held while it ran rather than
+        # jumping back to its first day, and no reminder set to 7, 1 or 0
+        # matches a negative number.
+        if days_since is not None:
+            days = -days_since
+        elif in_progress:
+            days = max(days_until(occurrence, today), 0)
+        else:
+            days = days_until(occurrence, today)
         self._attr_native_value = days
         self._attr_extra_state_attributes: dict[str, Any] = {
             "type": event_type,
@@ -299,6 +320,11 @@ class AnnualEventSensor(SensorEntity):
             self._attr_extra_state_attributes.update(
                 {"weekday": rule[0], "nth": rule[1]}
             )
+        if days_since is not None:
+            # Only present on a one-time event that is over and kept after
+            # its date. The state above with its sign turned: 12 where the
+            # state is -12.
+            self._attr_extra_state_attributes["days_since"] = days_since
         if end_day is not None:
             # Only present on a one-time event that spans several days (see
             # CONF_END_DATE) - absent everywhere else, so anything reading
@@ -503,6 +529,9 @@ class AnnualEventSensor(SensorEntity):
             return None
         strings: dict[str, str] = self._hass_ref.data.get(DOMAIN, {}).get(DATA_REMINDER_STRINGS, {})
         suffix = "_deceased" if deceased else ""
+        if days < 0:
+            # A one-time event kept after its date (see _update_state).
+            return reminder_days_ago(strings, -days)
         if days == 0:
             return strings.get("today" + suffix, strings.get("today", "Today"))
         if days == 1:

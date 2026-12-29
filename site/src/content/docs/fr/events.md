@@ -10,7 +10,7 @@ Le premier écran demande **de quel genre d'événement il s'agit**, car la rép
 | | Genre | Couvre |
 |---|---|---|
 | 🎂 | **Une date annuelle pour quelqu'un** | Anniversaire, Date commémorative, Fête, Anniversaire de mariage, Anniversaire de décès, Anniversaire d'animal, Anniversaire professionnel |
-| ⏳ | **Un événement ponctuel** | Événement ponctuel - une date unique, supprimée automatiquement une fois passée |
+| ⏳ | **Un événement ponctuel** | Événement ponctuel - une date unique, supprimée automatiquement une fois passée, sauf si vous la conservez |
 | 🗓️ | **Un événement personnalisé** | Personnalisé - votre propre date annuelle, à un jour donné ou selon une [règle](#des-dates-qui-sont-une-règle-pas-un-jour) |
 
 Chaque genre reçoit ensuite un formulaire ne portant que ses propres champs, au lieu d'un formulaire unique portant tous les champs avec des libellés expliquant à quels types ils ne s'appliquent pas. Modifier un événement plus tard saute cet écran : l'événement a déjà choisi son genre, **Configurer** ouvre donc directement son formulaire.
@@ -27,6 +27,7 @@ Chaque genre reçoit ensuite un formulaire ne portant que ses propres champs, au
 | **Année** | À saisir directement (une frappe au lieu d'un sélecteur). Optionnelle pour un événement annuel ou personnalisé - laissez-la vide si elle est inconnue et l'attribut `occurrence_number` est masqué, puisqu'il ne peut pas être calculé sans année de départ. Obligatoire pour un **événement ponctuel**, qui est une date exacte et n'a pas d'année inconnue à laisser vide. |
 | **Date de fin** | **Événements ponctuels uniquement**, optionnel - voir [Des événements sur plusieurs jours](../one-time/#des-événements-sur-plusieurs-jours). |
 | **Heure** / **Heure de fin** | **Événements ponctuels uniquement**, optionnel - voir [Une heure dans la journée](../one-time/#une-heure-dans-la-journée). |
+| **Conserver après la date** / **Jours de conservation** | **Événements ponctuels uniquement**, optionnel - voir [Conserver un événement après sa date](../one-time/#conserver-un-événement-après-sa-date). |
 | **Position dans le mois** / **Jour de la semaine** | **Événements personnalisés uniquement**, optionnel, les deux ensemble - voir [Des dates qui sont une règle, pas un jour](#des-dates-qui-sont-une-règle-pas-un-jour). |
 | **Se répète tous les** / **…mois ou années** | **Événements personnalisés uniquement**, optionnel, les deux ensemble - voir [Des dates qui se répètent après quelques mois ou années](#des-dates-qui-se-répètent-après-quelques-mois-ou-années). |
 | **Icône personnalisée** | Optionnel. Le sélecteur d'icônes natif de Home Assistant. Laissez vide pour utiliser l'icône par défaut du type. |
@@ -45,7 +46,7 @@ Chaque genre reçoit ensuite un formulaire ne portant que ses propres champs, au
 | Personnalisé | `mdi:calendar-heart` |
 | Événement ponctuel | `mdi:timer-sand` |
 
-**Événement ponctuel** diffère de tous les autres types : il ne revient jamais, son Année est donc obligatoire (et non optionnelle), et il n'a ni numéro d'occurrence ni jalon dans les Paramètres Annual. Une fois sa date passée, il est supprimé automatiquement au minuit suivant - aucun ménage manuel n'est nécessaire. Il est destiné à une chose unique et datée jusqu'à laquelle vous voulez un décompte, par ex. des vacances familiales réservées, qui n'a aucune raison de rester une fois passée.
+**Événement ponctuel** diffère de tous les autres types : il ne revient jamais, son Année est donc obligatoire (et non optionnelle), et il n'a ni numéro d'occurrence ni jalon dans les Paramètres Annual. Une fois sa date passée, il est supprimé automatiquement au minuit suivant - aucun ménage manuel n'est nécessaire. Il est destiné à une chose unique et datée jusqu'à laquelle vous voulez un décompte, par ex. des vacances familiales réservées, qui n'a aucune raison de rester une fois passée. Quand elle en a une - une date à partir de laquelle compter les jours écoulés - activez [Conserver après la date](../one-time/#conserver-un-événement-après-sa-date).
 
 Deux autres types, **Jour férié** et **Bourse**, ne sont pas proposés dans ce formulaire - un jour férié n'a pas de jour/mois/année unique à lui (la date d'un jour férié varie selon le pays et l'année), il n'est donc jamais créé que via [Importer des jours fériés](../holidays/), et un jour de bourse via [son propre import](../stock-exchange/).
 

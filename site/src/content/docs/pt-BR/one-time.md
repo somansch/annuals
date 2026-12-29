@@ -3,7 +3,7 @@ title: "Eventos únicos"
 description: "Uma contagem regressiva para uma única data: por vários dias, com horário e nos cartões do próprio Home Assistant."
 ---
 
-Um evento único é uma única data que não volta: uma viagem reservada, um compromisso, uma entrega. Ele precisa de um ano, não tem número de ocorrência e é excluído na meia-noite depois que termina.
+Um evento único é uma única data que não volta: uma viagem reservada, um compromisso, uma entrega. Ele precisa de um ano, não tem número de ocorrência e é excluído na meia-noite depois que termina - a menos que você o [mantenha](#manter-um-evento-depois-da-data).
 
 ## Eventos que duram vários dias
 
@@ -29,6 +29,39 @@ Um evento único pode receber uma **Hora** - o show às 20:00, o voo às 06:15 -
 - O sensor traz `time` e `end_time` como atributos, e o [CSV](../import-csv/) como duas colunas com os mesmos nomes.
 
 Uma hora de término precisa de uma hora de início e, em um evento de um só dia, tem de ser depois dela; em um de vários dias ela fica no último dia, então qualquer hora desse dia serve.
+
+## Manter um evento depois da data
+
+Ative **Manter depois da data** e o evento não é excluído quando termina. Ele passa então a contar no outro sentido: os dias desde então. É disso que um cartão de "dias desde" precisa - o dia em que você se mudou, o dia em que parou de fumar.
+
+![Os dois campos no formulário de um evento único: o interruptor Manter depois da data e Dias para manter](../../../assets/docs/one-time-keep-event.png)
+
+- **Dias para manter** diz por quanto tempo ele fica: o evento é excluído esse número de dias depois que termina. Vazio, ele fica até você mesmo excluí-lo. O número só é usado enquanto o interruptor está ativado.
+- O sensor continua contando depois do zero: `-1` no dia seguinte, `-2` no dia depois desse. O mesmo número sem o sinal de menos é o atributo `days_since`, que só existe depois que o evento termina. `reminder_message` diz "Ontem" e "12 dias atrás".
+- Um [evento de vários dias](#eventos-que-duram-vários-dias) conta a partir do seu **último** dia, e os dias para manter também contam a partir dele.
+- O **[cartão de dashboard](../card/)** o lista como evento passado - *12 dias atrás* - enquanto ele for mantido, seja qual for o valor de *Dias no passado* do próprio cartão. Um evento de vários dias é então uma só linha, no seu último dia.
+- A **entidade de calendário** o mantém na sua data, como qualquer entrada passada.
+- O **[blueprint de lembretes](../blueprint/)** não lembra dele: os "dias antes" do blueprint nunca correspondem a uma contagem negativa.
+- O [CSV](../import-csv/) traz os dois como as colunas `keep_after` e `keep_days`.
+
+![O cartão listando quatro eventos únicos mantidos como linhas passadas, de ontem a 3 anos atrás, acima dos eventos que ainda estão por vir](../../../assets/docs/one-time-keep-event-card.png)
+
+O evento pode estar no passado quando você o cria. Um cartão Markdown que conta a partir dele:
+
+```yaml
+type: markdown
+content: >
+  {% set event = 'sensor.annuals_one_time_moved_in' %}
+
+  ## {{ state_attr(event, 'full_name') }}
+
+  {% set days = state_attr(event, 'days_since') %}
+  {% if days is none %}
+  Not yet - {{ states(event) }} days to go
+  {% else %}
+  **{{ days }} days** since {{ state_attr(event, 'next_date') }}
+  {% endif %}
+```
 
 ## Nos cartões do próprio Home Assistant
 

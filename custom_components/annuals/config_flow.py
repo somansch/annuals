@@ -44,6 +44,8 @@ from .const import (
     CONF_IMPORT_SOURCE,
     CONF_INTERVAL,
     CONF_INTERVAL_UNIT,
+    CONF_KEEP_AFTER,
+    CONF_KEEP_DAYS,
     CONF_LANGUAGE,
     CONF_LAST_NAME,
     CONF_MONTH,
@@ -358,6 +360,28 @@ def _time_fields(defaults: dict, group: str) -> dict:
     }
 
 
+def _keep_fields(defaults: dict, group: str) -> dict:
+    """Keep the event after it is over, and for how many days (see
+    CONF_KEEP_AFTER) - one-time events only, the one shape that is ever
+    removed on its own.
+
+    The number has no default= for the same reason as the year: an emptied
+    field is left out of the payload, and a default would put the stored
+    number straight back, so "kept for 30 days" could never become "kept".
+    """
+    if group != GROUP_ONE_TIME:
+        return {}
+    return {
+        vol.Optional(
+            CONF_KEEP_AFTER, default=bool(defaults.get(CONF_KEEP_AFTER, False))
+        ): selector({"boolean": {}}),
+        vol.Optional(
+            CONF_KEEP_DAYS,
+            description={"suggested_value": defaults.get(CONF_KEEP_DAYS)},
+        ): selector({"number": {"min": 1, "max": 36500, "mode": "box"}}),
+    }
+
+
 def _as_option(value: int | str | None) -> str | None:
     """A stored number as the string its select selector deals in."""
     return None if _blank(value) else str(value)
@@ -513,6 +537,7 @@ def _event_schema(
             **_year_field(defaults, group),
             **_end_date_field(defaults, group),
             **_time_fields(defaults, group),
+            **_keep_fields(defaults, group),
             **(_interval_fields(defaults) if group == GROUP_CUSTOM else {}),
             **(_rule_fields(defaults) if group == GROUP_CUSTOM else {}),
             # Native icon picker (searchable MDI grid) instead of a plain
@@ -659,6 +684,16 @@ def _validate_and_normalise(user_input: dict) -> tuple[dict | None, dict[str, st
     if EVENT_TYPE_GROUP.get(user_input[CONF_EVENT_TYPE]) != GROUP_RECURRING:
         person = None
 
+    # Kept after its date (see CONF_KEEP_AFTER): one-time events only,
+    # dropped elsewhere - nothing else is ever removed on its own. The
+    # number of days is stored whatever the switch says and only read while
+    # it is on, so switching it off and on again does not lose it.
+    keep_after = bool(user_input.get(CONF_KEEP_AFTER, False))
+    keep_days = user_input.get(CONF_KEEP_DAYS)
+    keep_days = None if _blank(keep_days) else int(keep_days)
+    if user_input[CONF_EVENT_TYPE] != TYPE_ONE_TIME:
+        keep_after, keep_days = False, None
+
     data = {
         CONF_EVENT_NAME: name,
         CONF_LAST_NAME: user_input.get(CONF_LAST_NAME, "").strip(),
@@ -685,6 +720,8 @@ def _validate_and_normalise(user_input: dict) -> tuple[dict | None, dict[str, st
         CONF_INTERVAL_UNIT: interval_unit if not _blank(interval) else None,
         CONF_TIME: time_value,
         CONF_END_TIME: end_time_value,
+        CONF_KEEP_AFTER: keep_after,
+        CONF_KEEP_DAYS: keep_days,
     }
     return data, errors
 
@@ -863,6 +900,17 @@ def _parse_csv_rows(text: str) -> tuple[list[dict], list[str]]:
             if end_time_value is not None and not end_date and end_time_value <= time_value:
                 errors.append(f"line {line_no}: end_time must be after time")
                 continue
+        # Kept after its date, and for how many days (see CONF_KEEP_AFTER) -
+        # optional columns again, and one-time rows only.
+        keep_after = row.get("keep_after", "").lower() in _CSV_TRUE_VALUES
+        keep_days = row.get("keep_days", "")
+        if keep_after or keep_days:
+            if event_type != TYPE_ONE_TIME:
+                errors.append(f"line {line_no}: keep_after and keep_days are for one-time events only")
+                continue
+            if keep_days and (not keep_days.isdigit() or int(keep_days) < 1):
+                errors.append(f"line {line_no}: keep_days must be a whole number of days, 1 or more")
+                continue
         person = row.get("person", "") or None
         if person and not person.startswith("person."):
             errors.append(f"line {line_no}: person must be a person.* entity id")
@@ -891,6 +939,8 @@ def _parse_csv_rows(text: str) -> tuple[list[dict], list[str]]:
                 CONF_INTERVAL_UNIT: interval_unit if interval else None,
                 CONF_TIME: time_value,
                 CONF_END_TIME: end_time_value,
+                CONF_KEEP_AFTER: keep_after,
+                CONF_KEEP_DAYS: int(keep_days) if keep_days else None,
             }
         )
     return rows, errors

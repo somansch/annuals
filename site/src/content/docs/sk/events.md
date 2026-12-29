@@ -10,7 +10,7 @@ Prvá obrazovka sa pýta, **o aký druh udalosti ide**, pretože od odpovede zá
 | | Druh | Zahŕňa |
 |---|---|---|
 | 🎂 | **Ročný dátum pre niekoho** | Narodeniny, Výročie, Meniny, Výročie svadby, Spomienka, Narodeniny domáceho maznáčika, Pracovné výročie |
-| ⏳ | **Jednorazová udalosť** | Jednorazová udalosť - jediný dátum, ktorý sa po uplynutí automaticky odstráni |
+| ⏳ | **Jednorazová udalosť** | Jednorazová udalosť - jediný dátum, ktorý sa po uplynutí automaticky odstráni, pokiaľ si ho neponecháte |
 | 🗓️ | **Vlastná udalosť** | Vlastná udalosť - váš vlastný ročný dátum, v konkrétny deň alebo podľa [pravidla](#dátumy-ktoré-sú-pravidlom-nie-dňom) |
 
 Každý druh potom dostane formulár iba s vlastnými poľami, namiesto jedného formulára so všetkými poľami a popismi, ktorých typov sa netýkajú. Pri neskoršej úprave udalosti sa táto obrazovka preskočí: udalosť už svoj druh má, takže **Konfigurovať** otvorí priamo jej formulár.
@@ -27,6 +27,7 @@ Každý druh potom dostane formulár iba s vlastnými poľami, namiesto jedného
 | **Rok** | Napíšte ho priamo (rýchlejšie než výber dátumu). Pri ročnej alebo vlastnej udalosti voliteľný - ak je neznámy, nechajte ho prázdny a atribút `occurrence_number` sa skryje, pretože bez počiatočného roka sa nedá vypočítať. Povinný pri **jednorazovej udalosti**, ktorá je jedným presným dátumom a nemá neznámy rok, ktorý by mohol zostať prázdny. |
 | **Dátum ukončenia** | **Iba jednorazové udalosti**, voliteľné - pozri [Udalosti na viac dní](../one-time/#udalosti-na-viac-dní). |
 | **Čas** / **Čas konca** | **Iba jednorazové udalosti**, voliteľné - pozri [Čas dňa](../one-time/#čas-dňa). |
+| **Ponechať po dátume** / **Počet dní ponechania** | **Iba jednorazové udalosti**, voliteľné - pozri [Ponechanie udalosti po dátume](../one-time/#ponechanie-udalosti-po-dátume). |
 | **Poradie v mesiaci** / **Deň v týždni** | **Iba vlastné udalosti**, voliteľné, obe spolu - pozri [Dátumy, ktoré sú pravidlom, nie dňom](#dátumy-ktoré-sú-pravidlom-nie-dňom). |
 | **Opakuje sa každých** / **…mesiacov alebo rokov** | **Iba vlastné udalosti**, voliteľné, obe spolu - pozri [Dátumy, ktoré sa opakujú každých niekoľko mesiacov alebo rokov](#dátumy-ktoré-sa-opakujú-každých-niekoľko-mesiacov-alebo-rokov). |
 | **Vlastná ikona** | Voliteľné. Natívny výber ikon Home Assistant. Ak zostane prázdne, použije sa predvolená ikona typu. |
@@ -45,7 +46,7 @@ Každý druh potom dostane formulár iba s vlastnými poľami, namiesto jedného
 | Vlastná udalosť | `mdi:calendar-heart` |
 | Jednorazová udalosť | `mdi:timer-sand` |
 
-**Jednorazová udalosť** sa líši od všetkých ostatných typov: nikdy sa neopakuje, preto je jej rok povinný (nie voliteľný) a nemá poradové číslo ani míľnik v Nastaveniach výročí. Keď jej dátum uplynie, nasledujúcu polnoc sa automaticky odstráni - netreba nič ručne upratovať. Je určená pre jednu datovanú vec, ku ktorej chcete odpočítavať, napr. zarezervovanú rodinnú dovolenku, a ktorá nemá dôvod zostávať, keď už je po nej.
+**Jednorazová udalosť** sa líši od všetkých ostatných typov: nikdy sa neopakuje, preto je jej rok povinný (nie voliteľný) a nemá poradové číslo ani míľnik v Nastaveniach výročí. Keď jej dátum uplynie, nasledujúcu polnoc sa automaticky odstráni - netreba nič ručne upratovať. Je určená pre jednu datovanú vec, ku ktorej chcete odpočítavať, napr. zarezervovanú rodinnú dovolenku, a ktorá nemá dôvod zostávať, keď už je po nej. Ak taký dôvod má - dátum, od ktorého sa počítajú dni -, zapnite [Ponechať po dátume](../one-time/#ponechanie-udalosti-po-dátume).
 
 Ďalšie dva typy, **Sviatok** a **Burza**, sa v tomto formulári neponúkajú - sviatok nemá jeden vlastný deň/mesiac/rok (dátum štátneho sviatku sa mení podľa krajiny a roka), takže vzniká vždy iba cez [Import štátnych sviatkov](../holidays/) a deň burzy cez [vlastný import](../stock-exchange/).
 

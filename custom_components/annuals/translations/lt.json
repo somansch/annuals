@@ -122,7 +122,7 @@
         "step": {
             "user": {
                 "title": "Pridėti įvykį",
-                "description": "Kokio tipo įvykis tai yra?\n\n**Metinis** apima gimtadienį, sukaktį, vardadienį, vestuvių sukaktį, atminimą, gyvūno gimtadienį ir darbo sukaktį. **Vienkartinis** - viena data, kuri po pabaigos išsitrina pati. **Pasirinktinis** - jūsų pačių metinė data, nustatoma konkrečiai dienai arba pagal taisyklę.",
+                "description": "Kokio tipo įvykis tai yra?\n\n**Metinis** apima gimtadienį, sukaktį, vardadienį, vestuvių sukaktį, atminimą, gyvūno gimtadienį ir darbo sukaktį. **Vienkartinis** - viena data, kuri po pabaigos išsitrina pati, nebent ją paliekate. **Pasirinktinis** - jūsų pačių metinė data, nustatoma konkrečiai dienai arba pagal taisyklę.",
                 "menu_options": {
                     "recurring": "{icon_recurring} Metinė data kam nors",
                     "one_time": "{icon_one_time} Vienkartinis įvykis",
@@ -151,7 +151,7 @@
             },
             "one_time": {
                 "title": "Pridėti vienkartinį įvykį",
-                "description": "Viena data, iki kurios skaičiuojama. Jis niekada nepasikartoja, todėl metai privalomi, ir jis automatiškai ištrinamas vidurnaktį po pabaigos.\n\nNurodykite pabaigos datą ir jis taps kelių dienų įvykiu - kelione, konferencija, viešnage.",
+                "description": "Viena data, iki kurios skaičiuojama. Jis niekada nepasikartoja, todėl metai privalomi, ir jis automatiškai ištrinamas vidurnaktį po pabaigos - nebent paliekate jį po datos.\n\nNurodykite pabaigos datą ir jis taps kelių dienų įvykiu - kelione, konferencija, viešnage.",
                 "data": {
                     "name": "Vardas",
                     "last_name": "Pavardė (neprivaloma)",
@@ -162,12 +162,16 @@
                     "end_date": "Pabaigos data (neprivaloma - padaro jį kelių dienų įvykiu)",
                     "time": "Laikas (neprivaloma)",
                     "end_time": "Pabaigos laikas (neprivaloma)",
+                    "keep_after": "Palikti po datos",
+                    "keep_days": "Kiek dienų palikti (neprivaloma)",
                     "icon": "Piktograma (neprivaloma)",
                     "vip": "VIP"
                 },
                 "data_description": {
                     "time": "Kada tą dieną jis prasideda. Tada kalendoriaus įraše yra laikas ir prietaisų skydelio kortelė jį rodo.",
-                    "end_time": "Kada jis baigiasi - pabaigos datos dieną, jei ji yra, kitu atveju tą pačią dieną. Reikalingas pradžios laikas; palikus tuščią, kalendoriaus įrašas trunka valandą."
+                    "end_time": "Kada jis baigiasi - pabaigos datos dieną, jei ji yra, kitu atveju tą pačią dieną. Reikalingas pradžios laikas; palikus tuščią, kalendoriaus įrašas trunka valandą.",
+                    "keep_after": "Įvykis lieka ir pasibaigęs, ir skaičiuoja praėjusias dienas.",
+                    "keep_days": "Jis ištrinamas praėjus tiek dienų po pabaigos. Palikus tuščią, jis lieka, kol jį ištrinsite. Naudojama tik su aukščiau esančiu jungikliu."
                 }
             },
             "custom": {
@@ -226,12 +230,16 @@
                     "end_date": "Pabaigos data (neprivaloma - padaro jį kelių dienų įvykiu)",
                     "time": "Laikas (neprivaloma)",
                     "end_time": "Pabaigos laikas (neprivaloma)",
+                    "keep_after": "Palikti po datos",
+                    "keep_days": "Kiek dienų palikti (neprivaloma)",
                     "icon": "Piktograma (neprivaloma)",
                     "vip": "VIP"
                 },
                 "data_description": {
                     "time": "Kada tą dieną jis prasideda. Tada kalendoriaus įraše yra laikas ir prietaisų skydelio kortelė jį rodo.",
-                    "end_time": "Kada jis baigiasi - pabaigos datos dieną, jei ji yra, kitu atveju tą pačią dieną. Reikalingas pradžios laikas; palikus tuščią, kalendoriaus įrašas trunka valandą."
+                    "end_time": "Kada jis baigiasi - pabaigos datos dieną, jei ji yra, kitu atveju tą pačią dieną. Reikalingas pradžios laikas; palikus tuščią, kalendoriaus įrašas trunka valandą.",
+                    "keep_after": "Įvykis lieka ir pasibaigęs, ir skaičiuoja praėjusias dienas.",
+                    "keep_days": "Jis ištrinamas praėjus tiek dienų po pabaigos. Palikus tuščią, jis lieka, kol jį ištrinsite. Naudojama tik su aukščiau esančiu jungikliu."
                 }
             },
             "reconfigure_custom": {
@@ -553,12 +561,16 @@
                     "end_date": "Pabaigos data (neprivaloma - padaro jį kelių dienų įvykiu)",
                     "time": "Laikas (neprivaloma)",
                     "end_time": "Pabaigos laikas (neprivaloma)",
+                    "keep_after": "Palikti po datos",
+                    "keep_days": "Kiek dienų palikti (neprivaloma)",
                     "icon": "Piktograma (neprivaloma)",
                     "vip": "VIP"
                 },
                 "data_description": {
                     "time": "Kada tą dieną jis prasideda. Tada kalendoriaus įraše yra laikas ir prietaisų skydelio kortelė jį rodo.",
-                    "end_time": "Kada jis baigiasi - pabaigos datos dieną, jei ji yra, kitu atveju tą pačią dieną. Reikalingas pradžios laikas; palikus tuščią, kalendoriaus įrašas trunka valandą."
+                    "end_time": "Kada jis baigiasi - pabaigos datos dieną, jei ji yra, kitu atveju tą pačią dieną. Reikalingas pradžios laikas; palikus tuščią, kalendoriaus įrašas trunka valandą.",
+                    "keep_after": "Įvykis lieka ir pasibaigęs, ir skaičiuoja praėjusias dienas.",
+                    "keep_days": "Jis ištrinamas praėjus tiek dienų po pabaigos. Palikus tuščią, jis lieka, kol jį ištrinsite. Naudojama tik su aukščiau esančiu jungikliu."
                 }
             },
             "edit_custom": {

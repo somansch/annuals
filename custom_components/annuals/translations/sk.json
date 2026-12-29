@@ -122,7 +122,7 @@
         "step": {
             "user": {
                 "title": "Pridať udalosť",
-                "description": "O aký druh udalosti ide?\n\n**Ročný dátum** zahŕňa narodeniny, výročie, meniny, výročie svadby, spomienku, narodeniny domáceho maznáčika a pracovné výročie. **Jednorazová** je jediný dátum, ktorý sa po uplynutí sám vymaže. **Vlastná** je vaša vlastná ročná udalosť – v konkrétny deň alebo podľa pravidla.",
+                "description": "O aký druh udalosti ide?\n\n**Ročný dátum** zahŕňa narodeniny, výročie, meniny, výročie svadby, spomienku, narodeniny domáceho maznáčika a pracovné výročie. **Jednorazová** je jediný dátum, ktorý sa po uplynutí sám vymaže, pokiaľ ho neponecháte. **Vlastná** je vaša vlastná ročná udalosť – v konkrétny deň alebo podľa pravidla.",
                 "menu_options": {
                     "recurring": "{icon_recurring} Ročný dátum pre niekoho",
                     "one_time": "{icon_one_time} Jednorazová udalosť",
@@ -151,7 +151,7 @@
             },
             "one_time": {
                 "title": "Pridať jednorazovú udalosť",
-                "description": "Jediný dátum, do ktorého sa odpočítava. Nikdy sa neopakuje, preto je rok povinný, a záznam sa automaticky vymaže o polnoci po jeho skončení.\n\nS dátumom ukončenia z neho bude viacdňová udalosť – cesta, konferencia, pobyt.",
+                "description": "Jediný dátum, do ktorého sa odpočítava. Nikdy sa neopakuje, preto je rok povinný, a záznam sa automaticky vymaže o polnoci po jeho skončení – pokiaľ ho neponecháte po dátume.\n\nS dátumom ukončenia z neho bude viacdňová udalosť – cesta, konferencia, pobyt.",
                 "data": {
                     "name": "Meno",
                     "last_name": "Priezvisko (voliteľné)",
@@ -162,12 +162,16 @@
                     "end_date": "Dátum ukončenia (voliteľné – vytvorí viacdňovú udalosť)",
                     "time": "Čas (voliteľné)",
                     "end_time": "Čas konca (voliteľné)",
+                    "keep_after": "Ponechať po dátume",
+                    "keep_days": "Počet dní ponechania (voliteľné)",
                     "icon": "Vlastná ikona (voliteľné)",
                     "vip": "VIP Annual"
                 },
                 "data_description": {
                     "time": "O koľkej sa v ten deň začína. Záznam v kalendári má potom čas a karta panela ho zobrazí.",
-                    "end_time": "O koľkej sa končí – v deň konca, ak je zadaný, inak v ten istý deň. Vyžaduje čas začiatku; prázdny znamená hodinový záznam v kalendári."
+                    "end_time": "O koľkej sa končí – v deň konca, ak je zadaný, inak v ten istý deň. Vyžaduje čas začiatku; prázdny znamená hodinový záznam v kalendári.",
+                    "keep_after": "Udalosť po skončení zostane a počíta dni, ktoré odvtedy uplynuli.",
+                    "keep_days": "Odstráni sa toľko dní po skončení. Ak pole zostane prázdne, zostane, kým ju neodstránite. Používa sa len s prepínačom vyššie."
                 }
             },
             "custom": {
@@ -226,12 +230,16 @@
                     "end_date": "Dátum ukončenia (voliteľné – vytvorí viacdňovú udalosť)",
                     "time": "Čas (voliteľné)",
                     "end_time": "Čas konca (voliteľné)",
+                    "keep_after": "Ponechať po dátume",
+                    "keep_days": "Počet dní ponechania (voliteľné)",
                     "icon": "Vlastná ikona (voliteľné)",
                     "vip": "VIP Annual"
                 },
                 "data_description": {
                     "time": "O koľkej sa v ten deň začína. Záznam v kalendári má potom čas a karta panela ho zobrazí.",
-                    "end_time": "O koľkej sa končí – v deň konca, ak je zadaný, inak v ten istý deň. Vyžaduje čas začiatku; prázdny znamená hodinový záznam v kalendári."
+                    "end_time": "O koľkej sa končí – v deň konca, ak je zadaný, inak v ten istý deň. Vyžaduje čas začiatku; prázdny znamená hodinový záznam v kalendári.",
+                    "keep_after": "Udalosť po skončení zostane a počíta dni, ktoré odvtedy uplynuli.",
+                    "keep_days": "Odstráni sa toľko dní po skončení. Ak pole zostane prázdne, zostane, kým ju neodstránite. Používa sa len s prepínačom vyššie."
                 }
             },
             "reconfigure_custom": {
@@ -314,12 +322,16 @@
                     "end_date": "Dátum ukončenia (voliteľné – vytvorí viacdňovú udalosť)",
                     "time": "Čas (voliteľné)",
                     "end_time": "Čas konca (voliteľné)",
+                    "keep_after": "Ponechať po dátume",
+                    "keep_days": "Počet dní ponechania (voliteľné)",
                     "icon": "Vlastná ikona (voliteľné)",
                     "vip": "VIP Annual"
                 },
                 "data_description": {
                     "time": "O koľkej sa v ten deň začína. Záznam v kalendári má potom čas a karta panela ho zobrazí.",
-                    "end_time": "O koľkej sa končí – v deň konca, ak je zadaný, inak v ten istý deň. Vyžaduje čas začiatku; prázdny znamená hodinový záznam v kalendári."
+                    "end_time": "O koľkej sa končí – v deň konca, ak je zadaný, inak v ten istý deň. Vyžaduje čas začiatku; prázdny znamená hodinový záznam v kalendári.",
+                    "keep_after": "Udalosť po skončení zostane a počíta dni, ktoré odvtedy uplynuli.",
+                    "keep_days": "Odstráni sa toľko dní po skončení. Ak pole zostane prázdne, zostane, kým ju neodstránite. Používa sa len s prepínačom vyššie."
                 }
             },
             "edit_custom": {

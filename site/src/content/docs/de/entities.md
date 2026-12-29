@@ -7,7 +7,7 @@ Jedes Ereignis, das du hinzufügst, ist ein eigener Konfigurationseintrag mit de
 
 | Entität | Beschreibung |
 |---|---|
-| `sensor.annuals_<type>_<name>` | Einer pro Ereignis. Der Zustand ist die Zahl der Tage bis zum nächsten Mal; der Anzeigename ist der übersetzte Ereignisname mit dem Typ davor (z. B. „Geburtstag Anna“). Das `<type>` in der Entitäts-ID verhindert, dass zwei Ereignisse mit demselben Namen (z. B. ein Geburtstag und ein Hochzeitstag) kollidieren, und gilt für jeden Typ, auch „Frei wählbar“. |
+| `sensor.annuals_<type>_<name>` | Einer pro Ereignis. Der Zustand ist die Zahl der Tage bis zum nächsten Mal (negativ bei einem einmaligen Ereignis, das [nach dem Termin behalten](../one-time/#ein-ereignis-nach-dem-termin-behalten) wird); der Anzeigename ist der übersetzte Ereignisname mit dem Typ davor (z. B. „Geburtstag Anna“). Das `<type>` in der Entitäts-ID verhindert, dass zwei Ereignisse mit demselben Namen (z. B. ein Geburtstag und ein Hochzeitstag) kollidieren, und gilt für jeden Typ, auch „Frei wählbar“. |
 | `calendar.annuals_<type>` | Einer pro *Ereignistyp* (insgesamt elf, mit Feiertag und Börse), im Plural benannt (z. B. „Geburtstage“); er sammelt jedes Ereignis dieses Typs über alle deine Einträge – öffne ihn im eingebauten Kalender-Dashboard. |
 
 Attribute am Sensor jedes Ereignisses:
@@ -36,6 +36,7 @@ Attribute am Sensor jedes Ereignisses:
 | `category`, `country`, `subdivision`, `holiday_key` | Nur bei `holiday`- und `market`-Ereignissen – die Kategorie des importierten Feiertags (siehe [Gesetzliche Feiertage importieren](../holidays/)), der Ländercode (bei einem `market`-Ereignis ein Börsencode wie `XNYS`), der Regionscode (leer, wenn keine Region gewählt wurde) und sein fester Identitätsschlüssel (z. B. „New Year's Day“), über den das tatsächliche und das nachgeholte Gegenstück einander zugeordnet werden. `null`/nicht vorhanden bei jedem anderen Typ. |
 | `observed` | Nur bei `holiday`-Ereignissen – `true`, wenn diese Entität das nachgeholte (wegen eines Wochenendes verschobene) Datum des Feiertags verfolgt statt des tatsächlichen, siehe [Gesetzliche Feiertage importieren](../holidays/). `false`/nicht vorhanden bei jedem anderen Typ. |
 | `end_date`, `days_until_end`, `duration_days`, `in_progress`, `reminder_message_end` | Nur bei mehrtägigen einmaligen Ereignissen (siehe [Mehrtägige Ereignisse](../one-time/#mehrtägige-ereignisse)) – der letzte Tag als ISO-Datum, der Countdown bis dahin, wie viele Tage das Ereignis umfasst, ob es gerade läuft, und die übersetzte Countdown-Formulierung für das Ende. Alle fehlen bei eintägigen Ereignissen und bei jedem anderen Typ. |
+| `days_since` | Nur bei einmaligen Ereignissen, die [nach dem Termin behalten](../one-time/#ein-ereignis-nach-dem-termin-behalten) werden, und erst, wenn sie vorbei sind – die Tage seit dem letzten Tag des Ereignisses. Fehlt überall sonst. |
 | `break_part` | Nur bei `holiday`-Ereignissen – welcher Teil mehrtägiger Ferien diese Entität ist: `start`, `end` oder `day` (siehe [Schulferien](../holidays/#schulferien-und-andere-mehrtägige-ferien)). `null` bei eintägigen Feiertagen und bei jedem anderen Typ, deshalb lässt ein Filter danach sie in Ruhe. |
 
 Attribute an jedem Kalender je Typ (die üblichen Attribute einer Kalender-Entität in Home Assistant, bezogen auf das Ereignis dieses Typs, das gerade läuft oder als nächstes kommt):

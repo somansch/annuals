@@ -7,7 +7,7 @@ Each event you add is its own config entry, titled `<Type>: <Name>` (e.g. "Birth
 
 | Entity | Description |
 |---|---|
-| `sensor.annuals_<type>_<name>` | One per event. State is the number of days until its next occurrence; the display name is the translated, type-prefixed event name (e.g. "Birthday Anna"). The `<type>` in the entity_id keeps two events sharing a name (e.g. a birthday and a wedding anniversary) from colliding, and applies to every type including "Custom". |
+| `sensor.annuals_<type>_<name>` | One per event. State is the number of days until its next occurrence (negative on a one-time event [kept after its date](../one-time/#keeping-an-event-after-its-date)); the display name is the translated, type-prefixed event name (e.g. "Birthday Anna"). The `<type>` in the entity_id keeps two events sharing a name (e.g. a birthday and a wedding anniversary) from colliding, and applies to every type including "Custom". |
 | `calendar.annuals_<type>` | One per event *type* (eleven in all, with Holiday and Stock exchange), named in the plural (e.g. "Birthdays"), aggregating every event of that type across all your entries - open it from the built-in Calendar dashboard. |
 
 Attributes on each event's sensor:
@@ -36,6 +36,7 @@ Attributes on each event's sensor:
 | `category`, `country`, `subdivision`, `holiday_key` | `holiday` and `market` events only - the imported holiday's category (see [Importing public holidays](../holidays/)), country code (a market code such as `XNYS` for a `market` event), subdivision code (empty if none was chosen), and its stable identity key (e.g. "New Year's Day") used to match its actual/observed counterpart. `null`/absent on every other type. |
 | `observed` | `holiday` events only - `true` if this entity tracks the holiday's practically-observed (weekend-shifted) date rather than its literal one, see [Importing public holidays](../holidays/). `false`/absent on every other type. |
 | `end_date`, `days_until_end`, `duration_days`, `in_progress`, `reminder_message_end` | Multi-day one-time events only (see [Events that span several days](../one-time/#events-that-span-several-days)) - the last day as an ISO date, the countdown to it, how many days the event covers, whether it's running right now, and the translated countdown phrase for the end. All absent on single-day events and on every other type. |
+| `days_since` | One-time events [kept after their date](../one-time/#keeping-an-event-after-its-date) only, and only once they are over - the days since the event's last day. Absent everywhere else. |
 | `break_part` | `holiday` events only - which part of a multi-day break this entity is: `start`, `end`, or `day` (see [School holidays](../holidays/#school-holidays-and-other-multi-day-breaks)). `null` on single-day holidays and on every other type, which is what lets a filter for it leave them alone. |
 
 Attributes on each per-type calendar (standard Home Assistant calendar entity attributes, reflecting whichever event is current or comes up next for that type):

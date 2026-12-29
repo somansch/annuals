@@ -122,7 +122,7 @@
         "step": {
             "user": {
                 "title": "Add an event",
-                "description": "What kind of event is this?\n\n**Yearly** covers birthday, anniversary, name day, wedding anniversary, memorial, pet birthday and work anniversary. **One-time** is a single date, which deletes itself once it is over. **Custom** is your own yearly date, falling on a day or on a rule.",
+                "description": "What kind of event is this?\n\n**Yearly** covers birthday, anniversary, name day, wedding anniversary, memorial, pet birthday and work anniversary. **One-time** is a single date, which deletes itself once it is over unless you keep it. **Custom** is your own yearly date, falling on a day or on a rule.",
                 "menu_options": {
                     "recurring": "{icon_recurring} A yearly date for someone",
                     "one_time": "{icon_one_time} A one-time event",
@@ -151,7 +151,7 @@
             },
             "one_time": {
                 "title": "Add a one-time event",
-                "description": "A single dated thing to count down to. It never recurs, so the year is required, and it is deleted automatically the midnight after it is over.\n\nGive it an end date to make it a multi-day event – a trip, a conference, a stay.",
+                "description": "A single dated thing to count down to. It never recurs, so the year is required, and it is deleted automatically the midnight after it is over – unless you keep it after the date.\n\nGive it an end date to make it a multi-day event – a trip, a conference, a stay.",
                 "data": {
                     "name": "Name",
                     "last_name": "Last name (optional)",
@@ -162,12 +162,16 @@
                     "end_date": "End date (optional – makes it a multi-day event)",
                     "time": "Time (optional)",
                     "end_time": "End time (optional)",
+                    "keep_after": "Keep after the date",
+                    "keep_days": "Days to keep (optional)",
                     "icon": "Icon override (optional)",
                     "vip": "VIP annual"
                 },
                 "data_description": {
                     "time": "When it starts on that day. The calendar entry then has a time, and the dashboard card shows it.",
-                    "end_time": "When it ends – on the end date if there is one, otherwise the same day. Needs a start time; left empty, the calendar entry is an hour long."
+                    "end_time": "When it ends – on the end date if there is one, otherwise the same day. Needs a start time; left empty, the calendar entry is an hour long.",
+                    "keep_after": "The event stays after it is over and counts the days since.",
+                    "keep_days": "It is deleted this many days after it is over. Left empty, it stays until you delete it. Only used with the switch above."
                 }
             },
             "custom": {
@@ -226,12 +230,16 @@
                     "end_date": "End date (optional – makes it a multi-day event)",
                     "time": "Time (optional)",
                     "end_time": "End time (optional)",
+                    "keep_after": "Keep after the date",
+                    "keep_days": "Days to keep (optional)",
                     "icon": "Icon override (optional)",
                     "vip": "VIP annual"
                 },
                 "data_description": {
                     "time": "When it starts on that day. The calendar entry then has a time, and the dashboard card shows it.",
-                    "end_time": "When it ends – on the end date if there is one, otherwise the same day. Needs a start time; left empty, the calendar entry is an hour long."
+                    "end_time": "When it ends – on the end date if there is one, otherwise the same day. Needs a start time; left empty, the calendar entry is an hour long.",
+                    "keep_after": "The event stays after it is over and counts the days since.",
+                    "keep_days": "It is deleted this many days after it is over. Left empty, it stays until you delete it. Only used with the switch above."
                 }
             },
             "reconfigure_custom": {
@@ -553,12 +561,16 @@
                     "end_date": "End date (optional – makes it a multi-day event)",
                     "time": "Time (optional)",
                     "end_time": "End time (optional)",
+                    "keep_after": "Keep after the date",
+                    "keep_days": "Days to keep (optional)",
                     "icon": "Icon override (optional)",
                     "vip": "VIP annual"
                 },
                 "data_description": {
                     "time": "When it starts on that day. The calendar entry then has a time, and the dashboard card shows it.",
-                    "end_time": "When it ends – on the end date if there is one, otherwise the same day. Needs a start time; left empty, the calendar entry is an hour long."
+                    "end_time": "When it ends – on the end date if there is one, otherwise the same day. Needs a start time; left empty, the calendar entry is an hour long.",
+                    "keep_after": "The event stays after it is over and counts the days since.",
+                    "keep_days": "It is deleted this many days after it is over. Left empty, it stays until you delete it. Only used with the switch above."
                 }
             },
             "edit_custom": {

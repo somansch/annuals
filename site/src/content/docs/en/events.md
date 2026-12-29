@@ -10,7 +10,7 @@ The first screen asks **what kind of event this is**, because the answer decides
 | | Kind | Covers |
 |---|---|---|
 | 🎂 | **A yearly date for someone** | Birthday, Anniversary, Name day, Wedding anniversary, Memorial, Pet birthday, Work anniversary |
-| ⏳ | **A one-time event** | One-time event - a single date, deleted automatically once it is over |
+| ⏳ | **A one-time event** | One-time event - a single date, deleted automatically once it is over unless you keep it |
 | 🗓️ | **A custom event** | Custom - your own yearly date, on a day or on a [rule](#dates-that-are-a-rule-not-a-day) |
 
 Each kind then gets a form carrying only its own fields, instead of one form carrying every field with labels explaining which types they do not apply to. Editing an event later skips this screen: the event has already chosen its kind, so **Configure** opens its form directly.
@@ -27,6 +27,7 @@ Each kind then gets a form carrying only its own fields, instead of one form car
 | **Year** | Type it directly (one keystroke instead of a picker). Optional on a yearly or custom event - leave it empty when unknown and the `occurrence_number` attribute is hidden, since it can't be computed without a starting year. Required on a **one-time event**, which is one exact date and has no unknown year to leave empty. |
 | **End date** | **One-time events only**, optional - see [Events that span several days](../one-time/#events-that-span-several-days). |
 | **Time** / **End time** | **One-time events only**, optional - see [A time of day](../one-time/#a-time-of-day). |
+| **Keep after the date** / **Days to keep** | **One-time events only**, optional - see [Keeping an event after its date](../one-time/#keeping-an-event-after-its-date). |
 | **Repeats on the** / **…weekday of the month** | **Custom events only**, optional, both together - see [Dates that are a rule, not a day](#dates-that-are-a-rule-not-a-day). |
 | **Repeats every** / **…months or years** | **Custom events only**, optional, both together - see [Dates that repeat every few months or years](#dates-that-repeat-every-few-months-or-years). |
 | **Icon override** | Optional. Home Assistant's native icon picker. Leave empty to use the type's default icon. |
@@ -45,7 +46,7 @@ Each kind then gets a form carrying only its own fields, instead of one form car
 | Custom | `mdi:calendar-heart` |
 | One-time event | `mdi:timer-sand` |
 
-**One-time event** is different from every other type: it never recurs, so its Year is required (not optional), and there's no occurrence number or Annual Settings milestone for it. Once its date has passed, it's automatically deleted the following midnight - no manual cleanup needed. It's meant for a single dated thing you want a countdown to, e.g. a booked family vacation, that has no reason to stick around once it's over.
+**One-time event** is different from every other type: it never recurs, so its Year is required (not optional), and there's no occurrence number or Annual Settings milestone for it. Once its date has passed, it's automatically deleted the following midnight - no manual cleanup needed. It's meant for a single dated thing you want a countdown to, e.g. a booked family vacation, that has no reason to stick around once it's over. Where it has one - a date to count the days since - switch on [Keep after the date](../one-time/#keeping-an-event-after-its-date).
 
 Two more types, **Holiday** and **Stock exchange**, aren't offered in this form - a holiday has no single day/month/year of its own (a public holiday's date shifts by country and year), so it's only ever created via [Importing public holidays](../holidays/), and a stock exchange's day via [its own import](../stock-exchange/).
 

@@ -122,7 +122,7 @@
         "step": {
             "user": {
                 "title": "Lägg till händelse",
-                "description": "Vilken sorts händelse är detta?\n\n**Årlig** omfattar födelsedag, årsdag, namnsdag, bröllopsdag, dödsdag, husdjursfödelsedag och arbetsjubileum. **Engångs** är ett enda datum, som raderar sig självt när det har passerat. **Anpassad** är ditt eget årliga datum – på en bestämd dag eller enligt en regel.",
+                "description": "Vilken sorts händelse är detta?\n\n**Årlig** omfattar födelsedag, årsdag, namnsdag, bröllopsdag, dödsdag, husdjursfödelsedag och arbetsjubileum. **Engångs** är ett enda datum, som raderar sig självt när det har passerat om du inte behåller det. **Anpassad** är ditt eget årliga datum – på en bestämd dag eller enligt en regel.",
                 "menu_options": {
                     "recurring": "{icon_recurring} Ett årligt datum för någon",
                     "one_time": "{icon_one_time} En engångshändelse",
@@ -161,13 +161,17 @@
                     "end_date": "Slutdatum (valfritt – gör den till en flerdagshändelse)",
                     "time": "Tid (valfritt)",
                     "end_time": "Sluttid (valfritt)",
+                    "keep_after": "Behåll efter datumet",
+                    "keep_days": "Dagar att behålla (valfritt)",
                     "icon": "Åsidosätt ikon (valfritt)",
                     "vip": "VIP Annual"
                 },
-                "description": "Ett enda datum att räkna ned till. Det upprepas aldrig, så året är obligatoriskt, och posten raderas automatiskt vid midnatt efter att det har passerat.\n\nMed ett slutdatum blir det en flerdagshändelse – en resa, en konferens, en vistelse.",
+                "description": "Ett enda datum att räkna ned till. Det upprepas aldrig, så året är obligatoriskt, och posten raderas automatiskt vid midnatt efter att det har passerat – om du inte behåller den efter datumet.\n\nMed ett slutdatum blir det en flerdagshändelse – en resa, en konferens, en vistelse.",
                 "data_description": {
                     "time": "När den börjar den dagen. Kalenderposten får då en tid, och kortet i kontrollpanelen visar den.",
-                    "end_time": "När den slutar – på slutdatumet om det finns ett, annars samma dag. Kräver en starttid; lämnad tom är kalenderposten en timme lång."
+                    "end_time": "När den slutar – på slutdatumet om det finns ett, annars samma dag. Kräver en starttid; lämnad tom är kalenderposten en timme lång.",
+                    "keep_after": "Händelsen finns kvar efter att den har passerat och räknar dagarna sedan dess.",
+                    "keep_days": "Den raderas så här många dagar efter att den har passerat. Lämnas fältet tomt finns den kvar tills du tar bort den. Används bara med reglaget ovan."
                 }
             },
             "custom": {
@@ -226,12 +230,16 @@
                     "end_date": "Slutdatum (valfritt – gör den till en flerdagshändelse)",
                     "time": "Tid (valfritt)",
                     "end_time": "Sluttid (valfritt)",
+                    "keep_after": "Behåll efter datumet",
+                    "keep_days": "Dagar att behålla (valfritt)",
                     "icon": "Åsidosätt ikon (valfritt)",
                     "vip": "VIP Annual"
                 },
                 "data_description": {
                     "time": "När den börjar den dagen. Kalenderposten får då en tid, och kortet i kontrollpanelen visar den.",
-                    "end_time": "När den slutar – på slutdatumet om det finns ett, annars samma dag. Kräver en starttid; lämnad tom är kalenderposten en timme lång."
+                    "end_time": "När den slutar – på slutdatumet om det finns ett, annars samma dag. Kräver en starttid; lämnad tom är kalenderposten en timme lång.",
+                    "keep_after": "Händelsen finns kvar efter att den har passerat och räknar dagarna sedan dess.",
+                    "keep_days": "Den raderas så här många dagar efter att den har passerat. Lämnas fältet tomt finns den kvar tills du tar bort den. Används bara med reglaget ovan."
                 }
             },
             "reconfigure_custom": {
@@ -553,12 +561,16 @@
                     "end_date": "Slutdatum (valfritt – gör den till en flerdagshändelse)",
                     "time": "Tid (valfritt)",
                     "end_time": "Sluttid (valfritt)",
+                    "keep_after": "Behåll efter datumet",
+                    "keep_days": "Dagar att behålla (valfritt)",
                     "icon": "Åsidosätt ikon (valfritt)",
                     "vip": "VIP Annual"
                 },
                 "data_description": {
                     "time": "När den börjar den dagen. Kalenderposten får då en tid, och kortet i kontrollpanelen visar den.",
-                    "end_time": "När den slutar – på slutdatumet om det finns ett, annars samma dag. Kräver en starttid; lämnad tom är kalenderposten en timme lång."
+                    "end_time": "När den slutar – på slutdatumet om det finns ett, annars samma dag. Kräver en starttid; lämnad tom är kalenderposten en timme lång.",
+                    "keep_after": "Händelsen finns kvar efter att den har passerat och räknar dagarna sedan dess.",
+                    "keep_days": "Den raderas så här många dagar efter att den har passerat. Lämnas fältet tomt finns den kvar tills du tar bort den. Används bara med reglaget ovan."
                 }
             },
             "edit_custom": {

@@ -7,7 +7,7 @@ Kiekvienas jūsų pridėtas įvykis yra atskiras konfigūracijos įrašas, pavad
 
 | Subjektas | Aprašymas |
 |---|---|
-| `sensor.annuals_<type>_<name>` | Po vieną kiekvienam įvykiui. Būsena yra dienų skaičius iki kito pasikartojimo; rodomas pavadinimas – išverstas įvykio pavadinimas su tipu priekyje (pvz., „Birthday Anna“). `<type>` subjekto ID neleidžia susidurti dviem įvykiams tuo pačiu vardu (pvz., gimtadieniui ir vestuvių sukakčiai) ir taikomas kiekvienam tipui, įskaitant „Custom“. |
+| `sensor.annuals_<type>_<name>` | Po vieną kiekvienam įvykiui. Būsena yra dienų skaičius iki kito pasikartojimo (neigiamas vienkartiniam įvykiui, [paliktam po datos](../one-time/#įvykio-palikimas-po-datos)); rodomas pavadinimas – išverstas įvykio pavadinimas su tipu priekyje (pvz., „Birthday Anna“). `<type>` subjekto ID neleidžia susidurti dviem įvykiams tuo pačiu vardu (pvz., gimtadieniui ir vestuvių sukakčiai) ir taikomas kiekvienam tipui, įskaitant „Custom“. |
 | `calendar.annuals_<type>` | Po vieną kiekvienam įvykių *tipui* (iš viso vienuolika, kartu su Švente ir Birža), pavadintas daugiskaita (pvz., „Gimtadieniai“), apima visus to tipo įvykius iš visų jūsų įrašų – atidarykite jį integruotame kalendoriaus skydelyje. |
 
 Kiekvieno įvykio jutiklio atributai:
@@ -36,6 +36,7 @@ Kiekvieno įvykio jutiklio atributai:
 | `category`, `country`, `subdivision`, `holiday_key` | Tik `holiday` ir `market` įvykiams – importuotos šventės kategorija (žr. [Valstybinės šventės](../holidays/)), šalies kodas (`market` įvykiui – rinkos kodas, pavyzdžiui, `XNYS`), regiono kodas (tuščias, jei nepasirinktas) ir pastovus tapatybės raktas (pvz., „New Year's Day“), pagal kurį randamas jos tikrosios arba švenčiamos datos atitikmuo. Visiems kitiems tipams `null` arba nėra. |
 | `observed` | Tik `holiday` įvykiams – `true`, jei šis subjektas seka praktiškai švenčiamą (dėl savaitgalio perkeltą) šventės datą, o ne tikrąją, žr. [Valstybinės šventės](../holidays/). Visiems kitiems tipams `false` arba nėra. |
 | `end_date`, `days_until_end`, `duration_days`, `in_progress`, `reminder_message_end` | Tik kelių dienų vienkartiniams įvykiams (žr. [Įvykiai, trunkantys kelias dienas](../one-time/#įvykiai-trunkantys-kelias-dienas)) – paskutinė diena kaip ISO data, atgalinė atskaita iki jos, kiek dienų įvykis apima, ar jis vyksta dabar, ir išversta atgalinės atskaitos frazė pabaigai. Vienos dienos įvykiai ir visi kiti tipai jų neturi. |
+| `days_since` | Tik vienkartiniams įvykiams, [paliktiems po datos](../one-time/#įvykio-palikimas-po-datos), ir tik jiems pasibaigus – dienos nuo paskutinės įvykio dienos. Visur kitur jo nėra. |
 | `break_part` | Tik `holiday` įvykiams – kuri kelių dienų atostogų dalis yra šis subjektas: `start`, `end` arba `day` (žr. [Mokyklų atostogos](../holidays/#mokyklų-atostogos-ir-kitos-kelių-dienų-atostogos)). Vienos dienos šventėms ir visiems kitiems tipams `null`, todėl pagal jį filtruojantis filtras jų neliečia. |
 
 Kiekvieno tipo kalendoriaus atributai (standartiniai Home Assistant kalendoriaus subjekto atributai, atspindintys tą to tipo įvykį, kuris vyksta dabar arba bus kitas):

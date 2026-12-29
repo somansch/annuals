@@ -22,19 +22,21 @@ Il file ha bisogno di una riga di intestazione con queste colonne:
 | `person` | No | Solo per i sette tipi annuali - l'id di un'entità `person.*` la cui foto rappresenta l'evento, vedi [Aggiungere un evento](../events/). |
 | `interval`, `interval_unit` | No | Solo per le righe `custom`, solo entrambi insieme e solo con un `year` - l'intervallo di ripetizione descritto in [Date che si ripetono ogni pochi mesi o anni](../events/#date-che-si-ripetono-ogni-pochi-mesi-o-anni). `interval` è un numero intero, `interval_unit` è `months` o `years`. |
 | `time`, `end_time` | No | Solo per le righe `one_time` - `HH:MM`, vedi [Un orario](../one-time/#un-orario). `end_time` richiede un `time`, e in una riga di un giorno deve essere successivo. |
+| `keep_after`, `keep_days` | No | Solo per le righe `one_time` - `keep_after`, con gli stessi valori di `vip`, mantiene l'evento dopo la sua fine, `keep_days` è il numero di giorni per cui poi resta (vuoto: finché non lo elimini), vedi [Mantenere un evento dopo la data](../one-time/#mantenere-un-evento-dopo-la-data). |
 
 Mantieni tutte le colonne anche quando un valore è vuoto - una riga a cui manca una virgola finale sposta a sinistra i valori seguenti. Una riga con una cella di troppo viene letta senza di essa. Le celle possono essere separate da virgole, punti e virgola o tabulazioni - ciò che usa la riga di intestazione - quindi un file salvato da un foglio di calcolo che scrive punti e virgola si importa così com'è.
 
 ```csv
-name,type,day,month,year,icon,vip,last_name,end_date,nth,weekday,person,interval,interval_unit,time,end_time,deceased
-Anna,birthday,12,4,1988,,,Miller,,,,person.anna,,,,
-Max,pet_birthday,3,9,2020,mdi:dog,,,,,,,,,,
-Acme Corp,work_anniversary,1,7,2015,,,,,,,,,,,
-Test Custom,custom,1,1,,mdi:test-tube,1,,,,,,,,,
-Family Vacation,one_time,15,7,2026,mdi:airplane,,,2026-07-29,,,,,,,
-Mothers Day,custom,1,5,,mdi:flower,,,,2,6,,,,,
-Dentist,custom,10,3,2026,mdi:tooth,,,,,,,6,months,,
-Concert,one_time,20,9,2026,mdi:music,,,,,,,,,20:00,22:30
+name,type,day,month,year,icon,vip,last_name,end_date,nth,weekday,person,interval,interval_unit,time,end_time,deceased,keep_after,keep_days
+Anna,birthday,12,4,1988,,,Miller,,,,person.anna,,,,,,,
+Max,pet_birthday,3,9,2020,mdi:dog,,,,,,,,,,,,,
+Acme Corp,work_anniversary,1,7,2015,,,,,,,,,,,,,,
+Test Custom,custom,1,1,,mdi:test-tube,1,,,,,,,,,,,,
+Family Vacation,one_time,15,7,2026,mdi:airplane,,,2026-07-29,,,,,,,,,,
+Mothers Day,custom,1,5,,mdi:flower,,,,2,6,,,,,,,,
+Dentist,custom,10,3,2026,mdi:tooth,,,,,,,6,months,,,,,
+Concert,one_time,20,9,2026,mdi:music,,,,,,,,,20:00,22:30,,,
+Moved In,one_time,1,3,2026,mdi:home,,,,,,,,,,,,1,
 ```
 
 Reimportare in seguito lo stesso CSV - ad es. un file gestito centralmente e sincronizzato a orari programmati - non crea eventi duplicati. Ogni riga viene confrontata con le voci esistenti per tipo + giorno/mese + nome (non per anno o last_name, quindi correggere un anno di nascita sbagliato o aggiungere un cognome che mancava trova comunque la stessa persona); se c'è corrispondenza, i dati di quell'evento vengono aggiornati sul posto invece di aggiungerne un secondo. L'unica eccezione è una riga il cui cognome è diverso da quello che la voce corrispondente ha già: Anna Miller e Anna Smith, entrambe nate il 3 maggio, sono due persone e restano due eventi. Questo vale solo per gli eventi importati da CSV - gli eventi aggiunti manualmente non vengono mai toccati né abbinati da un'importazione successiva.

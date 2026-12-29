@@ -122,7 +122,7 @@
         "step": {
             "user": {
                 "title": "Añadir evento",
-                "description": "¿Qué tipo de evento es?\n\n**Anual** abarca cumpleaños, aniversario, onomástica, aniversario de boda, aniversario de fallecimiento, cumpleaños de mascota y aniversario laboral. **Puntual** es una única fecha, que se elimina sola una vez pasada. **Personalizado** es tu propia fecha anual, en un día concreto o según una regla.",
+                "description": "¿Qué tipo de evento es?\n\n**Anual** abarca cumpleaños, aniversario, onomástica, aniversario de boda, aniversario de fallecimiento, cumpleaños de mascota y aniversario laboral. **Puntual** es una única fecha, que se elimina sola una vez pasada salvo que la conserves. **Personalizado** es tu propia fecha anual, en un día concreto o según una regla.",
                 "menu_options": {
                     "recurring": "{icon_recurring} Una fecha anual de alguien",
                     "one_time": "{icon_one_time} Un evento puntual",
@@ -161,13 +161,17 @@
                     "end_date": "Fecha de fin (opcional: lo convierte en un evento de varios días)",
                     "time": "Hora (opcional)",
                     "end_time": "Hora de fin (opcional)",
+                    "keep_after": "Conservar tras la fecha",
+                    "keep_days": "Días de conservación (opcional)",
                     "icon": "Sobrescribir icono (opcional)",
                     "vip": "VIP Annual"
                 },
-                "description": "Una única fecha para la que hacer una cuenta atrás. No se repite nunca, por lo que el año es obligatorio, y la entrada se elimina automáticamente a la medianoche siguiente a su fin.\n\nCon una fecha de fin se convierte en un evento de varios días: un viaje, un congreso, una estancia.",
+                "description": "Una única fecha para la que hacer una cuenta atrás. No se repite nunca, por lo que el año es obligatorio, y la entrada se elimina automáticamente a la medianoche siguiente a su fin, salvo que la conserves tras la fecha.\n\nCon una fecha de fin se convierte en un evento de varios días: un viaje, un congreso, una estancia.",
                 "data_description": {
                     "time": "A qué hora empieza ese día. La entrada del calendario tiene entonces una hora, y la tarjeta del panel de control la muestra.",
-                    "end_time": "A qué hora termina: en la fecha de fin si la hay, si no el mismo día. Necesita una hora de inicio; vacía, la entrada del calendario dura una hora."
+                    "end_time": "A qué hora termina: en la fecha de fin si la hay, si no el mismo día. Necesita una hora de inicio; vacía, la entrada del calendario dura una hora.",
+                    "keep_after": "El evento se conserva cuando termina y cuenta los días transcurridos desde entonces.",
+                    "keep_days": "Se elimina este número de días después de terminar. Vacío, se conserva hasta que lo elimines. Solo se usa con el interruptor de arriba."
                 }
             },
             "custom": {
@@ -226,12 +230,16 @@
                     "end_date": "Fecha de fin (opcional: lo convierte en un evento de varios días)",
                     "time": "Hora (opcional)",
                     "end_time": "Hora de fin (opcional)",
+                    "keep_after": "Conservar tras la fecha",
+                    "keep_days": "Días de conservación (opcional)",
                     "icon": "Sobrescribir icono (opcional)",
                     "vip": "VIP Annual"
                 },
                 "data_description": {
                     "time": "A qué hora empieza ese día. La entrada del calendario tiene entonces una hora, y la tarjeta del panel de control la muestra.",
-                    "end_time": "A qué hora termina: en la fecha de fin si la hay, si no el mismo día. Necesita una hora de inicio; vacía, la entrada del calendario dura una hora."
+                    "end_time": "A qué hora termina: en la fecha de fin si la hay, si no el mismo día. Necesita una hora de inicio; vacía, la entrada del calendario dura una hora.",
+                    "keep_after": "El evento se conserva cuando termina y cuenta los días transcurridos desde entonces.",
+                    "keep_days": "Se elimina este número de días después de terminar. Vacío, se conserva hasta que lo elimines. Solo se usa con el interruptor de arriba."
                 }
             },
             "reconfigure_custom": {
@@ -553,12 +561,16 @@
                     "end_date": "Fecha de fin (opcional: lo convierte en un evento de varios días)",
                     "time": "Hora (opcional)",
                     "end_time": "Hora de fin (opcional)",
+                    "keep_after": "Conservar tras la fecha",
+                    "keep_days": "Días de conservación (opcional)",
                     "icon": "Sobrescribir icono (opcional)",
                     "vip": "VIP Annual"
                 },
                 "data_description": {
                     "time": "A qué hora empieza ese día. La entrada del calendario tiene entonces una hora, y la tarjeta del panel de control la muestra.",
-                    "end_time": "A qué hora termina: en la fecha de fin si la hay, si no el mismo día. Necesita una hora de inicio; vacía, la entrada del calendario dura una hora."
+                    "end_time": "A qué hora termina: en la fecha de fin si la hay, si no el mismo día. Necesita una hora de inicio; vacía, la entrada del calendario dura una hora.",
+                    "keep_after": "El evento se conserva cuando termina y cuenta los días transcurridos desde entonces.",
+                    "keep_days": "Se elimina este número de días después de terminar. Vacío, se conserva hasta que lo elimines. Solo se usa con el interruptor de arriba."
                 }
             },
             "edit_custom": {

@@ -3,7 +3,7 @@ title: "Wydarzenia jednorazowe"
 description: "Odliczanie do pojedynczej daty: przez kilka dni, z godziną i na własnych kartach Home Assistant."
 ---
 
-Wydarzenie jednorazowe to pojedyncza data, która nie wraca: zarezerwowana podróż, wizyta, dostawa. Wymaga roku, nie ma numeru wystąpienia i jest usuwane o północy po swoim zakończeniu.
+Wydarzenie jednorazowe to pojedyncza data, która nie wraca: zarezerwowana podróż, wizyta, dostawa. Wymaga roku, nie ma numeru wystąpienia i jest usuwane o północy po swoim zakończeniu – chyba że je [zachowasz](#zachowywanie-wydarzenia-po-jego-dacie).
 
 ## Wydarzenia trwające kilka dni
 
@@ -29,6 +29,39 @@ Wydarzenie jednorazowe może dostać pole **Godzina** – koncert o 20:00, lot o
 - Sensor ma atrybuty `time` i `end_time`, a [CSV](../import-csv/) dwie kolumny o tych samych nazwach.
 
 Godzina zakończenia wymaga godziny rozpoczęcia i przy wydarzeniu jednodniowym musi być od niej późniejsza; przy wielodniowym przypada na ostatni dzień, więc pasuje dowolna godzina tego dnia.
+
+## Zachowywanie wydarzenia po jego dacie
+
+Włącz **Zachowaj po dacie**, a wydarzenie nie zostanie usunięte, gdy się skończy. Liczy wtedy w drugą stronę: dni, które minęły. Tego właśnie potrzebuje karta „dni od” – dzień przeprowadzki, dzień rzucenia palenia.
+
+![Dwa pola w formularzu wydarzenia jednorazowego: przełącznik Zachowaj po dacie i Dni przechowywania](../../../assets/docs/one-time-keep-event.png)
+
+- **Dni przechowywania** mówi, jak długo zostaje: wydarzenie jest usuwane tyle dni po swoim zakończeniu. Gdy pole jest puste, zostaje, dopóki samodzielnie go nie usuniesz. Liczba jest używana tylko przy włączonym przełączniku.
+- Sensor liczy dalej poniżej zera: `-1` dzień później, `-2` kolejnego dnia. Ta sama liczba bez minusa to atrybut `days_since`, który istnieje dopiero po zakończeniu wydarzenia. `reminder_message` brzmi „Wczoraj” i „12 dni temu”.
+- [Wydarzenie wielodniowe](#wydarzenia-trwające-kilka-dni) liczy od swojego **ostatniego** dnia i od niego liczą się też dni przechowywania.
+- **[Karta panelu](../card/)** pokazuje je jako minione wydarzenie – *12 dni temu* – tak długo, jak jest zachowane, niezależnie od ustawienia *Dni wstecz* samej karty. Wydarzenie wielodniowe jest wtedy jednym wierszem, w swoim ostatnim dniu.
+- **Encja kalendarza** zostawia je w jego dniu, jak każdy miniony wpis.
+- **[Schemat przypomnień](../blueprint/)** o nim nie przypomina: jego progi „dni przed” nigdy nie pasują do liczby ujemnej.
+- [CSV](../import-csv/) zapisuje oba jako kolumny `keep_after` i `keep_days`.
+
+![Karta pokazująca cztery zachowane wydarzenia jednorazowe jako minione wiersze, od wczoraj do 3 lat temu, nad wydarzeniami, które dopiero nadejdą](../../../assets/docs/one-time-keep-event-card.png)
+
+Wydarzenie może leżeć w przeszłości już w chwili tworzenia. Karta Markdown, która liczy od niego w górę:
+
+```yaml
+type: markdown
+content: >
+  {% set event = 'sensor.annuals_one_time_moved_in' %}
+
+  ## {{ state_attr(event, 'full_name') }}
+
+  {% set days = state_attr(event, 'days_since') %}
+  {% if days is none %}
+  Not yet - {{ states(event) }} days to go
+  {% else %}
+  **{{ days }} days** since {{ state_attr(event, 'next_date') }}
+  {% endif %}
+```
 
 ## Na własnych kartach Home Assistant
 

@@ -3,7 +3,7 @@ title: "Vienkartiniai įvykiai"
 description: "Atgalinė atskaita iki vienos datos: per kelias dienas, su paros laiku ir pačios Home Assistant kortelėse."
 ---
 
-Vienkartinis įvykis yra viena data, kuri nepasikartoja: užsakyta kelionė, susitikimas, pristatymas. Jam reikia metų, jis neturi pasikartojimo numerio ir ištrinamas vidurnaktį po to, kai baigiasi.
+Vienkartinis įvykis yra viena data, kuri nepasikartoja: užsakyta kelionė, susitikimas, pristatymas. Jam reikia metų, jis neturi pasikartojimo numerio ir ištrinamas vidurnaktį po to, kai baigiasi – nebent jį [paliekate](#įvykio-palikimas-po-datos).
 
 ## Įvykiai, trunkantys kelias dienas
 
@@ -29,6 +29,39 @@ Vienkartiniam įvykiui galima nurodyti **Laikas** – koncertas 20:00, skrydis 0
 - Jutiklis turi atributus `time` ir `end_time`, o [CSV](../import-csv/) – du stulpelius tais pačiais pavadinimais.
 
 Pabaigos laikui reikia pradžios laiko, ir vienos dienos įvykyje jis turi būti vėlesnis; kelių dienų įvykyje jis priklauso paskutinei dienai, todėl tinka bet kuris tos dienos laikas.
+
+## Įvykio palikimas po datos
+
+Įjunkite **Palikti po datos**, ir pasibaigęs įvykis neištrinamas. Tada jis skaičiuoja į kitą pusę: praėjusias dienas. Būtent to reikia kortelei „dienų nuo“ – diena, kai įsikraustėte, diena, kai metėte rūkyti.
+
+![Du laukai vienkartinio įvykio formoje: jungiklis „Palikti po datos“ ir „Kiek dienų palikti“](../../../assets/docs/one-time-keep-event.png)
+
+- **Kiek dienų palikti** nurodo, kiek laiko jis lieka: įvykis ištrinamas praėjus tiek dienų po pabaigos. Palikus tuščią, jis lieka, kol jį ištrinsite patys. Skaičius naudojamas tik tada, kai jungiklis įjungtas.
+- Jutiklis skaičiuoja toliau už nulio: `-1` kitą dieną, `-2` dar kitą. Tas pats skaičius be minuso yra atributas `days_since`, kuris atsiranda tik įvykiui pasibaigus. `reminder_message` skamba „Vakar“ ir „prieš 12 d.“.
+- [Kelių dienų įvykis](#įvykiai-trunkantys-kelias-dienas) skaičiuoja nuo **paskutinės** dienos, ir palikimo dienos skaičiuojamos taip pat nuo jos.
+- **[Prietaisų skydelio kortelė](../card/)** rodo jį kaip praėjusį įvykį – *prieš 12 dienų* – tol, kol jis paliktas, kad ir ką sakytų pačios kortelės *Dienų atgal*. Kelių dienų įvykis tada yra viena eilutė, paskutinę jo dieną.
+- **Kalendoriaus subjektas** palieka jį jo datoje, kaip bet kurį praėjusį įrašą.
+- **[Priminimų brėžinys](../blueprint/)** apie jį neprimena: jo „dienų prieš“ niekada nesutampa su neigiamu skaičiumi.
+- [CSV](../import-csv/) abu perduoda kaip stulpelius `keep_after` ir `keep_days`.
+
+![Kortelė, rodanti keturis paliktus vienkartinius įvykius kaip praėjusias eilutes, nuo vakar iki prieš 3 metus, virš dar laukiančių įvykių](../../../assets/docs/one-time-keep-event-card.png)
+
+Kuriant įvykį, jo data gali būti jau praėjusi. Markdown kortelė, skaičiuojanti nuo jo į priekį:
+
+```yaml
+type: markdown
+content: >
+  {% set event = 'sensor.annuals_one_time_moved_in' %}
+
+  ## {{ state_attr(event, 'full_name') }}
+
+  {% set days = state_attr(event, 'days_since') %}
+  {% if days is none %}
+  Not yet - {{ states(event) }} days to go
+  {% else %}
+  **{{ days }} days** since {{ state_attr(event, 'next_date') }}
+  {% endif %}
+```
 
 ## Pačios Home Assistant kortelėse
 

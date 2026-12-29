@@ -3,7 +3,7 @@ title: "Eventi unici"
 description: "Un conto alla rovescia verso una data singola: su più giorni, con un orario e sulle schede di Home Assistant."
 ---
 
-Un evento unico è una data singola che non torna: un viaggio prenotato, un appuntamento, una consegna. Ha bisogno di un anno, non ha un numero di occorrenza e viene eliminato alla mezzanotte successiva alla sua fine.
+Un evento unico è una data singola che non torna: un viaggio prenotato, un appuntamento, una consegna. Ha bisogno di un anno, non ha un numero di occorrenza e viene eliminato alla mezzanotte successiva alla sua fine - a meno che tu non lo [mantenga](#mantenere-un-evento-dopo-la-data).
 
 ## Eventi che durano più giorni
 
@@ -29,6 +29,39 @@ A un evento unico si può dare un'**Ora** - il concerto alle 20:00, il volo alle
 - Il sensore porta `time` e `end_time` come attributi, e il [CSV](../import-csv/) due colonne con lo stesso nome.
 
 Un'ora di fine richiede un'ora di inizio, e in un evento di un giorno deve essere successiva; in uno di più giorni sta nell'ultimo giorno, quindi va bene qualsiasi ora di quel giorno.
+
+## Mantenere un evento dopo la data
+
+Attiva **Mantieni dopo la data** e l'evento non viene eliminato quando è finito. Da quel momento conta nell'altro senso: i giorni trascorsi. È ciò che serve a una scheda «giorni da» - il giorno in cui hai traslocato, il giorno in cui hai smesso di fumare.
+
+![I due campi nel modulo di un evento unico: l'interruttore Mantieni dopo la data e Giorni di mantenimento](../../../assets/docs/one-time-keep-event.png)
+
+- **Giorni di mantenimento** dice per quanto resta: l'evento viene eliminato dopo quel numero di giorni dalla sua fine. Lasciato vuoto, resta finché non lo elimini tu. Il numero è usato solo mentre l'interruttore è attivo.
+- Il sensore continua a contare oltre lo zero: `-1` il giorno dopo, `-2` quello dopo ancora. Lo stesso numero senza il meno è l'attributo `days_since`, che c'è solo una volta finito l'evento. `reminder_message` dice «Ieri» e «12 giorni fa».
+- Un [evento di più giorni](#eventi-che-durano-più-giorni) conta dal suo **ultimo** giorno, e anche i giorni di mantenimento si contano da lì.
+- La **[scheda per la plancia](../card/)** lo elenca come evento passato - *12 giorni fa* - per tutto il tempo in cui è mantenuto, qualunque cosa dica l'impostazione *Giorni passati* della scheda. Un evento di più giorni è allora una sola riga, nel suo ultimo giorno.
+- L'**entità calendario** lo tiene nella sua data, come ogni voce passata.
+- Il **[blueprint dei promemoria](../blueprint/)** non lo ricorda: i suoi «giorni prima» non corrispondono mai a un conteggio negativo.
+- Il [CSV](../import-csv/) porta entrambi come colonne `keep_after` e `keep_days`.
+
+![La scheda che elenca quattro eventi unici mantenuti come righe passate, da ieri a 3 anni fa, sopra gli eventi ancora da venire](../../../assets/docs/one-time-keep-event-card.png)
+
+L'evento può trovarsi nel passato già quando lo crei. Una scheda Markdown che conta in avanti a partire da esso:
+
+```yaml
+type: markdown
+content: >
+  {% set event = 'sensor.annuals_one_time_moved_in' %}
+
+  ## {{ state_attr(event, 'full_name') }}
+
+  {% set days = state_attr(event, 'days_since') %}
+  {% if days is none %}
+  Not yet - {{ states(event) }} days to go
+  {% else %}
+  **{{ days }} days** since {{ state_attr(event, 'next_date') }}
+  {% endif %}
+```
 
 ## Sulle schede di Home Assistant
 

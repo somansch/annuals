@@ -3,7 +3,7 @@ title: "Einmalige Ereignisse"
 description: "Ein Countdown zu einem einzelnen Datum: über mehrere Tage, mit Uhrzeit, und auf den eigenen Karten von Home Assistant."
 ---
 
-Ein einmaliges Ereignis ist ein einzelnes Datum, das nicht wiederkommt: eine gebuchte Reise, ein Termin, eine Lieferung. Es braucht ein Jahr, hat keine Jubiläumszahl und wird um Mitternacht gelöscht, nachdem es vorbei ist.
+Ein einmaliges Ereignis ist ein einzelnes Datum, das nicht wiederkommt: eine gebuchte Reise, ein Termin, eine Lieferung. Es braucht ein Jahr, hat keine Jubiläumszahl und wird um Mitternacht gelöscht, nachdem es vorbei ist – außer du [behältst es](#ein-ereignis-nach-dem-termin-behalten).
 
 ## Mehrtägige Ereignisse
 
@@ -29,6 +29,39 @@ Ein einmaliges Ereignis kann eine **Uhrzeit** bekommen – das Konzert um 20:00,
 - Der Sensor trägt `time` und `end_time` als Attribute und die [CSV](../import-csv/) zwei Spalten mit denselben Namen.
 
 Eine Endzeit braucht eine Startzeit und muss bei einem eintägigen Ereignis danach liegen; bei einem mehrtägigen gehört sie zum letzten Tag, dort ist also jede Uhrzeit in Ordnung.
+
+## Ein Ereignis nach dem Termin behalten
+
+Schalte **Nach dem Termin behalten** ein, und das Ereignis wird nicht gelöscht, wenn es vorbei ist. Es zählt dann in die andere Richtung: die Tage seitdem. Das ist, was eine „Tage seit“-Karte braucht – der Tag des Einzugs, der Tag, an dem du mit dem Rauchen aufgehört hast.
+
+![Die zwei Felder im Formular eines einmaligen Ereignisses: der Schalter Nach dem Termin behalten und Tage behalten](../../../assets/docs/one-time-keep-event.png)
+
+- **Tage behalten** sagt, wie lange es bleibt: So viele Tage nach seinem Ende wird das Ereignis gelöscht. Leer gelassen bleibt es, bis du es selbst löschst. Die Zahl gilt nur, solange der Schalter an ist.
+- Der Sensor zählt über null hinaus weiter: `-1` am Tag danach, `-2` am Tag darauf. Dieselbe Zahl ohne das Minus ist das Attribut `days_since`, das es erst gibt, wenn das Ereignis vorbei ist. `reminder_message` lautet „Gestern“ und „vor 12 Tagen“.
+- Ein [mehrtägiges Ereignis](#mehrtägige-ereignisse) zählt ab seinem **letzten** Tag, und auch die Tage zum Behalten zählen ab dort.
+- Die **[Dashboard-Karte](../card/)** führt es als vergangenes Ereignis – *vor 12 Tagen* –, solange es behalten wird, was auch immer *Tage in der Vergangenheit* an der Karte sagt. Ein mehrtägiges Ereignis ist dann eine Zeile, an seinem letzten Tag.
+- Die **Kalender-Entität** behält es an seinem Datum, wie jeden vergangenen Eintrag.
+- Der **[Erinnerungs-Blueprint](../blueprint/)** erinnert nicht daran: Seine „Tage vorher“ treffen nie auf eine negative Zahl.
+- Die [CSV](../import-csv/) führt beides als die Spalten `keep_after` und `keep_days`.
+
+![Die Karte führt vier behaltene einmalige Ereignisse als vergangene Zeilen, von gestern bis vor 3 Jahren, über den Ereignissen, die noch kommen](../../../assets/docs/one-time-keep-event-card.png)
+
+Das Ereignis darf beim Anlegen schon in der Vergangenheit liegen. Eine Markdown-Karte, die von ihm aus hochzählt:
+
+```yaml
+type: markdown
+content: >
+  {% set event = 'sensor.annuals_one_time_moved_in' %}
+
+  ## {{ state_attr(event, 'full_name') }}
+
+  {% set days = state_attr(event, 'days_since') %}
+  {% if days is none %}
+  Not yet - {{ states(event) }} days to go
+  {% else %}
+  **{{ days }} days** since {{ state_attr(event, 'next_date') }}
+  {% endif %}
+```
 
 ## Auf den eigenen Karten von Home Assistant
 

@@ -56,6 +56,7 @@ from .dates import (
     warm_estimate_labels,
     holiday_occurrences_in_years,
     holiday_span_kwargs,
+    one_time_expired,
     one_time_span,
 )
 from .helpers import (
@@ -129,6 +130,9 @@ async def _async_purge_expired_one_time_events(hass: HomeAssistant) -> None:
     never recurs - once it's over there's nothing left for it to count down
     to, so (unlike everything else in this integration) it's cleaned up
     automatically instead of sticking around until manually removed.
+
+    Unless it was told to stay (see CONF_KEEP_AFTER in const.py): then it
+    goes once the days it is kept for are over, or not at all.
     """
     # HA's configured time zone, not the OS's - see _update_state in
     # sensor.py. This decides whether a one-time event is over, so an
@@ -144,7 +148,7 @@ async def _async_purge_expired_one_time_events(hass: HomeAssistant) -> None:
         _, occurrence = one_time_span(
             data[CONF_YEAR], data[CONF_MONTH], data[CONF_DAY], data.get(CONF_END_DATE)
         )
-        if occurrence < today:
+        if one_time_expired(data, today):
             _LOGGER.info(
                 "Annuals: removing expired one-time event '%s' (%s)", entry.title, occurrence
             )

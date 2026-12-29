@@ -22,19 +22,21 @@ Filen skal have en overskriftsrække med disse kolonner:
 | `person` | Nej | Kun de syv årlige typer – et `person.*`-entitets-id, hvis billede står for begivenheden, se [Tilføj en begivenhed](../events/). |
 | `interval`, `interval_unit` | Nej | Kun `custom`-rækker, og kun begge sammen, og kun med et `year` – gentagelsesintervallet beskrevet under [Datoer, der gentages med få måneders eller års mellemrum](../events/#datoer-der-gentages-med-få-måneders-eller-års-mellemrum). `interval` er et helt tal, `interval_unit` er `months` eller `years`. |
 | `time`, `end_time` | Nej | Kun `one_time`-rækker – `HH:MM`, se [Et tidspunkt på dagen](../one-time/#et-tidspunkt-på-dagen). `end_time` kræver et `time` og skal i en række på én dag ligge efter det. |
+| `keep_after`, `keep_days` | Nej | Kun `one_time`-rækker – `keep_after`, med samme værdier som `vip`, beholder begivenheden, efter at den er forbi, `keep_days` er antallet af dage, den så bliver (tom: indtil du sletter den), se [Behold en begivenhed efter dens dato](../one-time/#behold-en-begivenhed-efter-dens-dato). |
 
 Behold hver kolonne, også når en værdi er tom – en række, der mangler et afsluttende komma, forskyder de følgende værdier mod venstre. En række med én celle for meget læses uden den. Cellerne kan være adskilt af kommaer, semikoloner eller tabulatorer – alt efter hvad overskriftsrækken bruger – så en fil gemt af et regneark, der skriver semikoloner, kan importeres, som den er.
 
 ```csv
-name,type,day,month,year,icon,vip,last_name,end_date,nth,weekday,person,interval,interval_unit,time,end_time,deceased
-Anna,birthday,12,4,1988,,,Miller,,,,person.anna,,,,
-Max,pet_birthday,3,9,2020,mdi:dog,,,,,,,,,,
-Acme Corp,work_anniversary,1,7,2015,,,,,,,,,,,
-Test Custom,custom,1,1,,mdi:test-tube,1,,,,,,,,,
-Family Vacation,one_time,15,7,2026,mdi:airplane,,,2026-07-29,,,,,,,
-Mothers Day,custom,1,5,,mdi:flower,,,,2,6,,,,,
-Dentist,custom,10,3,2026,mdi:tooth,,,,,,,6,months,,
-Concert,one_time,20,9,2026,mdi:music,,,,,,,,,20:00,22:30
+name,type,day,month,year,icon,vip,last_name,end_date,nth,weekday,person,interval,interval_unit,time,end_time,deceased,keep_after,keep_days
+Anna,birthday,12,4,1988,,,Miller,,,,person.anna,,,,,,,
+Max,pet_birthday,3,9,2020,mdi:dog,,,,,,,,,,,,,
+Acme Corp,work_anniversary,1,7,2015,,,,,,,,,,,,,,
+Test Custom,custom,1,1,,mdi:test-tube,1,,,,,,,,,,,,
+Family Vacation,one_time,15,7,2026,mdi:airplane,,,2026-07-29,,,,,,,,,,
+Mothers Day,custom,1,5,,mdi:flower,,,,2,6,,,,,,,,
+Dentist,custom,10,3,2026,mdi:tooth,,,,,,,6,months,,,,,
+Concert,one_time,20,9,2026,mdi:music,,,,,,,,,20:00,22:30,,,
+Moved In,one_time,1,3,2026,mdi:home,,,,,,,,,,,,1,
 ```
 
 At importere den samme CSV igen senere – f.eks. en centralt vedligeholdt fil, der synkroniseres efter en tidsplan – opretter ikke dubletter. Hver række sammenlignes med eksisterende poster ud fra type + dag/måned + navn (ikke år eller last_name, så rettelsen af et forkert fødselsår eller udfyldningen af et tidligere manglende efternavn stadig finder den samme person); findes der et match, opdateres den begivenheds data på stedet i stedet for at tilføje en ny. Den ene undtagelse er en række, hvis efternavn er et andet end det, den matchende post allerede har: Anna Miller og Anna Smith, begge født den 3. maj, er to mennesker og forbliver to begivenheder. Det gælder kun for CSV-importerede begivenheder – manuelt tilføjede begivenheder røres eller matches aldrig af en senere import.

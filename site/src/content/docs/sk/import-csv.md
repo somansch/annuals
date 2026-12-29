@@ -22,19 +22,21 @@ Súbor potrebuje riadok hlavičky s týmito stĺpcami:
 | `person` | Nie | Iba sedem ročných typov - ID entity `person.*`, ktorej fotka zastupuje udalosť, pozri [Pridanie udalosti](../events/). |
 | `interval`, `interval_unit` | Nie | Iba riadky `custom`, iba obe spolu a iba s `year` - interval opakovania opísaný v časti [Dátumy, ktoré sa opakujú každých niekoľko mesiacov alebo rokov](../events/#dátumy-ktoré-sa-opakujú-každých-niekoľko-mesiacov-alebo-rokov). `interval` je celé číslo, `interval_unit` je `months` alebo `years`. |
 | `time`, `end_time` | Nie | Iba riadky `one_time` - `HH:MM`, pozri [Čas dňa](../one-time/#čas-dňa). `end_time` potrebuje `time` a v jednodňovom riadku musí byť po ňom. |
+| `keep_after`, `keep_days` | Nie | Iba riadky `one_time` - `keep_after` s rovnakými hodnotami ako `vip` ponechá udalosť po jej skončení, `keep_days` je počet dní, ktoré potom zostane (prázdne: kým ju neodstránite), pozri [Ponechanie udalosti po dátume](../one-time/#ponechanie-udalosti-po-dátume). |
 
 Ponechajte každý stĺpec, aj keď je hodnota prázdna - riadok s chýbajúcou čiarkou na konci posunie nasledujúce hodnoty doľava. Riadok s jednou bunkou navyše sa načíta bez nej. Bunky môžu byť oddelené čiarkami, bodkočiarkami alebo tabulátormi - podľa toho, čo používa riadok hlavičky - takže súbor uložený tabuľkovým procesorom, ktorý píše bodkočiarky, sa importuje tak, ako je.
 
 ```csv
-name,type,day,month,year,icon,vip,last_name,end_date,nth,weekday,person,interval,interval_unit,time,end_time,deceased
-Anna,birthday,12,4,1988,,,Miller,,,,person.anna,,,,
-Max,pet_birthday,3,9,2020,mdi:dog,,,,,,,,,,
-Acme Corp,work_anniversary,1,7,2015,,,,,,,,,,,
-Test Custom,custom,1,1,,mdi:test-tube,1,,,,,,,,,
-Family Vacation,one_time,15,7,2026,mdi:airplane,,,2026-07-29,,,,,,,
-Mothers Day,custom,1,5,,mdi:flower,,,,2,6,,,,,
-Dentist,custom,10,3,2026,mdi:tooth,,,,,,,6,months,,
-Concert,one_time,20,9,2026,mdi:music,,,,,,,,,20:00,22:30
+name,type,day,month,year,icon,vip,last_name,end_date,nth,weekday,person,interval,interval_unit,time,end_time,deceased,keep_after,keep_days
+Anna,birthday,12,4,1988,,,Miller,,,,person.anna,,,,,,,
+Max,pet_birthday,3,9,2020,mdi:dog,,,,,,,,,,,,,
+Acme Corp,work_anniversary,1,7,2015,,,,,,,,,,,,,,
+Test Custom,custom,1,1,,mdi:test-tube,1,,,,,,,,,,,,
+Family Vacation,one_time,15,7,2026,mdi:airplane,,,2026-07-29,,,,,,,,,,
+Mothers Day,custom,1,5,,mdi:flower,,,,2,6,,,,,,,,
+Dentist,custom,10,3,2026,mdi:tooth,,,,,,,6,months,,,,,
+Concert,one_time,20,9,2026,mdi:music,,,,,,,,,20:00,22:30,,,
+Moved In,one_time,1,3,2026,mdi:home,,,,,,,,,,,,1,
 ```
 
 Neskorší opätovný import toho istého CSV - napr. centrálne spravovaného súboru synchronizovaného podľa plánu - nevytvára duplicitné udalosti. Každý riadok sa porovná s existujúcimi položkami podľa typu + dňa/mesiaca + mena (nie podľa roka ani priezviska, takže oprava nesprávneho roka narodenia alebo doplnenie predtým chýbajúceho priezviska stále zodpovedá tej istej osobe); pri zhode sa údaje udalosti aktualizujú na mieste namiesto pridania druhej. Jedinou výnimkou je riadok, ktorého priezvisko sa líši od toho, ktoré zodpovedajúca položka už má: Anna Miller a Anna Smith, obe narodené 3. mája, sú dvaja ľudia a zostávajú dvoma udalosťami. Platí to iba pre udalosti importované z CSV - ručne pridaných udalostí sa neskorší import nikdy nedotkne ani ich nepriradí.

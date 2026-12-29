@@ -7,7 +7,7 @@ Každá udalosť, ktorú pridáte, je samostatná položka konfigurácie s názv
 
 | Entita | Popis |
 |---|---|
-| `sensor.annuals_<type>_<name>` | Jeden na udalosť. Stav je počet dní do jej najbližšieho výskytu; zobrazovaný názov je preložený názov udalosti s typom na začiatku (napr. „Narodeniny Anna“). Vďaka `<type>` v entity_id sa dve udalosti s rovnakým menom (napr. narodeniny a výročie svadby) nebijú; platí to pre každý typ vrátane vlastnej udalosti. |
+| `sensor.annuals_<type>_<name>` | Jeden na udalosť. Stav je počet dní do jej najbližšieho výskytu (záporný pri jednorazovej udalosti [ponechanej po dátume](../one-time/#ponechanie-udalosti-po-dátume)); zobrazovaný názov je preložený názov udalosti s typom na začiatku (napr. „Narodeniny Anna“). Vďaka `<type>` v entity_id sa dve udalosti s rovnakým menom (napr. narodeniny a výročie svadby) nebijú; platí to pre každý typ vrátane vlastnej udalosti. |
 | `calendar.annuals_<type>` | Jeden na *typ* udalosti (spolu jedenásť, so sviatkom a burzou), pomenovaný v množnom čísle (napr. „Výročia“), združuje všetky udalosti tohto typu zo všetkých vašich položiek - otvoríte ho zo vstavaného panela Kalendár. |
 
 Atribúty senzora každej udalosti:
@@ -36,6 +36,7 @@ Atribúty senzora každej udalosti:
 | `category`, `country`, `subdivision`, `holiday_key` | Iba udalosti `holiday` a `market` - kategória importovaného sviatku (pozri [Import štátnych sviatkov](../holidays/)), kód krajiny (pri udalosti `market` kód trhu, napríklad `XNYS`), kód územnej jednotky (prázdny, ak nebola zvolená žiadna) a jeho stály identifikačný kľúč (napr. „New Year's Day“), ktorým sa priraďuje k svojmu skutočnému/náhradnému protikusu. Pri každom inom type `null`/chýba. |
 | `observed` | Iba udalosti `holiday` - `true`, ak táto entita sleduje náhradný dátum sviatku (posunutý z víkendu), keď sa voľno naozaj drží, a nie ten skutočný, pozri [Import štátnych sviatkov](../holidays/). Pri každom inom type `false`/chýba. |
 | `end_date`, `days_until_end`, `duration_days`, `in_progress`, `reminder_message_end` | Iba viacdňové jednorazové udalosti (pozri [Udalosti na viac dní](../one-time/#udalosti-na-viac-dní)) - posledný deň ako dátum ISO, odpočet k nemu, koľko dní udalosť pokrýva, či práve prebieha, a preložená fráza odpočtu pre koniec. Pri jednodňových udalostiach a pri každom inom type všetky chýbajú. |
+| `days_since` | Iba jednorazové udalosti [ponechané po dátume](../one-time/#ponechanie-udalosti-po-dátume), a to až po ich skončení - dni od posledného dňa udalosti. Všade inde chýba. |
 | `break_part` | Iba udalosti `holiday` - ktorou časťou viacdňových prázdnin táto entita je: `start`, `end` alebo `day` (pozri [Školské prázdniny](../holidays/#školské-prázdniny-a-iné-viacdňové-prázdniny)). Pri jednodňových sviatkoch a pri každom inom type `null`, a práve preto ich filter na tento atribút nechá na pokoji. |
 
 Atribúty každého kalendára podľa typu (štandardné atribúty entity kalendára Home Assistant, ktoré odrážajú udalosť tohto typu, ktorá práve prebieha alebo príde ako ďalšia):

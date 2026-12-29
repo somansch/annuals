@@ -122,7 +122,7 @@
         "step": {
             "user": {
                 "title": "Ereignis hinzufügen",
-                "description": "Um welche Art von Ereignis geht es?\n\n**Jährlich** umfasst Geburtstag, Jahrestag, Namenstag, Hochzeitstag, Todestag, Tiergeburtstag und Firmenjubiläum. **Einmalig** ist ein einzelnes Datum, das sich nach Ablauf selbst löscht. **Frei wählbar** ist dein eigenes jährliches Ereignis, an einem Tag oder nach einer Regel.",
+                "description": "Um welche Art von Ereignis geht es?\n\n**Jährlich** umfasst Geburtstag, Jahrestag, Namenstag, Hochzeitstag, Todestag, Tiergeburtstag und Firmenjubiläum. **Einmalig** ist ein einzelnes Datum, das sich nach Ablauf selbst löscht, außer es wird behalten. **Frei wählbar** ist dein eigenes jährliches Ereignis, an einem Tag oder nach einer Regel.",
                 "menu_options": {
                     "recurring": "{icon_recurring} Ein jährliches Ereignis für jemanden",
                     "one_time": "{icon_one_time} Ein einmaliges Ereignis",
@@ -151,7 +151,7 @@
             },
             "one_time": {
                 "title": "Einmaliges Ereignis hinzufügen",
-                "description": "Ein einzelnes Datum, auf das heruntergezählt wird. Es wiederholt sich nie, deshalb ist das Jahr Pflicht, und der Eintrag wird um Mitternacht nach dem Ereignis automatisch gelöscht.\n\nMit einem Enddatum wird daraus ein mehrtägiges Ereignis – eine Reise, eine Konferenz, ein Aufenthalt.",
+                "description": "Ein einzelnes Datum, auf das heruntergezählt wird. Es wiederholt sich nie, deshalb ist das Jahr Pflicht, und der Eintrag wird um Mitternacht nach dem Ereignis automatisch gelöscht – außer er wird nach dem Termin behalten.\n\nMit einem Enddatum wird daraus ein mehrtägiges Ereignis – eine Reise, eine Konferenz, ein Aufenthalt.",
                 "data": {
                     "name": "Name",
                     "last_name": "Nachname (optional)",
@@ -162,12 +162,16 @@
                     "end_date": "Enddatum (optional – macht daraus ein mehrtägiges Ereignis)",
                     "time": "Uhrzeit (optional)",
                     "end_time": "Endzeit (optional)",
+                    "keep_after": "Nach dem Termin behalten",
+                    "keep_days": "Tage behalten (optional)",
                     "icon": "Icon überschreiben (optional)",
                     "vip": "VIP Annual"
                 },
                 "data_description": {
                     "time": "Wann es an diesem Tag beginnt. Der Kalendereintrag bekommt dann eine Uhrzeit, und die Dashboard-Karte zeigt sie.",
-                    "end_time": "Wann es endet – am Enddatum, falls es eines gibt, sonst am selben Tag. Braucht eine Startzeit; leer gelassen ist der Kalendereintrag eine Stunde lang."
+                    "end_time": "Wann es endet – am Enddatum, falls es eines gibt, sonst am selben Tag. Braucht eine Startzeit; leer gelassen ist der Kalendereintrag eine Stunde lang.",
+                    "keep_after": "Das Ereignis bleibt nach seinem Ende bestehen und zählt die Tage seitdem.",
+                    "keep_days": "So viele Tage nach seinem Ende wird es gelöscht. Leer gelassen bleibt es, bis es von Hand gelöscht wird. Gilt nur mit dem Schalter darüber."
                 }
             },
             "custom": {
@@ -226,12 +230,16 @@
                     "end_date": "Enddatum (optional – macht daraus ein mehrtägiges Ereignis)",
                     "time": "Uhrzeit (optional)",
                     "end_time": "Endzeit (optional)",
+                    "keep_after": "Nach dem Termin behalten",
+                    "keep_days": "Tage behalten (optional)",
                     "icon": "Icon überschreiben (optional)",
                     "vip": "VIP Annual"
                 },
                 "data_description": {
                     "time": "Wann es an diesem Tag beginnt. Der Kalendereintrag bekommt dann eine Uhrzeit, und die Dashboard-Karte zeigt sie.",
-                    "end_time": "Wann es endet – am Enddatum, falls es eines gibt, sonst am selben Tag. Braucht eine Startzeit; leer gelassen ist der Kalendereintrag eine Stunde lang."
+                    "end_time": "Wann es endet – am Enddatum, falls es eines gibt, sonst am selben Tag. Braucht eine Startzeit; leer gelassen ist der Kalendereintrag eine Stunde lang.",
+                    "keep_after": "Das Ereignis bleibt nach seinem Ende bestehen und zählt die Tage seitdem.",
+                    "keep_days": "So viele Tage nach seinem Ende wird es gelöscht. Leer gelassen bleibt es, bis es von Hand gelöscht wird. Gilt nur mit dem Schalter darüber."
                 }
             },
             "reconfigure_custom": {
@@ -553,12 +561,16 @@
                     "end_date": "Enddatum (optional – macht daraus ein mehrtägiges Ereignis)",
                     "time": "Uhrzeit (optional)",
                     "end_time": "Endzeit (optional)",
+                    "keep_after": "Nach dem Termin behalten",
+                    "keep_days": "Tage behalten (optional)",
                     "icon": "Icon überschreiben (optional)",
                     "vip": "VIP Annual"
                 },
                 "data_description": {
                     "time": "Wann es an diesem Tag beginnt. Der Kalendereintrag bekommt dann eine Uhrzeit, und die Dashboard-Karte zeigt sie.",
-                    "end_time": "Wann es endet – am Enddatum, falls es eines gibt, sonst am selben Tag. Braucht eine Startzeit; leer gelassen ist der Kalendereintrag eine Stunde lang."
+                    "end_time": "Wann es endet – am Enddatum, falls es eines gibt, sonst am selben Tag. Braucht eine Startzeit; leer gelassen ist der Kalendereintrag eine Stunde lang.",
+                    "keep_after": "Das Ereignis bleibt nach seinem Ende bestehen und zählt die Tage seitdem.",
+                    "keep_days": "So viele Tage nach seinem Ende wird es gelöscht. Leer gelassen bleibt es, bis es von Hand gelöscht wird. Gilt nur mit dem Schalter darüber."
                 }
             },
             "edit_custom": {

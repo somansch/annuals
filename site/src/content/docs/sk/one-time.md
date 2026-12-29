@@ -3,7 +3,7 @@ title: "Jednorazové udalosti"
 description: "Odpočet k jedinému dátumu: na viac dní, s časom dňa a na vlastných kartách Home Assistant."
 ---
 
-Jednorazová udalosť je jediný dátum, ktorý sa nevráti: zarezervovaná cesta, termín, doručenie. Potrebuje rok, nemá poradové číslo a odstráni sa o polnoci po tom, čo sa skončí.
+Jednorazová udalosť je jediný dátum, ktorý sa nevráti: zarezervovaná cesta, termín, doručenie. Potrebuje rok, nemá poradové číslo a odstráni sa o polnoci po tom, čo sa skončí - pokiaľ si ju [neponecháte](#ponechanie-udalosti-po-dátume).
 
 ## Udalosti na viac dní
 
@@ -29,6 +29,39 @@ Jednorazová udalosť môže dostať **Čas** - koncert o 20:00, let o 06:15 - a
 - Senzor nesie `time` a `end_time` ako atribúty a [CSV](../import-csv/) ako dva stĺpce s rovnakými názvami.
 
 Čas konca potrebuje čas začiatku a pri jednodňovej udalosti musí byť po ňom; pri viacdňovej patrí k poslednému dňu, takže vyhovuje ktorýkoľvek čas tohto dňa.
+
+## Ponechanie udalosti po dátume
+
+Zapnite **Ponechať po dátume** a udalosť sa po skončení neodstráni. Potom počíta opačným smerom: dni, ktoré odvtedy uplynuli. Presne to potrebuje karta „dní od“ - deň, keď ste sa nasťahovali, deň, keď ste prestali fajčiť.
+
+![Dve polia vo formulári jednorazovej udalosti: prepínač Ponechať po dátume a Počet dní ponechania](../../../assets/docs/one-time-keep-event.png)
+
+- **Počet dní ponechania** hovorí, ako dlho zostane: udalosť sa odstráni toľko dní po tom, čo sa skončí. Ak pole zostane prázdne, zostane, kým ju sami neodstránite. Číslo sa používa iba vtedy, keď je prepínač zapnutý.
+- Senzor počíta ďalej za nulu: `-1` deň po, `-2` deň nato. To isté číslo bez mínusu je atribút `days_since`, ktorý je tam, až keď sa udalosť skončí. `reminder_message` znie „Včera“ a „pred 12 dňami“.
+- [Viacdňová udalosť](#udalosti-na-viac-dní) počíta od svojho **posledného** dňa a od neho sa počítajú aj dni ponechania.
+- **[Karta panela](../card/)** ju uvádza ako minulú udalosť - *pred 12 dňami* - tak dlho, ako je ponechaná, nech vlastné nastavenie karty *Dní do minulosti* hovorí čokoľvek. Viacdňová udalosť je potom jeden riadok, v jej posledný deň.
+- **Entita kalendára** ju ponechá na jej dátume ako každý minulý záznam.
+- **[Blueprint na pripomienky](../blueprint/)** ju nepripomína: jeho „dní vopred“ sa nikdy nezhodujú so záporným počtom.
+- [CSV](../import-csv/) nesie oboje ako stĺpce `keep_after` a `keep_days`.
+
+![Karta uvádza štyri ponechané jednorazové udalosti ako minulé riadky, od včera po pred 3 rokmi, nad udalosťami, ktoré ešte len prídu](../../../assets/docs/one-time-keep-event-card.png)
+
+Udalosť môže pri vytvorení ležať v minulosti. Karta Markdown, ktorá od nej počíta nahor:
+
+```yaml
+type: markdown
+content: >
+  {% set event = 'sensor.annuals_one_time_moved_in' %}
+
+  ## {{ state_attr(event, 'full_name') }}
+
+  {% set days = state_attr(event, 'days_since') %}
+  {% if days is none %}
+  Not yet - {{ states(event) }} days to go
+  {% else %}
+  **{{ days }} days** since {{ state_attr(event, 'next_date') }}
+  {% endif %}
+```
 
 ## Na vlastných kartách Home Assistant
 

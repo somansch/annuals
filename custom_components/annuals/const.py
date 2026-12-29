@@ -123,6 +123,19 @@ INTERVAL_UNIT_OPTIONS = [INTERVAL_MONTHS, INTERVAL_YEARS]
 CONF_TIME = "time"
 CONF_END_TIME = "end_time"
 
+# One-time events only (TYPE_ONE_TIME): keep the event after it is over
+# instead of removing it the following midnight (issue raised in the forum
+# thread: a "days since" counter for a one-off milestone). CONF_KEEP_DAYS is
+# how many days after its last day it then stays - removed the day after
+# that many - and None means until it is deleted by hand. The number is only
+# read while the switch is on, so switching it off and on again keeps it.
+# While the event is kept, its sensor counts on past zero: -1 the day after,
+# -2 the day after that, with the same figure, positive, as "days_since"
+# (see sensor.py). Both absent on everything created before this existed,
+# which is the behaviour from before: gone the midnight after it is over.
+CONF_KEEP_AFTER = "keep_after"
+CONF_KEEP_DAYS = "keep_days"
+
 TYPE_BIRTHDAY = "birthday"
 TYPE_ANNIVERSARY = "anniversary"
 TYPE_NAME_DAY = "name_day"

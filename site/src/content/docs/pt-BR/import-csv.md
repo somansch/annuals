@@ -22,19 +22,21 @@ O arquivo precisa de uma linha de cabeçalho com estas colunas:
 | `person` | Não | Apenas os sete tipos anuais - o ID de uma entidade `person.*` cuja foto representa o evento, veja [Adicionar um evento](../events/). |
 | `interval`, `interval_unit` | Não | Apenas linhas `custom`, só as duas juntas e só com um `year` - o intervalo de repetição descrito em [Datas que se repetem a cada poucos meses ou anos](../events/#datas-que-se-repetem-a-cada-poucos-meses-ou-anos). `interval` é um número inteiro, `interval_unit` é `months` ou `years`. |
 | `time`, `end_time` | Não | Apenas linhas `one_time` - `HH:MM`, veja [Um horário](../one-time/#um-horário). `end_time` precisa de um `time` e, em uma linha de um só dia, tem de ser depois dele. |
+| `keep_after`, `keep_days` | Não | Apenas linhas `one_time` - `keep_after`, com os mesmos valores de `vip`, mantém o evento depois que ele termina, `keep_days` é o número de dias que ele então fica (vazio: até você excluí-lo), veja [Manter um evento depois da data](../one-time/#manter-um-evento-depois-da-data). |
 
 Mantenha todas as colunas mesmo quando um valor estiver vazio - uma linha sem uma vírgula no final desloca os valores seguintes para a esquerda. Uma linha com uma célula a mais é lida sem ela. As células podem ser separadas por vírgulas, pontos e vírgulas ou tabulações - o que a linha de cabeçalho usar - então um arquivo salvo por uma planilha que grava pontos e vírgulas é importado como está.
 
 ```csv
-name,type,day,month,year,icon,vip,last_name,end_date,nth,weekday,person,interval,interval_unit,time,end_time,deceased
-Anna,birthday,12,4,1988,,,Miller,,,,person.anna,,,,
-Max,pet_birthday,3,9,2020,mdi:dog,,,,,,,,,,
-Acme Corp,work_anniversary,1,7,2015,,,,,,,,,,,
-Test Custom,custom,1,1,,mdi:test-tube,1,,,,,,,,,
-Family Vacation,one_time,15,7,2026,mdi:airplane,,,2026-07-29,,,,,,,
-Mothers Day,custom,1,5,,mdi:flower,,,,2,6,,,,,
-Dentist,custom,10,3,2026,mdi:tooth,,,,,,,6,months,,
-Concert,one_time,20,9,2026,mdi:music,,,,,,,,,20:00,22:30
+name,type,day,month,year,icon,vip,last_name,end_date,nth,weekday,person,interval,interval_unit,time,end_time,deceased,keep_after,keep_days
+Anna,birthday,12,4,1988,,,Miller,,,,person.anna,,,,,,,
+Max,pet_birthday,3,9,2020,mdi:dog,,,,,,,,,,,,,
+Acme Corp,work_anniversary,1,7,2015,,,,,,,,,,,,,,
+Test Custom,custom,1,1,,mdi:test-tube,1,,,,,,,,,,,,
+Family Vacation,one_time,15,7,2026,mdi:airplane,,,2026-07-29,,,,,,,,,,
+Mothers Day,custom,1,5,,mdi:flower,,,,2,6,,,,,,,,
+Dentist,custom,10,3,2026,mdi:tooth,,,,,,,6,months,,,,,
+Concert,one_time,20,9,2026,mdi:music,,,,,,,,,20:00,22:30,,,
+Moved In,one_time,1,3,2026,mdi:home,,,,,,,,,,,,1,
 ```
 
 Importar de novo o mesmo CSV mais tarde - por exemplo, um arquivo mantido de forma centralizada e sincronizado de forma programada - não cria eventos duplicados. Cada linha é comparada com as entradas existentes por tipo + dia/mês + nome (não por ano nem last_name, então corrigir um ano de nascimento errado ou preencher um sobrenome que faltava continua correspondendo à mesma pessoa); uma correspondência atualiza os dados daquele evento no lugar, em vez de adicionar um segundo. A única exceção é uma linha cujo sobrenome difere do que a entrada correspondente já tem: Anna Miller e Anna Smith, ambas nascidas em 3 de maio, são duas pessoas e continuam sendo dois eventos. Isso só vale para eventos importados de CSV - eventos adicionados manualmente nunca são alterados nem comparados em uma importação posterior.

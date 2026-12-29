@@ -10,7 +10,7 @@ La primera pantalla pregunta **qué tipo de evento es**, porque de la respuesta 
 | | Clase | Abarca |
 |---|---|---|
 | 🎂 | **Una fecha anual de alguien** | Cumpleaños, Aniversario, Onomástica, Aniversario de boda, Aniversario de fallecimiento, Cumpleaños de mascota, Aniversario laboral |
-| ⏳ | **Un evento puntual** | Evento puntual: una única fecha, que se elimina automáticamente una vez pasada |
+| ⏳ | **Un evento puntual** | Evento puntual: una única fecha, que se elimina automáticamente una vez pasada salvo que la conserves |
 | 🗓️ | **Un evento personalizado** | Personalizado: tu propia fecha anual, en un día o según una [regla](#fechas-que-son-una-regla-no-un-día) |
 
 Cada clase recibe después un formulario solo con sus propios campos, en lugar de un único formulario con todos los campos y etiquetas que expliquen a qué tipos no se aplican. Al editar un evento más tarde se omite esta pantalla: el evento ya ha elegido su clase, así que **Configurar** abre directamente su formulario.
@@ -27,6 +27,7 @@ Cada clase recibe después un formulario solo con sus propios campos, en lugar d
 | **Año** | Escríbelo directamente (el teclado en lugar de un selector). Opcional en un evento anual o personalizado: déjalo vacío si no lo sabes y el atributo `occurrence_number` queda oculto, ya que no se puede calcular sin un año de partida. Obligatorio en un **evento puntual**, que es una fecha exacta y no tiene ningún año desconocido que dejar vacío. |
 | **Fecha de fin** | **Solo eventos puntuales**, opcional; consulta [Eventos que abarcan varios días](../one-time/#eventos-que-abarcan-varios-días). |
 | **Hora** / **Hora de fin** | **Solo eventos puntuales**, opcional; consulta [Una hora del día](../one-time/#una-hora-del-día). |
+| **Conservar tras la fecha** / **Días de conservación** | **Solo eventos puntuales**, opcional; consulta [Conservar un evento después de su fecha](../one-time/#conservar-un-evento-después-de-su-fecha). |
 | **Posición en el mes** / **Día de la semana** | **Solo eventos personalizados**, opcional, los dos juntos; consulta [Fechas que son una regla, no un día](#fechas-que-son-una-regla-no-un-día). |
 | **Se repite cada** / **…meses o años** | **Solo eventos personalizados**, opcional, los dos juntos; consulta [Fechas que se repiten cada pocos meses o años](#fechas-que-se-repiten-cada-pocos-meses-o-años). |
 | **Sobrescribir icono** | Opcional. El selector de iconos nativo de Home Assistant. Déjalo vacío para usar el icono predeterminado del tipo. |
@@ -45,7 +46,7 @@ Cada clase recibe después un formulario solo con sus propios campos, en lugar d
 | Personalizado | `mdi:calendar-heart` |
 | Evento puntual | `mdi:timer-sand` |
 
-El **Evento puntual** es distinto de todos los demás tipos: no se repite nunca, por lo que su año es obligatorio (no opcional) y no tiene número de ocurrencia ni hito en Ajustes de Annual. Cuando su fecha ha pasado, se elimina automáticamente la medianoche siguiente, sin limpieza manual. Está pensado para una única fecha hasta la que quieres una cuenta atrás, p. ej. unas vacaciones familiares reservadas, que no tiene motivo para quedarse una vez pasada.
+El **Evento puntual** es distinto de todos los demás tipos: no se repite nunca, por lo que su año es obligatorio (no opcional) y no tiene número de ocurrencia ni hito en Ajustes de Annual. Cuando su fecha ha pasado, se elimina automáticamente la medianoche siguiente, sin limpieza manual. Está pensado para una única fecha hasta la que quieres una cuenta atrás, p. ej. unas vacaciones familiares reservadas, que no tiene motivo para quedarse una vez pasada. Cuando sí lo tiene - una fecha desde la que contar los días transcurridos -, activa [Conservar tras la fecha](../one-time/#conservar-un-evento-después-de-su-fecha).
 
 Otros dos tipos, **Festivo** y **Bolsa**, no se ofrecen en este formulario: un festivo no tiene un día/mes/año único propio (la fecha de un festivo cambia según el país y el año), así que solo se crea mediante [Importar festivos](../holidays/), y el día de una bolsa mediante [su propia importación](../stock-exchange/).
 

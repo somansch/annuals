@@ -37,6 +37,8 @@ from .const import (
     CONF_END_TIME,
     CONF_INTERVAL,
     CONF_INTERVAL_UNIT,
+    CONF_KEEP_AFTER,
+    CONF_KEEP_DAYS,
     CONF_LAST_NAME,
     CONF_MONTH,
     CONF_NTH,
@@ -188,6 +190,8 @@ def export_csv_text(hass: HomeAssistant) -> tuple[str, int]:
             "time",
             "end_time",
             "deceased",
+            "keep_after",
+            "keep_days",
         ]
     )
     for data in rows:
@@ -218,6 +222,10 @@ def export_csv_text(hass: HomeAssistant) -> tuple[str, int]:
                 data.get(CONF_END_TIME) or "",
                 # The deceased flag - see CONF_DECEASED and DECEASED_TYPES.
                 "1" if data.get(CONF_DECEASED) else "",
+                # A one-time event kept after its date, and for how many
+                # days - see CONF_KEEP_AFTER in const.py.
+                "1" if data.get(CONF_KEEP_AFTER) else "",
+                _csv_number(data.get(CONF_KEEP_DAYS)),
             ]
         )
     return buffer.getvalue(), len(rows)
@@ -544,24 +552,24 @@ async def async_break_note(hass: HomeAssistant) -> str:
 # language's full CLDR plural rules (Polish/Russian/Czech, notably, have more
 # than two forms), the same trade-off the card's own strings already make.
 _REMINDER_STRINGS: dict[str, dict[str, str]] = {
-    "en": {"today": "Today", "tomorrow": "Tomorrow", "in_days": "in {days} days", "today_deceased": "Would have been today", "tomorrow_deceased": "Would have been tomorrow", "in_days_deceased": "Would have been in {days} days"},
-    "de": {"today": "Heute", "tomorrow": "Morgen", "in_days": "in {days} Tagen", "today_deceased": "Wäre heute gewesen", "tomorrow_deceased": "Wäre morgen gewesen", "in_days_deceased": "Wäre in {days} Tagen gewesen"},
-    "fr": {"today": "Aujourd'hui", "tomorrow": "Demain", "in_days": "dans {days} jours", "today_deceased": "Aurait été aujourd'hui", "tomorrow_deceased": "Aurait été demain", "in_days_deceased": "Aurait été dans {days} jours"},
-    "nl": {"today": "Vandaag", "tomorrow": "Morgen", "in_days": "over {days} dagen", "today_deceased": "Zou vandaag zijn geweest", "tomorrow_deceased": "Zou morgen zijn geweest", "in_days_deceased": "Zou over {days} dagen zijn geweest"},
-    "pl": {"today": "Dzisiaj", "tomorrow": "Jutro", "in_days": "za {days} dni", "today_deceased": "Byłoby to dzisiaj", "tomorrow_deceased": "Byłoby to jutro", "in_days_deceased": "Byłoby to za {days} dni"},
-    "es": {"today": "Hoy", "tomorrow": "Mañana", "in_days": "en {days} días", "today_deceased": "Habría sido hoy", "tomorrow_deceased": "Habría sido mañana", "in_days_deceased": "Habría sido en {days} días"},
-    "it": {"today": "Oggi", "tomorrow": "Domani", "in_days": "tra {days} giorni", "today_deceased": "Sarebbe stato oggi", "tomorrow_deceased": "Sarebbe stato domani", "in_days_deceased": "Sarebbe stato tra {days} giorni"},
-    "pt-BR": {"today": "Hoje", "tomorrow": "Amanhã", "in_days": "em {days} dias", "today_deceased": "Teria sido hoje", "tomorrow_deceased": "Teria sido amanhã", "in_days_deceased": "Teria sido em {days} dias"},
-    "ru": {"today": "Сегодня", "tomorrow": "Завтра", "in_days": "через {days} дн.", "today_deceased": "Было бы сегодня", "tomorrow_deceased": "Было бы завтра", "in_days_deceased": "Было бы через {days} дн."},
-    "sv": {"today": "Idag", "tomorrow": "Imorgon", "in_days": "om {days} dagar", "today_deceased": "Skulle ha varit idag", "tomorrow_deceased": "Skulle ha varit imorgon", "in_days_deceased": "Skulle ha varit om {days} dagar"},
-    "zh-Hans": {"today": "今天", "tomorrow": "明天", "in_days": "{days} 天后", "today_deceased": "本应是今天", "tomorrow_deceased": "本应是明天", "in_days_deceased": "本应是 {days} 天后"},
-    "zh-Hant": {"today": "今天", "tomorrow": "明天", "in_days": "{days} 天後", "today_deceased": "本應是今天", "tomorrow_deceased": "本應是明天", "in_days_deceased": "本應是 {days} 天後"},
-    "cs": {"today": "Dnes", "tomorrow": "Zítra", "in_days": "za {days} dní", "in_days_few": "za {days} dny", "today_deceased": "Bylo by to dnes", "tomorrow_deceased": "Bylo by to zítra", "in_days_deceased": "Bylo by to za {days} dní", "in_days_few_deceased": "Bylo by to za {days} dny", "plural": "few_2_4"},
-    "nb": {"today": "I dag", "tomorrow": "I morgen", "in_days": "om {days} dager", "today_deceased": "Ville ha vært i dag", "tomorrow_deceased": "Ville ha vært i morgen", "in_days_deceased": "Ville ha vært om {days} dager"},
-    "da": {"today": "I dag", "tomorrow": "I morgen", "in_days": "om {days} dage", "today_deceased": "Ville have været i dag", "tomorrow_deceased": "Ville have været i morgen", "in_days_deceased": "Ville have været om {days} dage"},
-    "tr": {"today": "Bugün", "tomorrow": "Yarın", "in_days": "{days} gün sonra", "today_deceased": "Bugün olacaktı", "tomorrow_deceased": "Yarın olacaktı", "in_days_deceased": "{days} gün sonra olacaktı"},
-    "sk": {"today": "Dnes", "tomorrow": "Zajtra", "in_days": "o {days} dní", "in_days_few": "o {days} dni", "today_deceased": "Bolo by to dnes", "tomorrow_deceased": "Bolo by to zajtra", "in_days_deceased": "Bolo by to o {days} dní", "in_days_few_deceased": "Bolo by to o {days} dni", "plural": "few_2_4"},
-    "lt": {"today": "Šiandien", "tomorrow": "Rytoj", "in_days": "po {days} dienų", "in_days_one": "po {days} dienos", "today_deceased": "Būtų šiandien", "tomorrow_deceased": "Būtų rytoj", "in_days_deceased": "Būtų po {days} dienų", "in_days_one_deceased": "Būtų po {days} dienos", "plural": "one_x1"},
+    "en": {"today": "Today", "tomorrow": "Tomorrow", "in_days": "in {days} days", "yesterday": "Yesterday", "days_ago": "{days} days ago", "today_deceased": "Would have been today", "tomorrow_deceased": "Would have been tomorrow", "in_days_deceased": "Would have been in {days} days"},
+    "de": {"today": "Heute", "tomorrow": "Morgen", "in_days": "in {days} Tagen", "yesterday": "Gestern", "days_ago": "vor {days} Tagen", "today_deceased": "Wäre heute gewesen", "tomorrow_deceased": "Wäre morgen gewesen", "in_days_deceased": "Wäre in {days} Tagen gewesen"},
+    "fr": {"today": "Aujourd'hui", "tomorrow": "Demain", "in_days": "dans {days} jours", "yesterday": "Hier", "days_ago": "il y a {days} jours", "today_deceased": "Aurait été aujourd'hui", "tomorrow_deceased": "Aurait été demain", "in_days_deceased": "Aurait été dans {days} jours"},
+    "nl": {"today": "Vandaag", "tomorrow": "Morgen", "in_days": "over {days} dagen", "yesterday": "Gisteren", "days_ago": "{days} dagen geleden", "today_deceased": "Zou vandaag zijn geweest", "tomorrow_deceased": "Zou morgen zijn geweest", "in_days_deceased": "Zou over {days} dagen zijn geweest"},
+    "pl": {"today": "Dzisiaj", "tomorrow": "Jutro", "in_days": "za {days} dni", "yesterday": "Wczoraj", "days_ago": "{days} dni temu", "today_deceased": "Byłoby to dzisiaj", "tomorrow_deceased": "Byłoby to jutro", "in_days_deceased": "Byłoby to za {days} dni"},
+    "es": {"today": "Hoy", "tomorrow": "Mañana", "in_days": "en {days} días", "yesterday": "Ayer", "days_ago": "hace {days} días", "today_deceased": "Habría sido hoy", "tomorrow_deceased": "Habría sido mañana", "in_days_deceased": "Habría sido en {days} días"},
+    "it": {"today": "Oggi", "tomorrow": "Domani", "in_days": "tra {days} giorni", "yesterday": "Ieri", "days_ago": "{days} giorni fa", "today_deceased": "Sarebbe stato oggi", "tomorrow_deceased": "Sarebbe stato domani", "in_days_deceased": "Sarebbe stato tra {days} giorni"},
+    "pt-BR": {"today": "Hoje", "tomorrow": "Amanhã", "in_days": "em {days} dias", "yesterday": "Ontem", "days_ago": "{days} dias atrás", "today_deceased": "Teria sido hoje", "tomorrow_deceased": "Teria sido amanhã", "in_days_deceased": "Teria sido em {days} dias"},
+    "ru": {"today": "Сегодня", "tomorrow": "Завтра", "in_days": "через {days} дн.", "yesterday": "Вчера", "days_ago": "{days} дн. назад", "today_deceased": "Было бы сегодня", "tomorrow_deceased": "Было бы завтра", "in_days_deceased": "Было бы через {days} дн."},
+    "sv": {"today": "Idag", "tomorrow": "Imorgon", "in_days": "om {days} dagar", "yesterday": "Igår", "days_ago": "för {days} dagar sedan", "today_deceased": "Skulle ha varit idag", "tomorrow_deceased": "Skulle ha varit imorgon", "in_days_deceased": "Skulle ha varit om {days} dagar"},
+    "zh-Hans": {"today": "今天", "tomorrow": "明天", "in_days": "{days} 天后", "yesterday": "昨天", "days_ago": "{days} 天前", "today_deceased": "本应是今天", "tomorrow_deceased": "本应是明天", "in_days_deceased": "本应是 {days} 天后"},
+    "zh-Hant": {"today": "今天", "tomorrow": "明天", "in_days": "{days} 天後", "yesterday": "昨天", "days_ago": "{days} 天前", "today_deceased": "本應是今天", "tomorrow_deceased": "本應是明天", "in_days_deceased": "本應是 {days} 天後"},
+    "cs": {"today": "Dnes", "tomorrow": "Zítra", "in_days": "za {days} dní", "yesterday": "Včera", "days_ago": "před {days} dny", "in_days_few": "za {days} dny", "today_deceased": "Bylo by to dnes", "tomorrow_deceased": "Bylo by to zítra", "in_days_deceased": "Bylo by to za {days} dní", "in_days_few_deceased": "Bylo by to za {days} dny", "plural": "few_2_4"},
+    "nb": {"today": "I dag", "tomorrow": "I morgen", "in_days": "om {days} dager", "yesterday": "I går", "days_ago": "for {days} dager siden", "today_deceased": "Ville ha vært i dag", "tomorrow_deceased": "Ville ha vært i morgen", "in_days_deceased": "Ville ha vært om {days} dager"},
+    "da": {"today": "I dag", "tomorrow": "I morgen", "in_days": "om {days} dage", "yesterday": "I går", "days_ago": "for {days} dage siden", "today_deceased": "Ville have været i dag", "tomorrow_deceased": "Ville have været i morgen", "in_days_deceased": "Ville have været om {days} dage"},
+    "tr": {"today": "Bugün", "tomorrow": "Yarın", "in_days": "{days} gün sonra", "yesterday": "Dün", "days_ago": "{days} gün önce", "today_deceased": "Bugün olacaktı", "tomorrow_deceased": "Yarın olacaktı", "in_days_deceased": "{days} gün sonra olacaktı"},
+    "sk": {"today": "Dnes", "tomorrow": "Zajtra", "in_days": "o {days} dní", "yesterday": "Včera", "days_ago": "pred {days} dňami", "in_days_few": "o {days} dni", "today_deceased": "Bolo by to dnes", "tomorrow_deceased": "Bolo by to zajtra", "in_days_deceased": "Bolo by to o {days} dní", "in_days_few_deceased": "Bolo by to o {days} dni", "plural": "few_2_4"},
+    "lt": {"today": "Šiandien", "tomorrow": "Rytoj", "in_days": "po {days} dienų", "yesterday": "Vakar", "days_ago": "prieš {days} d.", "in_days_one": "po {days} dienos", "today_deceased": "Būtų šiandien", "tomorrow_deceased": "Būtų rytoj", "in_days_deceased": "Būtų po {days} dienų", "in_days_one_deceased": "Būtų po {days} dienos", "plural": "one_x1"},
 }
 
 
@@ -586,6 +594,27 @@ def reminder_in_days(strings: dict[str, str], days: int, deceased: bool = False)
         or strings.get(form)
         or strings.get("in_days", "in {days} days")
     )
+    return template.format(days=days)
+
+
+def reminder_days_ago(strings: dict[str, str], days: int) -> str:
+    """The phrase for a day that is behind us - "Yesterday", "12 days ago" -
+    which only a one-time event kept after its date ever needs (see
+    CONF_KEEP_AFTER in const.py). `days` is how many, as a positive number.
+
+    The same plural rules as reminder_in_days, under "days_ago_few" and
+    "days_ago_one"; a language without the phrases says it in English.
+    """
+    english = _REMINDER_STRINGS["en"]
+    if days == 1:
+        return strings.get("yesterday", english["yesterday"])
+    form = "days_ago"
+    rule = strings.get("plural")
+    if rule == "few_2_4" and 2 <= days <= 4:
+        form = "days_ago_few"
+    elif rule == "one_x1" and days % 10 == 1 and days % 100 != 11:
+        form = "days_ago_one"
+    template = strings.get(form) or strings.get("days_ago") or english["days_ago"]
     return template.format(days=days)
 
 

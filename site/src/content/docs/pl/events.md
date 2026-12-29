@@ -10,7 +10,7 @@ Pierwszy ekran pyta, **jakiego rodzaju jest to wydarzenie**, bo od odpowiedzi za
 | | Rodzaj | Obejmuje |
 |---|---|---|
 | 🎂 | **Coroczna data dla kogoś** | Urodziny, Rocznica, Imieniny, Rocznica ślubu, Rocznica śmierci, Urodziny zwierzaka, Jubileusz pracy |
-| ⏳ | **Wydarzenie jednorazowe** | Wydarzenie jednorazowe – pojedyncza data, usuwana automatycznie po upływie |
+| ⏳ | **Wydarzenie jednorazowe** | Wydarzenie jednorazowe – pojedyncza data, usuwana automatycznie po upływie, chyba że ją zachowasz |
 | 🗓️ | **Inne wydarzenie** | Inne – twoja własna coroczna data, w konkretnym dniu albo według [reguły](#daty-które-są-regułą-a-nie-dniem) |
 
 Każdy rodzaj dostaje formularz tylko z własnymi polami, zamiast jednego formularza ze wszystkimi polami i etykietami wyjaśniającymi, których typów nie dotyczą. Późniejsza edycja wydarzenia pomija ten ekran: rodzaj jest już wybrany, więc **Konfiguruj** otwiera od razu jego formularz.
@@ -27,6 +27,7 @@ Każdy rodzaj dostaje formularz tylko z własnymi polami, zamiast jednego formul
 | **Rok** | Wpisuje się go bezpośrednio, z klawiatury. Opcjonalny dla wydarzenia corocznego lub typu Inne – gdy jest nieznany, zostaw pole puste, a atrybut `occurrence_number` będzie ukryty, bo bez roku początkowego nie da się go obliczyć. Wymagany dla **wydarzenia jednorazowego**, które jest jedną konkretną datą i nie może mieć nieznanego roku. |
 | **Data zakończenia** | **Tylko wydarzenia jednorazowe**, opcjonalnie – zobacz [Wydarzenia trwające kilka dni](../one-time/#wydarzenia-trwające-kilka-dni). |
 | **Godzina** / **Godzina zakończenia** | **Tylko wydarzenia jednorazowe**, opcjonalnie – zobacz [Godzina wydarzenia](../one-time/#godzina-wydarzenia). |
+| **Zachowaj po dacie** / **Dni przechowywania** | **Tylko wydarzenia jednorazowe**, opcjonalnie – zobacz [Zachowywanie wydarzenia po jego dacie](../one-time/#zachowywanie-wydarzenia-po-jego-dacie). |
 | **Pozycja w miesiącu** / **Dzień tygodnia** | **Tylko typ Inne**, opcjonalnie, oba pola razem – zobacz [Daty, które są regułą, a nie dniem](#daty-które-są-regułą-a-nie-dniem). |
 | **Powtarza się co** / **…miesięcy lub lat** | **Tylko typ Inne**, opcjonalnie, oba pola razem – zobacz [Daty, które powtarzają się co kilka miesięcy lub lat](#daty-które-powtarzają-się-co-kilka-miesięcy-lub-lat). |
 | **Zastąp ikonę** | Opcjonalnie. Wbudowany wybór ikony Home Assistant. Zostaw puste, aby użyć domyślnej ikony typu. |
@@ -45,7 +46,7 @@ Każdy rodzaj dostaje formularz tylko z własnymi polami, zamiast jednego formul
 | Inne | `mdi:calendar-heart` |
 | Wydarzenie jednorazowe | `mdi:timer-sand` |
 
-**Wydarzenie jednorazowe** różni się od wszystkich innych typów: nigdy się nie powtarza, więc rok jest wymagany (nie opcjonalny), nie ma numeru wystąpienia ani progu w Ustawieniach Annual. Gdy jego data minie, zostaje automatycznie usunięte o następnej północy – bez ręcznego sprzątania. Jest przeznaczone dla pojedynczej daty, do której chcesz odliczać, np. zarezerwowanego rodzinnego urlopu, i która nie ma powodu zostawać, gdy już minie.
+**Wydarzenie jednorazowe** różni się od wszystkich innych typów: nigdy się nie powtarza, więc rok jest wymagany (nie opcjonalny), nie ma numeru wystąpienia ani progu w Ustawieniach Annual. Gdy jego data minie, zostaje automatycznie usunięte o następnej północy – bez ręcznego sprzątania. Jest przeznaczone dla pojedynczej daty, do której chcesz odliczać, np. zarezerwowanego rodzinnego urlopu, i która nie ma powodu zostawać, gdy już minie. Jeśli jednak taki powód ma – datę, od której liczy się dni – włącz [Zachowaj po dacie](../one-time/#zachowywanie-wydarzenia-po-jego-dacie).
 
 Dwa kolejne typy, **Święto** i **Giełda**, nie są dostępne w tym formularzu – święto nie ma jednego własnego dnia, miesiąca i roku (data święta zmienia się zależnie od kraju i roku), więc powstaje wyłącznie przez [import świąt](../holidays/), a dzień giełdowy przez [własny import](../stock-exchange/).
 

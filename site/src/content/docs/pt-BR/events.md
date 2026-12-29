@@ -10,7 +10,7 @@ A primeira tela pergunta **que espécie de evento é este**, porque a resposta d
 | | Espécie | Abrange |
 |---|---|---|
 | 🎂 | **Uma data anual de alguém** | Aniversário, Data comemorativa, Dia do nome, Aniversário de casamento, Aniversário de falecimento, Aniversário de animal de estimação, Aniversário de trabalho |
-| ⏳ | **Um evento único** | Evento único - uma única data, excluída automaticamente depois que passa |
+| ⏳ | **Um evento único** | Evento único - uma única data, excluída automaticamente depois que passa, a menos que você a mantenha |
 | 🗓️ | **Um evento personalizado** | Personalizado - sua própria data anual, em um dia ou segundo uma [regra](#datas-que-são-uma-regra-não-um-dia) |
 
 Cada espécie recebe então um formulário só com os seus próprios campos, em vez de um formulário com todos os campos e rótulos explicando a quais tipos eles não se aplicam. Ao editar um evento mais tarde, essa tela é pulada: o evento já escolheu sua espécie, então **Configurar** abre diretamente o formulário dele.
@@ -27,6 +27,7 @@ Cada espécie recebe então um formulário só com os seus próprios campos, em 
 | **Ano** | Digite-o diretamente (basta o teclado, sem seletor). Opcional em um evento anual ou personalizado - deixe vazio quando for desconhecido, e o atributo `occurrence_number` fica oculto, já que não pode ser calculado sem um ano inicial. Obrigatório em um **evento único**, que é uma data exata e não tem um ano desconhecido a deixar vazio. |
 | **Data de término** | **Apenas eventos únicos**, opcional - veja [Eventos que duram vários dias](../one-time/#eventos-que-duram-vários-dias). |
 | **Hora** / **Hora de término** | **Apenas eventos únicos**, opcional - veja [Um horário](../one-time/#um-horário). |
+| **Manter depois da data** / **Dias para manter** | **Apenas eventos únicos**, opcional - veja [Manter um evento depois da data](../one-time/#manter-um-evento-depois-da-data). |
 | **Posição no mês** / **Dia da semana** | **Apenas eventos personalizados**, opcional, os dois juntos - veja [Datas que são uma regra, não um dia](#datas-que-são-uma-regra-não-um-dia). |
 | **Repete-se a cada** / **…meses ou anos** | **Apenas eventos personalizados**, opcional, os dois juntos - veja [Datas que se repetem a cada poucos meses ou anos](#datas-que-se-repetem-a-cada-poucos-meses-ou-anos). |
 | **Substituir ícone** | Opcional. O seletor de ícones nativo do Home Assistant. Deixe vazio para usar o ícone padrão do tipo. |
@@ -45,7 +46,7 @@ Cada espécie recebe então um formulário só com os seus próprios campos, em 
 | Personalizado | `mdi:calendar-heart` |
 | Evento único | `mdi:timer-sand` |
 
-O **Evento único** é diferente de todos os outros tipos: nunca se repete, por isso o Ano dele é obrigatório (não opcional), e não há número de ocorrência nem marco em Configurações de Annual para ele. Depois que a data passa, ele é excluído automaticamente na meia-noite seguinte - sem limpeza manual. Ele serve para algo com data única para o qual você quer uma contagem regressiva, por exemplo uma viagem em família já reservada, e que não tem motivo para ficar depois que acaba.
+O **Evento único** é diferente de todos os outros tipos: nunca se repete, por isso o Ano dele é obrigatório (não opcional), e não há número de ocorrência nem marco em Configurações de Annual para ele. Depois que a data passa, ele é excluído automaticamente na meia-noite seguinte - sem limpeza manual. Ele serve para algo com data única para o qual você quer uma contagem regressiva, por exemplo uma viagem em família já reservada, e que não tem motivo para ficar depois que acaba. Quando ele tem um motivo - uma data a partir da qual contar os dias - ative [Manter depois da data](../one-time/#manter-um-evento-depois-da-data).
 
 Outros dois tipos, **Feriado** e **Bolsa de valores**, não são oferecidos neste formulário - um feriado não tem um dia/mês/ano único e próprio (a data de um feriado muda conforme o país e o ano), por isso ele só é criado por [Importar feriados](../holidays/), e o dia de uma bolsa, pela [sua própria importação](../stock-exchange/).
 

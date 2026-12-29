@@ -2,6 +2,11 @@
 
 All notable changes to this integration are documented here.
 
+## v3.7.0
+
+### Added
+- **A one-time event can stay after its date.** **Keep after the date** on its form keeps the event instead of deleting it the midnight after it is over, and **Days to keep** says for how many days - left empty, it stays until you delete it. A kept event counts the days since: the sensor goes on past zero (`-1` the day after), carries the figure as the new `days_since` attribute, and the card lists it as a past event - "12 days ago" - for as long as it is kept. A multi-day event counts from its last day. The CSV has the two as the columns `keep_after` and `keep_days`. Asked for in the [forum](https://community.home-assistant.io/t/annuals-more-than-just-a-birthday-holiday-tracker/1017120/69) for a "days since" card.
+
 ## v3.6.2
 
 No change to the integration or the card - this version brings the new website and the shorter README to the Marketplace.

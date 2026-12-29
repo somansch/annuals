@@ -10,7 +10,7 @@ Den första sidan frågar **vilken sorts händelse det är**, eftersom svaret av
 | | Sort | Omfattar |
 |---|---|---|
 | 🎂 | **Ett årligt datum för någon** | Födelsedag, Årsdag, Namnsdag, Bröllopsdag, Dödsdag, Husdjursfödelsedag, Arbetsjubileum |
-| ⏳ | **En engångshändelse** | Engångshändelse – ett enda datum, som tas bort automatiskt när det har passerat |
+| ⏳ | **En engångshändelse** | Engångshändelse – ett enda datum, som tas bort automatiskt när det har passerat om du inte behåller det |
 | 🗓️ | **En anpassad händelse** | Anpassad – ditt eget årliga datum, på en bestämd dag eller enligt en [regel](#datum-som-är-en-regel-inte-en-dag) |
 
 Varje sort får sedan ett formulär med bara sina egna fält, i stället för ett enda formulär med alla fält och etiketter som förklarar vilka typer de inte gäller för. När du redigerar en händelse senare hoppas den här sidan över: händelsen har redan valt sin sort, så **Konfigurera** öppnar dess formulär direkt.
@@ -27,6 +27,7 @@ Varje sort får sedan ett formulär med bara sina egna fält, i stället för et
 | **År** | Skriv in det direkt (några tangenttryck i stället för en väljare). Valfritt för en årlig eller anpassad händelse – lämna det tomt om det är okänt, så döljs attributet `occurrence_number`, eftersom det inte kan beräknas utan ett startår. Obligatoriskt för en **engångshändelse**, som är ett exakt datum och inte har något okänt år att lämna tomt. |
 | **Slutdatum** | **Bara engångshändelser**, valfritt – se [Händelser som sträcker sig över flera dagar](../one-time/#händelser-som-sträcker-sig-över-flera-dagar). |
 | **Tid** / **Sluttid** | **Bara engångshändelser**, valfritt – se [Ett klockslag](../one-time/#ett-klockslag). |
+| **Behåll efter datumet** / **Dagar att behålla** | **Bara engångshändelser**, valfritt – se [Behålla en händelse efter dess datum](../one-time/#behålla-en-händelse-efter-dess-datum). |
 | **Placering i månaden** / **Veckodag** | **Bara anpassade händelser**, valfritt, båda tillsammans – se [Datum som är en regel, inte en dag](#datum-som-är-en-regel-inte-en-dag). |
 | **Upprepas var** / **…månad eller år** | **Bara anpassade händelser**, valfritt, båda tillsammans – se [Datum som upprepas med några månaders eller års mellanrum](#datum-som-upprepas-med-några-månaders-eller-års-mellanrum). |
 | **Åsidosätt ikon** | Valfritt. Home Assistants egen ikonväljare. Lämna det tomt för att använda typens standardikon. |
@@ -45,7 +46,7 @@ Varje sort får sedan ett formulär med bara sina egna fält, i stället för et
 | Anpassad | `mdi:calendar-heart` |
 | Engångshändelse | `mdi:timer-sand` |
 
-**Engångshändelse** skiljer sig från alla andra typer: den återkommer aldrig, så året är obligatoriskt (inte valfritt), och den har varken ordningsnummer eller milstolpe i Annual-inställningar. När datumet har passerat tas den bort automatiskt vid nästa midnatt – du behöver inte städa själv. Den är avsedd för ett enda datum som du vill räkna ned till, t.ex. en bokad familjesemester, och som det inte finns någon anledning att ha kvar när det är över.
+**Engångshändelse** skiljer sig från alla andra typer: den återkommer aldrig, så året är obligatoriskt (inte valfritt), och den har varken ordningsnummer eller milstolpe i Annual-inställningar. När datumet har passerat tas den bort automatiskt vid nästa midnatt – du behöver inte städa själv. Den är avsedd för ett enda datum som du vill räkna ned till, t.ex. en bokad familjesemester, och som det inte finns någon anledning att ha kvar när det är över. Där det finns en – ett datum att räkna dagarna sedan – slår du på [Behåll efter datumet](../one-time/#behålla-en-händelse-efter-dess-datum).
 
 Två typer till, **Helgdag** och **Börs**, erbjuds inte i det här formuläret – en helgdag har ingen egen dag/månad/år (en allmän helgdags datum skiljer sig mellan länder och år), så den skapas bara genom [import av helgdagar](../holidays/), och en börsdag genom [sin egen import](../stock-exchange/).
 

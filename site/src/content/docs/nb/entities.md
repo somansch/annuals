@@ -7,7 +7,7 @@ Hver hendelse du legger til, er sin egen konfigurasjonsoppføring med tittelen `
 
 | Entitet | Beskrivelse |
 |---|---|
-| `sensor.annuals_<type>_<name>` | Én per hendelse. Tilstanden er antall dager til neste gang; visningsnavnet er det oversatte hendelsesnavnet med typen først (f.eks. «Bursdag Anna»). `<type>` i entitets-ID-en hindrer at to hendelser med samme navn (f.eks. en bursdag og en bryllupsdag) kolliderer, og gjelder alle typer, også «Egendefinert». |
+| `sensor.annuals_<type>_<name>` | Én per hendelse. Tilstanden er antall dager til neste gang (negativt for en engangshendelse som [beholdes etter datoen](../one-time/#beholde-en-hendelse-etter-datoen)); visningsnavnet er det oversatte hendelsesnavnet med typen først (f.eks. «Bursdag Anna»). `<type>` i entitets-ID-en hindrer at to hendelser med samme navn (f.eks. en bursdag og en bryllupsdag) kolliderer, og gjelder alle typer, også «Egendefinert». |
 | `calendar.annuals_<type>` | Én per *hendelsestype* (elleve i alt, med Helligdag og Børs), med navn i flertall (f.eks. «Bursdager»), som samler alle hendelser av den typen på tvers av alle oppføringene dine – åpne den fra det innebygde kalenderdashbordet. |
 
 Attributter på sensoren til hver hendelse:
@@ -36,6 +36,7 @@ Attributter på sensoren til hver hendelse:
 | `category`, `country`, `subdivision`, `holiday_key` | Bare `holiday`- og `market`-hendelser – kategorien til den importerte helligdagen (se [Importere helligdager](../holidays/)), landskoden (en markedskode som `XNYS` for en `market`-hendelse), koden for delregionen (tom hvis ingen er valgt) og den stabile identitetsnøkkelen (f.eks. «New Year's Day») som brukes til å koble den faktiske og den flyttede utgaven. `null`/mangler på alle andre typer. |
 | `observed` | Bare `holiday`-hendelser – `true` hvis denne entiteten følger den flyttede datoen helligdagen i praksis markeres på (flyttet fra helgen), og ikke den bokstavelige, se [Importere helligdager](../holidays/). `false`/mangler på alle andre typer. |
 | `end_date`, `days_until_end`, `duration_days`, `in_progress`, `reminder_message_end` | Bare engangshendelser over flere dager (se [Hendelser som strekker seg over flere dager](../one-time/#hendelser-som-strekker-seg-over-flere-dager)) – den siste dagen som ISO-dato, nedtellingen til den, hvor mange dager hendelsen dekker, om den pågår akkurat nå, og den oversatte nedtellingsfrasen for slutten. Alle mangler på éndagshendelser og på alle andre typer. |
+| `days_since` | Bare engangshendelser som [beholdes etter datoen](../one-time/#beholde-en-hendelse-etter-datoen), og bare når de er over – dagene siden hendelsens siste dag. Mangler alle andre steder. |
 | `break_part` | Bare `holiday`-hendelser – hvilken del av en flerdagers ferie denne entiteten er: `start`, `end` eller `day` (se [Skoleferier](../holidays/#skoleferier-og-andre-flerdagers-ferier)). `null` på éndags helligdager og på alle andre typer, og det er det som gjør at et filter på den lar dem være i fred. |
 
 Attributter på hver kalender per type (standardattributtene til en kalenderentitet i Home Assistant, som gjenspeiler hendelsen som pågår eller kommer neste gang for den typen):

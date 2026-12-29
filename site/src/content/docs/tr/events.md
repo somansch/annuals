@@ -10,7 +10,7 @@ description: "Etkinlik çeşitleri, alanları ve bir kurala veya aralığa göre
 | | Çeşit | Kapsadıkları |
 |---|---|---|
 | 🎂 | **Birine ait yıllık bir tarih** | Doğum günü, Yıl dönümü, İsim günü, Evlilik yıl dönümü, Ölüm yıl dönümü, Evcil hayvan doğum günü, İş yıl dönümü |
-| ⏳ | **Tek seferlik bir etkinlik** | Tek seferlik etkinlik – bittikten sonra otomatik olarak silinen tek bir tarih |
+| ⏳ | **Tek seferlik bir etkinlik** | Tek seferlik etkinlik – siz saklamadığınız sürece bittikten sonra otomatik olarak silinen tek bir tarih |
 | 🗓️ | **Özel bir etkinlik** | Özel – bir güne veya bir [kurala](#gün-değil-kural-olan-tarihler) göre düşen, kendi yıllık tarihiniz |
 
 Ardından her çeşit, hangi türler için geçerli olmadığını açıklayan etiketlerle her alanı taşıyan tek bir form yerine, yalnızca kendi alanlarını içeren bir form alır. Bir etkinliği sonradan düzenlerken bu ekran atlanır: etkinlik çeşidini zaten seçmiştir, bu yüzden **Yapılandır** doğrudan onun formunu açar.
@@ -27,6 +27,7 @@ Ardından her çeşit, hangi türler için geçerli olmadığını açıklayan e
 | **Yıl** | Doğrudan yazın (seçici yerine birkaç tuş). Yıllık veya özel bir etkinlikte isteğe bağlıdır – bilinmiyorsa boş bırakın; başlangıç yılı olmadan hesaplanamayacağı için `occurrence_number` özniteliği gizlenir. Kesin tek bir tarih olan ve boş bırakılacak bilinmeyen bir yılı olmayan **tek seferlik etkinlikte** zorunludur. |
 | **Bitiş tarihi** | **Yalnızca tek seferlik etkinlikler**, isteğe bağlı – [Birkaç güne yayılan etkinlikler](../one-time/#birkaç-güne-yayılan-etkinlikler) bölümüne bakın. |
 | **Saat** / **Bitiş saati** | **Yalnızca tek seferlik etkinlikler**, isteğe bağlı – [Günün bir saati](../one-time/#günün-bir-saati) bölümüne bakın. |
+| **Tarihten sonra sakla** / **Saklanacak gün sayısı** | **Yalnızca tek seferlik etkinlikler**, isteğe bağlı – [Bir etkinliği tarihinden sonra saklama](../one-time/#bir-etkinliği-tarihinden-sonra-saklama) bölümüne bakın. |
 | **Ay içindeki sıra** / **Haftanın günü** | **Yalnızca özel etkinlikler**, isteğe bağlı, ikisi birlikte – [Gün değil, kural olan tarihler](#gün-değil-kural-olan-tarihler) bölümüne bakın. |
 | **Tekrar aralığı** / **…ay veya yıl** | **Yalnızca özel etkinlikler**, isteğe bağlı, ikisi birlikte – [Birkaç ayda veya yılda bir tekrarlanan tarihler](#birkaç-ayda-veya-yılda-bir-tekrarlanan-tarihler) bölümüne bakın. |
 | **Simgeyi geçersiz kıl** | İsteğe bağlı. Home Assistant'ın yerleşik simge seçicisi. Türün varsayılan simgesini kullanmak için boş bırakın. |
@@ -45,7 +46,7 @@ Ardından her çeşit, hangi türler için geçerli olmadığını açıklayan e
 | Özel | `mdi:calendar-heart` |
 | Tek seferlik etkinlik | `mdi:timer-sand` |
 
-**Tek seferlik etkinlik** diğer tüm türlerden farklıdır: hiç tekrarlanmaz, bu yüzden Yıl zorunludur (isteğe bağlı değil) ve onun için tekrar numarası ya da Annual Ayarları dönüm noktası yoktur. Tarihi geçtikten sonra, bir sonraki gece yarısı otomatik olarak silinir – elle temizlik gerekmez. Geri sayım istediğiniz ve bittikten sonra durmasına gerek olmayan tek bir tarih içindir, örn. ayırtılmış bir aile tatili.
+**Tek seferlik etkinlik** diğer tüm türlerden farklıdır: hiç tekrarlanmaz, bu yüzden Yıl zorunludur (isteğe bağlı değil) ve onun için tekrar numarası ya da Annual Ayarları dönüm noktası yoktur. Tarihi geçtikten sonra, bir sonraki gece yarısı otomatik olarak silinir – elle temizlik gerekmez. Geri sayım istediğiniz ve bittikten sonra durmasına gerek olmayan tek bir tarih içindir, örn. ayırtılmış bir aile tatili. Durması için bir neden varsa – üzerinden geçen günleri sayacağınız bir tarih – [Tarihten sonra sakla](../one-time/#bir-etkinliği-tarihinden-sonra-saklama) anahtarını açın.
 
 İki tür daha, **Tatil** ve **Borsa**, bu formda sunulmaz – bir tatilin kendine ait tek bir günü/ayı/yılı yoktur (resmi bir tatilin tarihi ülkeye ve yıla göre kayar); bu yüzden yalnızca [Resmi tatilleri içe aktarma](../holidays/) yoluyla, bir borsanın günü ise [kendi içe aktarımıyla](../stock-exchange/) oluşturulur.
 

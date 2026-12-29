@@ -122,7 +122,7 @@
         "step": {
             "user": {
                 "title": "Dodaj wydarzenie",
-                "description": "Jakiego rodzaju jest to wydarzenie?\n\n**Coroczne** obejmuje urodziny, rocznicę, imieniny, rocznicę ślubu, rocznicę śmierci, urodziny zwierzaka i jubileusz pracy. **Jednorazowe** to pojedyncza data, która po upływie terminu sama się usuwa. **Inne** to twoja własna coroczna data – w konkretnym dniu albo według reguły.",
+                "description": "Jakiego rodzaju jest to wydarzenie?\n\n**Coroczne** obejmuje urodziny, rocznicę, imieniny, rocznicę ślubu, rocznicę śmierci, urodziny zwierzaka i jubileusz pracy. **Jednorazowe** to pojedyncza data, która po upływie terminu sama się usuwa, chyba że ją zachowasz. **Inne** to twoja własna coroczna data – w konkretnym dniu albo według reguły.",
                 "menu_options": {
                     "recurring": "{icon_recurring} Coroczna data dla kogoś",
                     "one_time": "{icon_one_time} Wydarzenie jednorazowe",
@@ -161,13 +161,17 @@
                     "end_date": "Data zakończenia (opcjonalnie – zmienia je w wydarzenie wielodniowe)",
                     "time": "Godzina (opcjonalnie)",
                     "end_time": "Godzina zakończenia (opcjonalnie)",
+                    "keep_after": "Zachowaj po dacie",
+                    "keep_days": "Dni przechowywania (opcjonalnie)",
                     "icon": "Zastąp ikonę (opcjonalnie)",
                     "vip": "VIP Annual"
                 },
-                "description": "Pojedyncza data, do której trwa odliczanie. Nigdy się nie powtarza, dlatego rok jest wymagany, a wpis usuwa się automatycznie o północy po jej upływie.\n\nZ datą zakończenia staje się wydarzeniem wielodniowym – podróż, konferencja, pobyt.",
+                "description": "Pojedyncza data, do której trwa odliczanie. Nigdy się nie powtarza, dlatego rok jest wymagany, a wpis usuwa się automatycznie o północy po jej upływie – chyba że zachowasz go po dacie.\n\nZ datą zakończenia staje się wydarzeniem wielodniowym – podróż, konferencja, pobyt.",
                 "data_description": {
                     "time": "O której zaczyna się tego dnia. Wpis w kalendarzu ma wtedy godzinę, a karta panelu ją pokazuje.",
-                    "end_time": "O której się kończy – w dniu zakończenia, jeśli jest, w przeciwnym razie tego samego dnia. Wymaga godziny rozpoczęcia; gdy pole jest puste, wpis w kalendarzu trwa godzinę."
+                    "end_time": "O której się kończy – w dniu zakończenia, jeśli jest, w przeciwnym razie tego samego dnia. Wymaga godziny rozpoczęcia; gdy pole jest puste, wpis w kalendarzu trwa godzinę.",
+                    "keep_after": "Wydarzenie zostaje po swoim zakończeniu i liczy dni, które od niego minęły.",
+                    "keep_days": "Zostaje usunięte tyle dni po swoim zakończeniu. Gdy pole jest puste, zostaje, dopóki go nie usuniesz. Używane tylko z przełącznikiem powyżej."
                 }
             },
             "custom": {
@@ -226,12 +230,16 @@
                     "end_date": "Data zakończenia (opcjonalnie – zmienia je w wydarzenie wielodniowe)",
                     "time": "Godzina (opcjonalnie)",
                     "end_time": "Godzina zakończenia (opcjonalnie)",
+                    "keep_after": "Zachowaj po dacie",
+                    "keep_days": "Dni przechowywania (opcjonalnie)",
                     "icon": "Zastąp ikonę (opcjonalnie)",
                     "vip": "VIP Annual"
                 },
                 "data_description": {
                     "time": "O której zaczyna się tego dnia. Wpis w kalendarzu ma wtedy godzinę, a karta panelu ją pokazuje.",
-                    "end_time": "O której się kończy – w dniu zakończenia, jeśli jest, w przeciwnym razie tego samego dnia. Wymaga godziny rozpoczęcia; gdy pole jest puste, wpis w kalendarzu trwa godzinę."
+                    "end_time": "O której się kończy – w dniu zakończenia, jeśli jest, w przeciwnym razie tego samego dnia. Wymaga godziny rozpoczęcia; gdy pole jest puste, wpis w kalendarzu trwa godzinę.",
+                    "keep_after": "Wydarzenie zostaje po swoim zakończeniu i liczy dni, które od niego minęły.",
+                    "keep_days": "Zostaje usunięte tyle dni po swoim zakończeniu. Gdy pole jest puste, zostaje, dopóki go nie usuniesz. Używane tylko z przełącznikiem powyżej."
                 }
             },
             "reconfigure_custom": {
@@ -553,12 +561,16 @@
                     "end_date": "Data zakończenia (opcjonalnie – zmienia je w wydarzenie wielodniowe)",
                     "time": "Godzina (opcjonalnie)",
                     "end_time": "Godzina zakończenia (opcjonalnie)",
+                    "keep_after": "Zachowaj po dacie",
+                    "keep_days": "Dni przechowywania (opcjonalnie)",
                     "icon": "Zastąp ikonę (opcjonalnie)",
                     "vip": "VIP Annual"
                 },
                 "data_description": {
                     "time": "O której zaczyna się tego dnia. Wpis w kalendarzu ma wtedy godzinę, a karta panelu ją pokazuje.",
-                    "end_time": "O której się kończy – w dniu zakończenia, jeśli jest, w przeciwnym razie tego samego dnia. Wymaga godziny rozpoczęcia; gdy pole jest puste, wpis w kalendarzu trwa godzinę."
+                    "end_time": "O której się kończy – w dniu zakończenia, jeśli jest, w przeciwnym razie tego samego dnia. Wymaga godziny rozpoczęcia; gdy pole jest puste, wpis w kalendarzu trwa godzinę.",
+                    "keep_after": "Wydarzenie zostaje po swoim zakończeniu i liczy dni, które od niego minęły.",
+                    "keep_days": "Zostaje usunięte tyle dni po swoim zakończeniu. Gdy pole jest puste, zostaje, dopóki go nie usuniesz. Używane tylko z przełącznikiem powyżej."
                 }
             },
             "edit_custom": {

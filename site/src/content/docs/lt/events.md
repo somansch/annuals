@@ -10,7 +10,7 @@ Pirmajame ekrane klausiama, **kokios rūšies tai įvykis**, nes nuo atsakymo pr
 | | Rūšis | Apima |
 |---|---|---|
 | 🎂 | **Metinė data kam nors** | Gimtadienis, Sukaktis, Vardadienis, Vestuvių sukaktis, Atminimas, Gyvūno gimtadienis, Darbo sukaktis |
-| ⏳ | **Vienkartinis įvykis** | Vienkartinis įvykis – viena data, automatiškai ištrinama, kai praeina |
+| ⏳ | **Vienkartinis įvykis** | Vienkartinis įvykis – viena data, automatiškai ištrinama, kai praeina, nebent ją paliekate |
 | 🗓️ | **Pasirinktinis įvykis** | Pasirinktinis – jūsų pačių kasmetinė data, konkrečią dieną arba pagal [taisyklę](#datos-pagal-taisyklę-o-ne-dieną) |
 
 Kiekviena rūšis toliau gauna formą tik su savo laukais, o ne vieną formą su visais laukais ir užrašais, kuriems tipams jie netaikomi. Vėliau redaguojant įvykį šis ekranas praleidžiamas: įvykio rūšis jau pasirinkta, todėl **Konfigūruoti** iš karto atidaro jo formą.
@@ -27,6 +27,7 @@ Kiekviena rūšis toliau gauna formą tik su savo laukais, o ne vieną formą su
 | **Metai** | Įrašykite juos tiesiogiai (kelis klavišus vietoj parinkiklio). Metiniam ar pasirinktiniam įvykiui neprivaloma – jei metų nežinote, palikite tuščius, ir atributas `occurrence_number` bus paslėptas, nes be pradinių metų jo apskaičiuoti negalima. **Vienkartiniam įvykiui** privaloma: tai viena tiksli data, kurios metai negali būti nežinomi. |
 | **Pabaigos data** | **Tik vienkartiniams įvykiams**, neprivaloma – žr. [Įvykiai, trunkantys kelias dienas](../one-time/#įvykiai-trunkantys-kelias-dienas). |
 | **Laikas** / **Pabaigos laikas** | **Tik vienkartiniams įvykiams**, neprivaloma – žr. [Paros laikas](../one-time/#paros-laikas). |
+| **Palikti po datos** / **Kiek dienų palikti** | **Tik vienkartiniams įvykiams**, neprivaloma – žr. [Įvykio palikimas po datos](../one-time/#įvykio-palikimas-po-datos). |
 | **Kartojasi** / **...mėnesio savaitės dieną** | **Tik pasirinktiniams įvykiams**, neprivaloma, abu kartu – žr. [Datos pagal taisyklę, o ne dieną](#datos-pagal-taisyklę-o-ne-dieną). |
 | **Kartojasi kas** / **...mėnesius arba metus** | **Tik pasirinktiniams įvykiams**, neprivaloma, abu kartu – žr. [Datos, kurios kartojasi kas kelis mėnesius ar metus](#datos-kurios-kartojasi-kas-kelis-mėnesius-ar-metus). |
 | **Piktograma** | Neprivaloma. Pačios Home Assistant piktogramų parinkiklis. Palikite tuščią, kad būtų naudojama numatytoji tipo piktograma. |
@@ -45,7 +46,7 @@ Kiekviena rūšis toliau gauna formą tik su savo laukais, o ne vieną formą su
 | Pasirinktinis | `mdi:calendar-heart` |
 | Vienkartinis įvykis | `mdi:timer-sand` |
 
-**Vienkartinis įvykis** skiriasi nuo visų kitų tipų: jis niekada nesikartoja, todėl jo metai privalomi (o ne pasirenkami), jis neturi pasikartojimo numerio ir jam netaikomi metinių nustatymų jubiliejai. Praėjus jo datai, artimiausią vidurnaktį jis automatiškai ištrinamas – rankomis nieko valyti nereikia. Jis skirtas vienai konkrečiai datai, iki kurios norite skaičiuoti dienas, pvz., užsakytoms šeimos atostogoms, ir kuriai praėjus nėra priežasties likti.
+**Vienkartinis įvykis** skiriasi nuo visų kitų tipų: jis niekada nesikartoja, todėl jo metai privalomi (o ne pasirenkami), jis neturi pasikartojimo numerio ir jam netaikomi metinių nustatymų jubiliejai. Praėjus jo datai, artimiausią vidurnaktį jis automatiškai ištrinamas – rankomis nieko valyti nereikia. Jis skirtas vienai konkrečiai datai, iki kurios norite skaičiuoti dienas, pvz., užsakytoms šeimos atostogoms, ir kuriai praėjus nėra priežasties likti. Jei tokia priežastis yra – data, nuo kurios norite skaičiuoti praėjusias dienas, – įjunkite [Palikti po datos](../one-time/#įvykio-palikimas-po-datos).
 
 Dar du tipai, **Šventė** ir **Birža**, šioje formoje nesiūlomi – šventė neturi savo vienos dienos / mėnesio / metų (valstybinės šventės data keičiasi pagal šalį ir metus), todėl ji sukuriama tik per [Valstybinės šventės](../holidays/) importą, o biržos diena – per [savo atskirą importą](../stock-exchange/).
 

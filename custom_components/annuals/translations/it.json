@@ -122,7 +122,7 @@
         "step": {
             "user": {
                 "title": "Aggiungi evento",
-                "description": "Di che tipo di evento si tratta?\n\n**Annuale** comprende compleanno, anniversario, onomastico, anniversario di matrimonio, anniversario della morte, compleanno animale e anniversario lavorativo. **Unico** è una data singola, che si elimina da sola una volta passata. **Personalizzato** è la tua data annuale, in un giorno preciso o secondo una regola.",
+                "description": "Di che tipo di evento si tratta?\n\n**Annuale** comprende compleanno, anniversario, onomastico, anniversario di matrimonio, anniversario della morte, compleanno animale e anniversario lavorativo. **Unico** è una data singola, che si elimina da sola una volta passata, a meno che tu non la mantenga. **Personalizzato** è la tua data annuale, in un giorno preciso o secondo una regola.",
                 "menu_options": {
                     "recurring": "{icon_recurring} Una data annuale di qualcuno",
                     "one_time": "{icon_one_time} Un evento unico",
@@ -161,13 +161,17 @@
                     "end_date": "Data di fine (facoltativa: lo rende un evento di più giorni)",
                     "time": "Ora (opzionale)",
                     "end_time": "Ora di fine (opzionale)",
+                    "keep_after": "Mantieni dopo la data",
+                    "keep_days": "Giorni di mantenimento (opzionale)",
                     "icon": "Sovrascrivi icona (opzionale)",
                     "vip": "VIP Annual"
                 },
-                "description": "Una data singola verso cui fare il conto alla rovescia. Non si ripete mai, quindi l'anno è obbligatorio, e la voce viene eliminata automaticamente alla mezzanotte successiva alla sua fine.\n\nCon una data di fine diventa un evento di più giorni: un viaggio, un congresso, un soggiorno.",
+                "description": "Una data singola verso cui fare il conto alla rovescia. Non si ripete mai, quindi l'anno è obbligatorio, e la voce viene eliminata automaticamente alla mezzanotte successiva alla sua fine – a meno che tu non la mantenga dopo la data.\n\nCon una data di fine diventa un evento di più giorni: un viaggio, un congresso, un soggiorno.",
                 "data_description": {
                     "time": "A che ora inizia quel giorno. La voce del calendario ha allora un orario, e la scheda della plancia lo mostra.",
-                    "end_time": "A che ora finisce: nella data di fine se c'è, altrimenti lo stesso giorno. Richiede un'ora di inizio; lasciata vuota, la voce del calendario dura un'ora."
+                    "end_time": "A che ora finisce: nella data di fine se c'è, altrimenti lo stesso giorno. Richiede un'ora di inizio; lasciata vuota, la voce del calendario dura un'ora.",
+                    "keep_after": "L'evento resta dopo la sua fine e conta i giorni trascorsi da allora.",
+                    "keep_days": "Viene eliminato dopo questo numero di giorni dalla sua fine. Lasciato vuoto, resta finché non lo elimini tu. Usato solo con l'interruttore qui sopra."
                 }
             },
             "custom": {
@@ -226,12 +230,16 @@
                     "end_date": "Data di fine (facoltativa: lo rende un evento di più giorni)",
                     "time": "Ora (opzionale)",
                     "end_time": "Ora di fine (opzionale)",
+                    "keep_after": "Mantieni dopo la data",
+                    "keep_days": "Giorni di mantenimento (opzionale)",
                     "icon": "Sovrascrivi icona (opzionale)",
                     "vip": "VIP Annual"
                 },
                 "data_description": {
                     "time": "A che ora inizia quel giorno. La voce del calendario ha allora un orario, e la scheda della plancia lo mostra.",
-                    "end_time": "A che ora finisce: nella data di fine se c'è, altrimenti lo stesso giorno. Richiede un'ora di inizio; lasciata vuota, la voce del calendario dura un'ora."
+                    "end_time": "A che ora finisce: nella data di fine se c'è, altrimenti lo stesso giorno. Richiede un'ora di inizio; lasciata vuota, la voce del calendario dura un'ora.",
+                    "keep_after": "L'evento resta dopo la sua fine e conta i giorni trascorsi da allora.",
+                    "keep_days": "Viene eliminato dopo questo numero di giorni dalla sua fine. Lasciato vuoto, resta finché non lo elimini tu. Usato solo con l'interruttore qui sopra."
                 }
             },
             "reconfigure_custom": {
@@ -553,12 +561,16 @@
                     "end_date": "Data di fine (facoltativa: lo rende un evento di più giorni)",
                     "time": "Ora (opzionale)",
                     "end_time": "Ora di fine (opzionale)",
+                    "keep_after": "Mantieni dopo la data",
+                    "keep_days": "Giorni di mantenimento (opzionale)",
                     "icon": "Sovrascrivi icona (opzionale)",
                     "vip": "VIP Annual"
                 },
                 "data_description": {
                     "time": "A che ora inizia quel giorno. La voce del calendario ha allora un orario, e la scheda della plancia lo mostra.",
-                    "end_time": "A che ora finisce: nella data di fine se c'è, altrimenti lo stesso giorno. Richiede un'ora di inizio; lasciata vuota, la voce del calendario dura un'ora."
+                    "end_time": "A che ora finisce: nella data di fine se c'è, altrimenti lo stesso giorno. Richiede un'ora di inizio; lasciata vuota, la voce del calendario dura un'ora.",
+                    "keep_after": "L'evento resta dopo la sua fine e conta i giorni trascorsi da allora.",
+                    "keep_days": "Viene eliminato dopo questo numero di giorni dalla sua fine. Lasciato vuoto, resta finché non lo elimini tu. Usato solo con l'interruttore qui sopra."
                 }
             },
             "edit_custom": {

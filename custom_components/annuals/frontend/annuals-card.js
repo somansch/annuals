@@ -13707,6 +13707,16 @@
         daysUntilEnd: state.attributes.days_until_end,
         durationDays: state.attributes.duration_days,
         inProgress: state.attributes.in_progress === true,
+        // A one-time event that is over and was kept (see CONF_KEEP_AFTER
+        // in const.py): its sensor counts on below zero, and `days` above
+        // is then how long ago its last day was, with a minus. The one
+        // Annuals event whose own count says "ago" - every other one has
+        // jumped ahead to its next date by then. It is shown for as long as
+        // the integration keeps it, whatever days_past says.
+        keptPast:
+          state.attributes.type === "one_time" &&
+          days < 0 &&
+          typeof state.attributes.days_since === "number",
         // The linked person's picture (see CONF_PERSON in const.py) - the
         // sensor's own entity_picture - drawn in place of the icon.
         picture: state.attributes.entity_picture || null,
@@ -13899,6 +13909,23 @@
       // it every day of one trip drew identically there.
       const label = (text) => (text ? `${e.fullName} (${text})` : e.fullName);
       const shortLabel = (text) => (text ? `${e.name} (${text})` : e.name);
+      // Over and kept (see keptPast in getEvents): one row, on its last
+      // day, which is the day its sensor counts from - whatever the setting
+      // lists while the event is still to come. Not while a period is being
+      // paged through, where the event sits on its own days like any other.
+      if (e.keptPast && !keepPast) {
+        out.push({
+          ...e,
+          days: isoDayDiff(todayIso, e.endDate),
+          nextDate: e.endDate,
+          multiDayPart: "end",
+          startTime: null,
+          timeSortKey: e.endTime ? e.endTime.getHours() * 60 + e.endTime.getMinutes() : -1,
+          name: shortLabel(strings.multiDayEnd),
+          fullName: label(strings.multiDayEnd),
+        });
+        continue;
+      }
       const rows = [];
       if (mode === "start" || mode === "start_end") {
         rows.push({
@@ -17049,6 +17076,10 @@
     // of always demoted straight into the regular upcoming list.
     _isRecent(e, now) {
       if (e.days === 0) return true;
+      // A one-time event kept after its date (see keptPast in getEvents)
+      // is there to be seen counting up: the integration decides how long
+      // it stays, not this card's window for what has just passed.
+      if (e.keptPast) return true;
       const pastWindow = this._config.days_past || 0;
       if (pastWindow <= 0) return false;
       // An external event's own `days` (see buildExternalEvent) is already
@@ -18169,9 +18200,10 @@
           const variant = e.observed ? "observed" : "actual";
           if (!config.holiday_date_variants.includes(variant)) return false;
         }
-        // e.days is always the sensor's "days until next occurrence" (never
-        // negative - it jumps forward the day after an event), so this is
-        // simply "only the events landing exactly today".
+        // e.days is the sensor's "days until next occurrence" (negative only
+        // on a one-time event kept after its date - everything else jumps
+        // forward the day after), so this is simply "only the events landing
+        // exactly today".
         if (!range && config.today_only && e.days !== 0) return false;
         // When both filters are on, they combine as OR (VIP or Important),
         // not AND - otherwise enabling both would only show events that are
@@ -18303,7 +18335,7 @@
           daysSince:
             e.days === 0
               ? 0
-              : e.isExternal || e.multiDayPart
+              : e.isExternal || e.multiDayPart || e.keptPast
                 ? -e.days
                 : daysSincePrevOccurrence(e, today),
         }))

@@ -122,7 +122,7 @@
         "step": {
             "user": {
                 "title": "Etkinlik ekle",
-                "description": "Bu ne tür bir etkinlik?\n\n**Yıllık**; doğum günü, yıl dönümü, isim günü, evlilik yıl dönümü, ölüm yıl dönümü, evcil hayvan doğum günü ve iş yıl dönümünü kapsar. **Tek seferlik**, geçtikten sonra kendini silen tek bir tarihtir. **Özel** ise kendi yıllık tarihinizdir: belirli bir günde ya da bir kurala göre.",
+                "description": "Bu ne tür bir etkinlik?\n\n**Yıllık**; doğum günü, yıl dönümü, isim günü, evlilik yıl dönümü, ölüm yıl dönümü, evcil hayvan doğum günü ve iş yıl dönümünü kapsar. **Tek seferlik**, siz saklamadığınız sürece geçtikten sonra kendini silen tek bir tarihtir. **Özel** ise kendi yıllık tarihinizdir: belirli bir günde ya da bir kurala göre.",
                 "menu_options": {
                     "recurring": "{icon_recurring} Birine ait yıllık bir tarih",
                     "one_time": "{icon_one_time} Tek seferlik bir etkinlik",
@@ -161,13 +161,17 @@
                     "end_date": "Bitiş tarihi (isteğe bağlı – çok günlü etkinliğe dönüştürür)",
                     "time": "Saat (isteğe bağlı)",
                     "end_time": "Bitiş saati (isteğe bağlı)",
+                    "keep_after": "Tarihten sonra sakla",
+                    "keep_days": "Saklanacak gün sayısı (isteğe bağlı)",
                     "icon": "Simgeyi geçersiz kıl (isteğe bağlı)",
                     "vip": "VIP Annual"
                 },
-                "description": "Geri sayım yapılacak tek bir tarih. Hiç tekrarlanmaz, bu yüzden yıl zorunludur ve giriş, bittikten sonraki gece yarısı otomatik olarak silinir.\n\nBitiş tarihi verirseniz çok günlü bir etkinliğe dönüşür: bir seyahat, bir konferans, bir konaklama.",
+                "description": "Geri sayım yapılacak tek bir tarih. Hiç tekrarlanmaz, bu yüzden yıl zorunludur ve giriş, bittikten sonraki gece yarısı otomatik olarak silinir – tarihten sonra saklamadığınız sürece.\n\nBitiş tarihi verirseniz çok günlü bir etkinliğe dönüşür: bir seyahat, bir konferans, bir konaklama.",
                 "data_description": {
                     "time": "O gün ne zaman başladığı. Takvim girişi o zaman bir saat taşır ve gösterge paneli kartı bunu gösterir.",
-                    "end_time": "Ne zaman bittiği – varsa bitiş tarihinde, yoksa aynı gün. Başlangıç saati gerekir; boş bırakılırsa takvim girişi bir saat sürer."
+                    "end_time": "Ne zaman bittiği – varsa bitiş tarihinde, yoksa aynı gün. Başlangıç saati gerekir; boş bırakılırsa takvim girişi bir saat sürer.",
+                    "keep_after": "Etkinlik bittikten sonra kalır ve üzerinden geçen günleri sayar.",
+                    "keep_days": "Bittikten bu kadar gün sonra silinir. Boş bırakılırsa siz silene kadar kalır. Yalnızca yukarıdaki anahtarla birlikte kullanılır."
                 }
             },
             "custom": {
@@ -226,12 +230,16 @@
                     "end_date": "Bitiş tarihi (isteğe bağlı – çok günlü etkinliğe dönüştürür)",
                     "time": "Saat (isteğe bağlı)",
                     "end_time": "Bitiş saati (isteğe bağlı)",
+                    "keep_after": "Tarihten sonra sakla",
+                    "keep_days": "Saklanacak gün sayısı (isteğe bağlı)",
                     "icon": "Simgeyi geçersiz kıl (isteğe bağlı)",
                     "vip": "VIP Annual"
                 },
                 "data_description": {
                     "time": "O gün ne zaman başladığı. Takvim girişi o zaman bir saat taşır ve gösterge paneli kartı bunu gösterir.",
-                    "end_time": "Ne zaman bittiği – varsa bitiş tarihinde, yoksa aynı gün. Başlangıç saati gerekir; boş bırakılırsa takvim girişi bir saat sürer."
+                    "end_time": "Ne zaman bittiği – varsa bitiş tarihinde, yoksa aynı gün. Başlangıç saati gerekir; boş bırakılırsa takvim girişi bir saat sürer.",
+                    "keep_after": "Etkinlik bittikten sonra kalır ve üzerinden geçen günleri sayar.",
+                    "keep_days": "Bittikten bu kadar gün sonra silinir. Boş bırakılırsa siz silene kadar kalır. Yalnızca yukarıdaki anahtarla birlikte kullanılır."
                 }
             },
             "reconfigure_custom": {
@@ -553,12 +561,16 @@
                     "end_date": "Bitiş tarihi (isteğe bağlı – çok günlü etkinliğe dönüştürür)",
                     "time": "Saat (isteğe bağlı)",
                     "end_time": "Bitiş saati (isteğe bağlı)",
+                    "keep_after": "Tarihten sonra sakla",
+                    "keep_days": "Saklanacak gün sayısı (isteğe bağlı)",
                     "icon": "Simgeyi geçersiz kıl (isteğe bağlı)",
                     "vip": "VIP Annual"
                 },
                 "data_description": {
                     "time": "O gün ne zaman başladığı. Takvim girişi o zaman bir saat taşır ve gösterge paneli kartı bunu gösterir.",
-                    "end_time": "Ne zaman bittiği – varsa bitiş tarihinde, yoksa aynı gün. Başlangıç saati gerekir; boş bırakılırsa takvim girişi bir saat sürer."
+                    "end_time": "Ne zaman bittiği – varsa bitiş tarihinde, yoksa aynı gün. Başlangıç saati gerekir; boş bırakılırsa takvim girişi bir saat sürer.",
+                    "keep_after": "Etkinlik bittikten sonra kalır ve üzerinden geçen günleri sayar.",
+                    "keep_days": "Bittikten bu kadar gün sonra silinir. Boş bırakılırsa siz silene kadar kalır. Yalnızca yukarıdaki anahtarla birlikte kullanılır."
                 }
             },
             "edit_custom": {

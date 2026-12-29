@@ -3,7 +3,7 @@ title: "Engångshändelser"
 description: "En nedräkning till ett enda datum: över flera dagar, med ett klockslag och på Home Assistants egna kort."
 ---
 
-En engångshändelse är ett enda datum som inte kommer tillbaka: en bokad resa, ett möte, en leverans. Den behöver ett år, har inget ordningsnummer och tas bort vid midnatt efter att den har passerat.
+En engångshändelse är ett enda datum som inte kommer tillbaka: en bokad resa, ett möte, en leverans. Den behöver ett år, har inget ordningsnummer och tas bort vid midnatt efter att den har passerat – om du inte [behåller den](#behålla-en-händelse-efter-dess-datum).
 
 ## Händelser som sträcker sig över flera dagar
 
@@ -29,6 +29,39 @@ En engångshändelse kan få en **Tid** – konserten kl. 20:00, flyget kl. 06:1
 - Sensorn bär `time` och `end_time` som attribut, och [CSV-filen](../import-csv/) bär dem som två kolumner med samma namn.
 
 En sluttid behöver en starttid, och på en händelse på en dag måste den ligga efter den; på en flerdagshändelse gäller den den sista dagen, så vilken tid som helst den dagen går bra.
+
+## Behålla en händelse efter dess datum
+
+Slå på **Behåll efter datumet** så tas händelsen inte bort när den har passerat. Den räknar då åt andra hållet: dagarna sedan dess. Det är vad ett kort med ”dagar sedan” behöver – dagen du flyttade in, dagen du slutade röka.
+
+![De två fälten i en engångshändelses formulär: reglaget Behåll efter datumet och Dagar att behålla](../../../assets/docs/one-time-keep-event.png)
+
+- **Dagar att behålla** anger hur länge den finns kvar: händelsen tas bort så många dagar efter att den har passerat. Lämnas fältet tomt finns den kvar tills du själv tar bort den. Talet används bara medan reglaget är på.
+- Sensorn räknar vidare förbi noll: `-1` dagen efter, `-2` dagen efter det. Samma tal utan minustecken är attributet `days_since`, som bara finns när händelsen har passerat. `reminder_message` lyder ”Igår” och ”för 12 dagar sedan”.
+- En [flerdagshändelse](#händelser-som-sträcker-sig-över-flera-dagar) räknar från sin **sista** dag, och dagarna att behålla räknas också därifrån.
+- **[Dashboardkortet](../card/)** listar den som en tidigare händelse – *för 12 dagar sedan* – så länge den behålls, vad kortets egen *Dagar bakåt* än säger. En flerdagshändelse är då en enda rad, på sin sista dag.
+- **Kalenderentiteten** behåller den på dess datum, som vilken tidigare post som helst.
+- **[Påminnelse-blueprinten](../blueprint/)** påminner inte om den: dess ”dagar före” matchar aldrig ett negativt tal.
+- [CSV-filen](../import-csv/) bär båda som kolumnerna `keep_after` och `keep_days`.
+
+![Kortet listar fyra behållna engångshändelser som tidigare rader, från igår till för 3 år sedan, ovanför de händelser som ännu ska komma](../../../assets/docs/one-time-keep-event-card.png)
+
+Händelsen får ligga i det förflutna när du skapar den. Ett Markdown-kort som räknar upp från den:
+
+```yaml
+type: markdown
+content: >
+  {% set event = 'sensor.annuals_one_time_moved_in' %}
+
+  ## {{ state_attr(event, 'full_name') }}
+
+  {% set days = state_attr(event, 'days_since') %}
+  {% if days is none %}
+  Not yet - {{ states(event) }} days to go
+  {% else %}
+  **{{ days }} days** since {{ state_attr(event, 'next_date') }}
+  {% endif %}
+```
 
 ## På Home Assistants egna kort
 

@@ -22,19 +22,21 @@ Het bestand heeft een koprij nodig met deze kolommen:
 | `person` | Nee | Alleen bij de zeven jaarlijkse types - de entiteits-ID van een `person.*` wiens foto voor het evenement staat, zie [Een evenement toevoegen](../events/). |
 | `interval`, `interval_unit` | Nee | Alleen bij rijen met `custom`, alleen beide samen en alleen met een `year` - het herhaalinterval dat onder [Datums die zich om de paar maanden of jaren herhalen](../events/#datums-die-zich-om-de-paar-maanden-of-jaren-herhalen) staat beschreven. `interval` is een geheel getal, `interval_unit` is `months` of `years`. |
 | `time`, `end_time` | Nee | Alleen bij rijen met `one_time` - `HH:MM`, zie [Een tijdstip](../one-time/#een-tijdstip). `end_time` heeft een `time` nodig, en moet bij een eendaagse rij daarna liggen. |
+| `keep_after`, `keep_days` | Nee | Alleen bij rijen met `one_time` - `keep_after`, met dezelfde waarden als `vip`, bewaart het evenement nadat het voorbij is, `keep_days` is het aantal dagen dat het dan blijft (leeg: tot je het verwijdert), zie [Een evenement na zijn datum bewaren](../one-time/#een-evenement-na-zijn-datum-bewaren). |
 
 Behoud elke kolom, ook als een waarde leeg is - een rij waarin een komma aan het einde ontbreekt, schuift de volgende waarden naar links. Een rij met een cel te veel wordt zonder die cel gelezen. De cellen mogen met komma's, puntkomma's of tabs worden gescheiden - wat de koprij gebruikt - dus een bestand uit een spreadsheet die puntkomma's schrijft, wordt geïmporteerd zoals het is.
 
 ```csv
-name,type,day,month,year,icon,vip,last_name,end_date,nth,weekday,person,interval,interval_unit,time,end_time,deceased
-Anna,birthday,12,4,1988,,,Miller,,,,person.anna,,,,
-Max,pet_birthday,3,9,2020,mdi:dog,,,,,,,,,,
-Acme Corp,work_anniversary,1,7,2015,,,,,,,,,,,
-Test Custom,custom,1,1,,mdi:test-tube,1,,,,,,,,,
-Family Vacation,one_time,15,7,2026,mdi:airplane,,,2026-07-29,,,,,,,
-Mothers Day,custom,1,5,,mdi:flower,,,,2,6,,,,,
-Dentist,custom,10,3,2026,mdi:tooth,,,,,,,6,months,,
-Concert,one_time,20,9,2026,mdi:music,,,,,,,,,20:00,22:30
+name,type,day,month,year,icon,vip,last_name,end_date,nth,weekday,person,interval,interval_unit,time,end_time,deceased,keep_after,keep_days
+Anna,birthday,12,4,1988,,,Miller,,,,person.anna,,,,,,,
+Max,pet_birthday,3,9,2020,mdi:dog,,,,,,,,,,,,,
+Acme Corp,work_anniversary,1,7,2015,,,,,,,,,,,,,,
+Test Custom,custom,1,1,,mdi:test-tube,1,,,,,,,,,,,,
+Family Vacation,one_time,15,7,2026,mdi:airplane,,,2026-07-29,,,,,,,,,,
+Mothers Day,custom,1,5,,mdi:flower,,,,2,6,,,,,,,,
+Dentist,custom,10,3,2026,mdi:tooth,,,,,,,6,months,,,,,
+Concert,one_time,20,9,2026,mdi:music,,,,,,,,,20:00,22:30,,,
+Moved In,one_time,1,3,2026,mdi:home,,,,,,,,,,,,1,
 ```
 
 Dezelfde CSV later opnieuw importeren - bijv. een centraal beheerd bestand dat volgens een schema wordt gesynchroniseerd - maakt geen dubbele evenementen aan. Elke rij wordt met bestaande items vergeleken op type + dag/maand + naam (niet op jaar of last_name, dus als je een verkeerd geboortejaar corrigeert of een eerder ontbrekende achternaam invult, gaat het nog steeds om dezelfde persoon); bij een overeenkomst worden de gegevens van dat evenement ter plekke bijgewerkt in plaats van een tweede toe te voegen. De enige uitzondering is een rij waarvan de achternaam afwijkt van die van het overeenkomende item: Anna Miller en Anna Smith, allebei op 3 mei geboren, zijn twee mensen en blijven twee evenementen. Dit geldt alleen voor evenementen die via CSV zijn geïmporteerd - met de hand toegevoegde evenementen worden nooit aangeraakt of vergeleken door een latere import.

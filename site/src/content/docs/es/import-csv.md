@@ -22,19 +22,21 @@ El archivo necesita una fila de encabezado con estas columnas:
 | `person` | No | Solo los siete tipos anuales: el ID de una entidad `person.*` cuya foto representa el evento; consulta [Añadir un evento](../events/). |
 | `interval`, `interval_unit` | No | Solo filas `custom`, solo las dos juntas y solo con un `year`: el intervalo de repetición descrito en [Fechas que se repiten cada pocos meses o años](../events/#fechas-que-se-repiten-cada-pocos-meses-o-años). `interval` es un número entero, `interval_unit` es `months` o `years`. |
 | `time`, `end_time` | No | Solo filas `one_time`: `HH:MM`, consulta [Una hora del día](../one-time/#una-hora-del-día). `end_time` necesita un `time`, y en una fila de un solo día tiene que ser posterior. |
+| `keep_after`, `keep_days` | No | Solo filas `one_time`: `keep_after`, con los mismos valores que `vip`, conserva el evento después de terminar; `keep_days` es el número de días que se queda entonces (vacía: hasta que lo elimines); consulta [Conservar un evento después de su fecha](../one-time/#conservar-un-evento-después-de-su-fecha). |
 
 Conserva todas las columnas aunque un valor esté vacío: una fila a la que le falte una coma final desplaza los valores siguientes a la izquierda. Una fila con una celda de más se lee sin ella. Las celdas pueden estar separadas por comas, puntos y coma o tabuladores - lo que use la fila de encabezado -, así que un archivo guardado por una hoja de cálculo que escribe puntos y coma se importa tal cual.
 
 ```csv
-name,type,day,month,year,icon,vip,last_name,end_date,nth,weekday,person,interval,interval_unit,time,end_time,deceased
-Anna,birthday,12,4,1988,,,Miller,,,,person.anna,,,,
-Max,pet_birthday,3,9,2020,mdi:dog,,,,,,,,,,
-Acme Corp,work_anniversary,1,7,2015,,,,,,,,,,,
-Test Custom,custom,1,1,,mdi:test-tube,1,,,,,,,,,
-Family Vacation,one_time,15,7,2026,mdi:airplane,,,2026-07-29,,,,,,,
-Mothers Day,custom,1,5,,mdi:flower,,,,2,6,,,,,
-Dentist,custom,10,3,2026,mdi:tooth,,,,,,,6,months,,
-Concert,one_time,20,9,2026,mdi:music,,,,,,,,,20:00,22:30
+name,type,day,month,year,icon,vip,last_name,end_date,nth,weekday,person,interval,interval_unit,time,end_time,deceased,keep_after,keep_days
+Anna,birthday,12,4,1988,,,Miller,,,,person.anna,,,,,,,
+Max,pet_birthday,3,9,2020,mdi:dog,,,,,,,,,,,,,
+Acme Corp,work_anniversary,1,7,2015,,,,,,,,,,,,,,
+Test Custom,custom,1,1,,mdi:test-tube,1,,,,,,,,,,,,
+Family Vacation,one_time,15,7,2026,mdi:airplane,,,2026-07-29,,,,,,,,,,
+Mothers Day,custom,1,5,,mdi:flower,,,,2,6,,,,,,,,
+Dentist,custom,10,3,2026,mdi:tooth,,,,,,,6,months,,,,,
+Concert,one_time,20,9,2026,mdi:music,,,,,,,,,20:00,22:30,,,
+Moved In,one_time,1,3,2026,mdi:home,,,,,,,,,,,,1,
 ```
 
 Volver a importar el mismo CSV más tarde - p. ej. un archivo mantenido en un sitio central y sincronizado de forma programada - no crea eventos duplicados. Cada fila se compara con las entradas existentes por tipo + día/mes + nombre (no por año ni last_name, de modo que corregir un año de nacimiento erróneo o completar un apellido que faltaba sigue identificando a la misma persona); una coincidencia actualiza los datos de ese evento en lugar de añadir un segundo. La única excepción es una fila cuyo apellido difiere del que ya tiene la entrada coincidente: Anna Miller y Anna Smith, ambas nacidas el 3 de mayo, son dos personas y siguen siendo dos eventos. Esto solo se aplica a los eventos importados por CSV; una importación posterior nunca toca ni compara los eventos añadidos manualmente.

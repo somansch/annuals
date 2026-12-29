@@ -3,7 +3,7 @@ title: "Tek seferlik etkinlikler"
 description: "Tek bir tarihe geri sayım: birkaç gün boyunca, günün bir saatiyle ve Home Assistant'ın kendi kartlarında."
 ---
 
-Tek seferlik etkinlik, geri gelmeyen tek bir tarihtir: ayırtılmış bir gezi, bir randevu, bir teslimat. Yıl gerektirir, tekrar numarası yoktur ve bittikten sonraki gece yarısı silinir.
+Tek seferlik etkinlik, geri gelmeyen tek bir tarihtir: ayırtılmış bir gezi, bir randevu, bir teslimat. Yıl gerektirir, tekrar numarası yoktur ve bittikten sonraki gece yarısı silinir – onu [saklamadığınız](#bir-etkinliği-tarihinden-sonra-saklama) sürece.
 
 ## Birkaç güne yayılan etkinlikler
 
@@ -29,6 +29,39 @@ Tek seferlik bir etkinliğe bir **Saat** verilebilir – 20:00'deki konser, 06:1
 - Sensör `time` ve `end_time` değerlerini öznitelik olarak, [CSV](../import-csv/) ise aynı adlı iki sütun olarak taşır.
 
 Bitiş saati bir başlangıç saati gerektirir ve tek günlük bir etkinlikte ondan sonra olmalıdır; çok günlü bir etkinlikte son güne aittir, bu yüzden o günün herhangi bir saati uygundur.
+
+## Bir etkinliği tarihinden sonra saklama
+
+**Tarihten sonra sakla** anahtarını açarsanız etkinlik bittiğinde silinmez. O zaman ters yöne sayar: üzerinden geçen günleri. "Şu kadar gün oldu" diyen bir kartın ihtiyacı budur – taşındığınız gün, sigarayı bıraktığınız gün.
+
+![Tek seferlik bir etkinliğin formundaki iki alan: Tarihten sonra sakla anahtarı ve Saklanacak gün sayısı](../../../assets/docs/one-time-keep-event.png)
+
+- **Saklanacak gün sayısı** ne kadar kalacağını söyler: etkinlik, bittikten o kadar gün sonra silinir. Boş bırakılırsa siz silene kadar kalır. Sayı yalnızca anahtar açıkken kullanılır.
+- Sensör sıfırın ötesine saymayı sürdürür: ertesi gün `-1`, ondan sonraki gün `-2`. Eksi işareti olmadan aynı sayı `days_since` özniteliğidir; bu öznitelik yalnızca etkinlik bittikten sonra vardır. `reminder_message` "Dün" ve "12 gün önce" olur.
+- [Çok günlü bir etkinlik](#birkaç-güne-yayılan-etkinlikler) **son** gününden sayar; saklanacak günler de oradan sayılır.
+- **[Kontrol paneli kartı](../card/)** onu, saklandığı sürece geçmiş bir etkinlik olarak listeler – *12 gün önce* – kartın kendi *Geçmiş gün sayısı* ayarı ne derse desin. Çok günlü bir etkinlik o zaman son gününde tek bir satırdır.
+- **Takvim varlığı** onu, her geçmiş giriş gibi kendi tarihinde tutar.
+- **[Hatırlatma taslağı](../blueprint/)** onu hatırlatmaz: "kaç gün önce" eşikleri eksi bir sayıyla hiçbir zaman eşleşmez.
+- [CSV](../import-csv/) ikisini `keep_after` ve `keep_days` sütunları olarak taşır.
+
+![Saklanan dört tek seferlik etkinliği, dünden 3 yıl öncesine kadar, henüz gelecek etkinliklerin üstünde geçmiş satırlar olarak listeleyen kart](../../../assets/docs/one-time-keep-event-card.png)
+
+Etkinlik, oluşturduğunuzda geçmişte olabilir. Ondan itibaren ileri sayan bir Markdown kartı:
+
+```yaml
+type: markdown
+content: >
+  {% set event = 'sensor.annuals_one_time_moved_in' %}
+
+  ## {{ state_attr(event, 'full_name') }}
+
+  {% set days = state_attr(event, 'days_since') %}
+  {% if days is none %}
+  Not yet - {{ states(event) }} days to go
+  {% else %}
+  **{{ days }} days** since {{ state_attr(event, 'next_date') }}
+  {% endif %}
+```
 
 ## Home Assistant'ın kendi kartlarında
 

@@ -22,19 +22,21 @@ Faile turi būti antraštės eilutė su šiais stulpeliais:
 | `person` | Ne | Tik septyniems metiniams tipams – `person.*` subjekto ID, kurio nuotrauka žymi įvykį, žr. [Įvykio pridėjimas](../events/). |
 | `interval`, `interval_unit` | Ne | Tik `custom` eilutėms, tik abu kartu ir tik su `year` – kartojimo intervalas, aprašytas skyriuje [Datos, kurios kartojasi kas kelis mėnesius ar metus](../events/#datos-kurios-kartojasi-kas-kelis-mėnesius-ar-metus). `interval` yra sveikasis skaičius, `interval_unit` – `months` arba `years`. |
 | `time`, `end_time` | Ne | Tik `one_time` eilutėms – `HH:MM`, žr. [Paros laikas](../one-time/#paros-laikas). `end_time` reikia `time`, ir vienos dienos eilutėje jis turi būti vėlesnis. |
+| `keep_after`, `keep_days` | Ne | Tik `one_time` eilutėms – `keep_after`, su tomis pačiomis reikšmėmis kaip `vip`, palieka įvykį jam pasibaigus, `keep_days` yra dienų skaičius, kiek jis tada lieka (tuščia: kol jį ištrinsite), žr. [Įvykio palikimas po datos](../one-time/#įvykio-palikimas-po-datos). |
 
 Palikite visus stulpelius, net kai reikšmė tuščia – eilutėje trūkstant kablelio pabaigoje, tolesnės reikšmės pasislenka kairėn. Eilutė, kurioje yra vienu langeliu per daug, perskaitoma be jo. Langelius galima skirti kableliais, kabliataškiais arba tabuliatoriais – tuo, kuo skiriama antraštės eilutė, – todėl skaičiuoklės, rašančios kabliataškius, įrašytas failas importuojamas toks, koks yra.
 
 ```csv
-name,type,day,month,year,icon,vip,last_name,end_date,nth,weekday,person,interval,interval_unit,time,end_time,deceased
-Anna,birthday,12,4,1988,,,Miller,,,,person.anna,,,,
-Max,pet_birthday,3,9,2020,mdi:dog,,,,,,,,,,
-Acme Corp,work_anniversary,1,7,2015,,,,,,,,,,,
-Test Custom,custom,1,1,,mdi:test-tube,1,,,,,,,,,
-Family Vacation,one_time,15,7,2026,mdi:airplane,,,2026-07-29,,,,,,,
-Mothers Day,custom,1,5,,mdi:flower,,,,2,6,,,,,
-Dentist,custom,10,3,2026,mdi:tooth,,,,,,,6,months,,
-Concert,one_time,20,9,2026,mdi:music,,,,,,,,,20:00,22:30
+name,type,day,month,year,icon,vip,last_name,end_date,nth,weekday,person,interval,interval_unit,time,end_time,deceased,keep_after,keep_days
+Anna,birthday,12,4,1988,,,Miller,,,,person.anna,,,,,,,
+Max,pet_birthday,3,9,2020,mdi:dog,,,,,,,,,,,,,
+Acme Corp,work_anniversary,1,7,2015,,,,,,,,,,,,,,
+Test Custom,custom,1,1,,mdi:test-tube,1,,,,,,,,,,,,
+Family Vacation,one_time,15,7,2026,mdi:airplane,,,2026-07-29,,,,,,,,,,
+Mothers Day,custom,1,5,,mdi:flower,,,,2,6,,,,,,,,
+Dentist,custom,10,3,2026,mdi:tooth,,,,,,,6,months,,,,,
+Concert,one_time,20,9,2026,mdi:music,,,,,,,,,20:00,22:30,,,
+Moved In,one_time,1,3,2026,mdi:home,,,,,,,,,,,,1,
 ```
 
 Vėliau importavus tą patį CSV iš naujo – pvz., centralizuotai tvarkomą failą, sinchronizuojamą pagal tvarkaraštį – dublikatai nesukuriami. Kiekviena eilutė lyginama su esamais įrašais pagal tipą + dieną / mėnesį + vardą (ne pagal metus ar pavardę, todėl pataisius klaidingus gimimo metus ar įrašius anksčiau trūkusią pavardę vis tiek atpažįstamas tas pats žmogus); sutapus, to įvykio duomenys atnaujinami vietoje, o ne pridedamas antras. Vienintelė išimtis – eilutė, kurios pavardė skiriasi nuo atitinkančio įrašo jau turimos pavardės: Anna Miller ir Anna Smith, abi gimusios gegužės 3 d., yra du žmonės ir lieka dviem įvykiais. Tai galioja tik iš CSV importuotiems įvykiams – ranka pridėti įvykiai vėlesnio importo niekada neliečiami ir su juo nelyginami.

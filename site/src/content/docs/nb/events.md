@@ -10,7 +10,7 @@ Det første bildet spør **hva slags hendelse dette er**, fordi svaret avgjør h
 | | Slag | Dekker |
 |---|---|---|
 | 🎂 | **En årlig dato for noen** | Bursdag, Jubileum, Navnedag, Bryllupsdag, Minnedag, Kjæledyrbursdag, Arbeidsjubileum |
-| ⏳ | **En engangshendelse** | Engangshendelse – én enkelt dato, som slettes automatisk når den er over |
+| ⏳ | **En engangshendelse** | Engangshendelse – én enkelt dato, som slettes automatisk når den er over, med mindre du beholder den |
 | 🗓️ | **En egendefinert hendelse** | Egendefinert – din egen årlige dato, på en dag eller etter en [regel](#datoer-som-er-en-regel-ikke-en-dag) |
 
 Hvert slag får deretter et skjema med bare sine egne felt, i stedet for ett skjema med alle felt og etiketter som forklarer hvilke typer de ikke gjelder for. Når du redigerer en hendelse senere, hoppes dette bildet over: Hendelsen har allerede valgt slaget sitt, så **Konfigurer** åpner skjemaet direkte.
@@ -27,6 +27,7 @@ Hvert slag får deretter et skjema med bare sine egne felt, i stedet for ett skj
 | **År** | Skriv det inn direkte (ett tastetrykk i stedet for en velger). Valgfritt for en årlig eller egendefinert hendelse – la det stå tomt når det er ukjent, så skjules attributtet `occurrence_number`, siden det ikke kan regnes ut uten et startår. Påkrevd for en **engangshendelse**, som er én nøyaktig dato og ikke har noe ukjent år å la stå tomt. |
 | **Sluttdato** | **Bare engangshendelser**, valgfritt – se [Hendelser som strekker seg over flere dager](../one-time/#hendelser-som-strekker-seg-over-flere-dager). |
 | **Klokkeslett** / **Sluttid** | **Bare engangshendelser**, valgfritt – se [Et klokkeslett](../one-time/#et-klokkeslett). |
+| **Behold etter datoen** / **Dager den beholdes** | **Bare engangshendelser**, valgfritt – se [Beholde en hendelse etter datoen](../one-time/#beholde-en-hendelse-etter-datoen). |
 | **Plassering i måneden** / **Ukedag** | **Bare egendefinerte hendelser**, valgfritt, begge sammen – se [Datoer som er en regel, ikke en dag](#datoer-som-er-en-regel-ikke-en-dag). |
 | **Gjentas hver** / **…måneder eller år** | **Bare egendefinerte hendelser**, valgfritt, begge sammen – se [Datoer som gjentas med noen måneders eller års mellomrom](#datoer-som-gjentas-med-noen-måneders-eller-års-mellomrom). |
 | **Overstyr ikon** | Valgfritt. Home Assistants egen ikonvelger. La det stå tomt for å bruke typens standardikon. |
@@ -45,7 +46,7 @@ Hvert slag får deretter et skjema med bare sine egne felt, i stedet for ett skj
 | Egendefinert | `mdi:calendar-heart` |
 | Engangshendelse | `mdi:timer-sand` |
 
-**Engangshendelse** skiller seg fra alle de andre typene: Den gjentas aldri, så året er påkrevd (ikke valgfritt), og det finnes verken jubileumsnummer eller milepæl i Annual-innstillinger for den. Når datoen er passert, slettes den automatisk ved neste midnatt – du trenger ikke å rydde for hånd. Den er ment for én enkelt dato du vil telle ned til, f.eks. en bestilt familieferie, som det ikke er noen grunn til å beholde når den er over.
+**Engangshendelse** skiller seg fra alle de andre typene: Den gjentas aldri, så året er påkrevd (ikke valgfritt), og det finnes verken jubileumsnummer eller milepæl i Annual-innstillinger for den. Når datoen er passert, slettes den automatisk ved neste midnatt – du trenger ikke å rydde for hånd. Den er ment for én enkelt dato du vil telle ned til, f.eks. en bestilt familieferie, som det ikke er noen grunn til å beholde når den er over. Der det finnes en grunn – en dato å telle dagene siden – slår du på [Behold etter datoen](../one-time/#beholde-en-hendelse-etter-datoen).
 
 To typer til, **Helligdag** og **Børs**, tilbys ikke i dette skjemaet – en helligdag har ingen egen fast dag/måned/år (datoen varierer med land og år), så den opprettes bare gjennom [Importere helligdager](../holidays/), og en børsdag gjennom [sin egen import](../stock-exchange/).
 

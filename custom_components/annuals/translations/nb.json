@@ -122,7 +122,7 @@
         "step": {
             "user": {
                 "title": "Legg til hendelse",
-                "description": "Hva slags hendelse er dette?\n\n**Årlig** dekker bursdag, jubileum, navnedag, bryllupsdag, minnedag, kjæledyrbursdag og arbeidsjubileum. **Engangshendelse** er én enkelt dato, som sletter seg selv når den er over. **Egendefinert** er din egen årlige dato – på en bestemt dag eller etter en regel.",
+                "description": "Hva slags hendelse er dette?\n\n**Årlig** dekker bursdag, jubileum, navnedag, bryllupsdag, minnedag, kjæledyrbursdag og arbeidsjubileum. **Engangshendelse** er én enkelt dato, som sletter seg selv når den er over, med mindre du beholder den. **Egendefinert** er din egen årlige dato – på en bestemt dag eller etter en regel.",
                 "menu_options": {
                     "recurring": "{icon_recurring} En årlig dato for noen",
                     "one_time": "{icon_one_time} En engangshendelse",
@@ -161,13 +161,17 @@
                     "end_date": "Sluttdato (valgfritt – gjør den til en flerdagshendelse)",
                     "time": "Klokkeslett (valgfritt)",
                     "end_time": "Sluttid (valgfritt)",
+                    "keep_after": "Behold etter datoen",
+                    "keep_days": "Dager den beholdes (valgfritt)",
                     "icon": "Overstyr ikon (valgfritt)",
                     "vip": "VIP Annual"
                 },
-                "description": "Én enkelt dato å telle ned til. Den gjentas aldri, så året er påkrevd, og oppføringen slettes automatisk ved midnatt etter at den er over.\n\nGi den en sluttdato, så blir det en flerdagshendelse – en reise, en konferanse, et opphold.",
+                "description": "Én enkelt dato å telle ned til. Den gjentas aldri, så året er påkrevd, og oppføringen slettes automatisk ved midnatt etter at den er over – med mindre du beholder den etter datoen.\n\nGi den en sluttdato, så blir det en flerdagshendelse – en reise, en konferanse, et opphold.",
                 "data_description": {
                     "time": "Når den begynner den dagen. Kalenderoppføringen får da et klokkeslett, og dashbordkortet viser det.",
-                    "end_time": "Når den slutter – på sluttdatoen om det finnes en, ellers samme dag. Trenger en starttid; står den tom, varer kalenderoppføringen en time."
+                    "end_time": "Når den slutter – på sluttdatoen om det finnes en, ellers samme dag. Trenger en starttid; står den tom, varer kalenderoppføringen en time.",
+                    "keep_after": "Hendelsen blir stående etter at den er over, og teller dagene siden.",
+                    "keep_days": "Den slettes så mange dager etter at den er over. Står feltet tomt, blir den stående til du sletter den. Brukes bare sammen med bryteren over."
                 }
             },
             "custom": {
@@ -226,12 +230,16 @@
                     "end_date": "Sluttdato (valgfritt – gjør den til en flerdagshendelse)",
                     "time": "Klokkeslett (valgfritt)",
                     "end_time": "Sluttid (valgfritt)",
+                    "keep_after": "Behold etter datoen",
+                    "keep_days": "Dager den beholdes (valgfritt)",
                     "icon": "Overstyr ikon (valgfritt)",
                     "vip": "VIP Annual"
                 },
                 "data_description": {
                     "time": "Når den begynner den dagen. Kalenderoppføringen får da et klokkeslett, og dashbordkortet viser det.",
-                    "end_time": "Når den slutter – på sluttdatoen om det finnes en, ellers samme dag. Trenger en starttid; står den tom, varer kalenderoppføringen en time."
+                    "end_time": "Når den slutter – på sluttdatoen om det finnes en, ellers samme dag. Trenger en starttid; står den tom, varer kalenderoppføringen en time.",
+                    "keep_after": "Hendelsen blir stående etter at den er over, og teller dagene siden.",
+                    "keep_days": "Den slettes så mange dager etter at den er over. Står feltet tomt, blir den stående til du sletter den. Brukes bare sammen med bryteren over."
                 }
             },
             "reconfigure_custom": {
@@ -553,12 +561,16 @@
                     "end_date": "Sluttdato (valgfritt – gjør den til en flerdagshendelse)",
                     "time": "Klokkeslett (valgfritt)",
                     "end_time": "Sluttid (valgfritt)",
+                    "keep_after": "Behold etter datoen",
+                    "keep_days": "Dager den beholdes (valgfritt)",
                     "icon": "Overstyr ikon (valgfritt)",
                     "vip": "VIP Annual"
                 },
                 "data_description": {
                     "time": "Når den begynner den dagen. Kalenderoppføringen får da et klokkeslett, og dashbordkortet viser det.",
-                    "end_time": "Når den slutter – på sluttdatoen om det finnes en, ellers samme dag. Trenger en starttid; står den tom, varer kalenderoppføringen en time."
+                    "end_time": "Når den slutter – på sluttdatoen om det finnes en, ellers samme dag. Trenger en starttid; står den tom, varer kalenderoppføringen en time.",
+                    "keep_after": "Hendelsen blir stående etter at den er over, og teller dagene siden.",
+                    "keep_days": "Den slettes så mange dager etter at den er over. Står feltet tomt, blir den stående til du sletter den. Brukes bare sammen med bryteren over."
                 }
             },
             "edit_custom": {

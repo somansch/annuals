@@ -3,7 +3,7 @@ title: "Engangsbegivenheder"
 description: "En nedtælling til en enkelt dato: over flere dage, med et tidspunkt og på Home Assistants egne kort."
 ---
 
-En engangsbegivenhed er en enkelt dato, der ikke kommer igen: en bestilt rejse, en aftale, en levering. Den kræver et år, har intet jubilæumsnummer og slettes ved midnat, efter at den er forbi.
+En engangsbegivenhed er en enkelt dato, der ikke kommer igen: en bestilt rejse, en aftale, en levering. Den kræver et år, har intet jubilæumsnummer og slettes ved midnat, efter at den er forbi – medmindre du [beholder den](#behold-en-begivenhed-efter-dens-dato).
 
 ## Begivenheder, der strækker sig over flere dage
 
@@ -29,6 +29,39 @@ En engangsbegivenhed kan få et **Tidspunkt** – koncerten kl. 20:00, flyet kl.
 - Sensoren har `time` og `end_time` som attributter og [CSV'en](../import-csv/) som to kolonner med samme navne.
 
 Et sluttidspunkt kræver et starttidspunkt og skal for en begivenhed på én dag ligge efter det; for en over flere dage ligger det på den sidste dag, så ethvert tidspunkt den dag er i orden.
+
+## Behold en begivenhed efter dens dato
+
+Slå **Behold efter datoen** til, og begivenheden slettes ikke, når den er forbi. Den tæller så den anden vej: dagene siden. Det er det, et "dage siden"-kort har brug for – den dag, du flyttede ind, den dag, du holdt op med at ryge.
+
+![De to felter i formularen til en engangsbegivenhed: kontakten Behold efter datoen og Dage at beholde](../../../assets/docs/one-time-keep-event.png)
+
+- **Dage at beholde** siger, hvor længe den bliver: begivenheden slettes så mange dage, efter at den er forbi. Står feltet tomt, bliver den, indtil du selv sletter den. Tallet bruges kun, mens kontakten er slået til.
+- Sensoren tæller videre forbi nul: `-1` dagen efter, `-2` dagen efter den. Det samme tal uden minus er attributten `days_since`, som kun er der, når begivenheden er forbi. `reminder_message` lyder "I går" og "for 12 dage siden".
+- En [begivenhed over flere dage](#begivenheder-der-strækker-sig-over-flere-dage) tæller fra sin **sidste** dag, og dagene at beholde tæller også derfra.
+- **[Kortet til betjeningspanelet](../card/)** viser den som en tidligere begivenhed – *for 12 dage siden* – så længe den beholdes, uanset hvad kortets egen *Dage bagud* siger. En begivenhed over flere dage er så én række, på sin sidste dag.
+- **Kalenderentiteten** beholder den på dens dato, som enhver tidligere post.
+- **[Påmindelses-blueprintet](../blueprint/)** minder ikke om den: dets "dage før" passer aldrig på et negativt tal.
+- [CSV'en](../import-csv/) har begge som kolonnerne `keep_after` og `keep_days`.
+
+![Kortet, der viser fire beholdte engangsbegivenheder som tidligere rækker, fra i går til for 3 år siden, over de begivenheder, der stadig kommer](../../../assets/docs/one-time-keep-event-card.png)
+
+Begivenheden kan ligge i fortiden, når du opretter den. Et Markdown-kort, der tæller op fra den:
+
+```yaml
+type: markdown
+content: >
+  {% set event = 'sensor.annuals_one_time_moved_in' %}
+
+  ## {{ state_attr(event, 'full_name') }}
+
+  {% set days = state_attr(event, 'days_since') %}
+  {% if days is none %}
+  Not yet - {{ states(event) }} days to go
+  {% else %}
+  **{{ days }} days** since {{ state_attr(event, 'next_date') }}
+  {% endif %}
+```
 
 ## På Home Assistants egne kort
 

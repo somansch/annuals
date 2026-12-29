@@ -3,7 +3,7 @@ title: "Événements ponctuels"
 description: "Un décompte jusqu'à une date unique : sur plusieurs jours, avec une heure, et sur les cartes de Home Assistant."
 ---
 
-Un événement ponctuel est une date unique qui ne revient pas : un voyage réservé, un rendez-vous, une livraison. Il lui faut une année, il n'a pas de numéro d'occurrence, et il est supprimé au minuit suivant sa fin.
+Un événement ponctuel est une date unique qui ne revient pas : un voyage réservé, un rendez-vous, une livraison. Il lui faut une année, il n'a pas de numéro d'occurrence, et il est supprimé au minuit suivant sa fin - sauf si vous le [conservez](#conserver-un-événement-après-sa-date).
 
 ## Des événements sur plusieurs jours
 
@@ -29,6 +29,39 @@ Un événement ponctuel peut recevoir une **Heure** - le concert à 20:00, le vo
 - Le capteur porte `time` et `end_time` comme attributs, et le [CSV](../import-csv/) comme deux colonnes du même nom.
 
 Une heure de fin nécessite une heure de début et, pour un événement d'un seul jour, doit lui être postérieure ; pour un événement sur plusieurs jours, elle se rapporte au dernier jour, toute heure de ce jour convient donc.
+
+## Conserver un événement après sa date
+
+Activez **Conserver après la date** et l'événement n'est pas supprimé une fois terminé. Il compte alors dans l'autre sens : les jours écoulés depuis. C'est ce qu'il faut à une carte « jours depuis » - le jour de votre emménagement, le jour où vous avez arrêté de fumer.
+
+![Les deux champs du formulaire d'un événement ponctuel : l'interrupteur Conserver après la date et Jours de conservation](../../../assets/docs/one-time-keep-event.png)
+
+- **Jours de conservation** dit combien de temps il reste : l'événement est supprimé ce nombre de jours après sa fin. Laissé vide, il reste jusqu'à ce que vous le supprimiez vous-même. Le nombre n'est utilisé que tant que l'interrupteur est activé.
+- Le capteur continue de compter au-delà de zéro : `-1` le lendemain, `-2` le surlendemain. Le même nombre sans le signe moins est l'attribut `days_since`, qui n'est présent qu'une fois l'événement terminé. `reminder_message` dit « Hier » et « il y a 12 jours ».
+- Un [événement sur plusieurs jours](#des-événements-sur-plusieurs-jours) compte à partir de son **dernier** jour, et les jours de conservation se comptent aussi à partir de là.
+- La **[carte de tableau de bord](../card/)** le liste comme événement passé - *il y a 12 jours* - aussi longtemps qu'il est conservé, quoi que dise le réglage *Jours passés* de la carte. Un événement sur plusieurs jours est alors une seule ligne, à son dernier jour.
+- **L'entité de calendrier** le garde à sa date, comme toute entrée passée.
+- Le **[blueprint de rappel](../blueprint/)** ne le rappelle pas : ses « jours avant » ne correspondent jamais à un compte négatif.
+- Le [CSV](../import-csv/) porte les deux comme colonnes `keep_after` et `keep_days`.
+
+![La carte listant quatre événements ponctuels conservés comme lignes passées, d'hier à il y a 3 ans, au-dessus des événements encore à venir](../../../assets/docs/one-time-keep-event-card.png)
+
+L'événement peut se situer dans le passé au moment où vous le créez. Une carte Markdown qui compte à partir de lui :
+
+```yaml
+type: markdown
+content: >
+  {% set event = 'sensor.annuals_one_time_moved_in' %}
+
+  ## {{ state_attr(event, 'full_name') }}
+
+  {% set days = state_attr(event, 'days_since') %}
+  {% if days is none %}
+  Not yet - {{ states(event) }} days to go
+  {% else %}
+  **{{ days }} days** since {{ state_attr(event, 'next_date') }}
+  {% endif %}
+```
 
 ## Sur les cartes de Home Assistant
 

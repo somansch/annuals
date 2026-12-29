@@ -7,7 +7,7 @@ Elk evenement dat je toevoegt, is een eigen configuratie-item met de titel `<Typ
 
 | Entiteit | Beschrijving |
 |---|---|
-| `sensor.annuals_<type>_<name>` | Eén per evenement. De status is het aantal dagen tot de volgende keer; de weergavenaam is de vertaalde naam van het evenement met het type ervoor (bijv. "Verjaardag van Anna"). Het `<type>` in de entity_id voorkomt dat twee evenementen met dezelfde naam (bijv. een verjaardag en een trouwdag) botsen, en geldt voor elk type, ook "Aangepast". |
+| `sensor.annuals_<type>_<name>` | Eén per evenement. De status is het aantal dagen tot de volgende keer (negatief bij een eenmalig evenement dat [na zijn datum wordt bewaard](../one-time/#een-evenement-na-zijn-datum-bewaren)); de weergavenaam is de vertaalde naam van het evenement met het type ervoor (bijv. "Verjaardag van Anna"). Het `<type>` in de entity_id voorkomt dat twee evenementen met dezelfde naam (bijv. een verjaardag en een trouwdag) botsen, en geldt voor elk type, ook "Aangepast". |
 | `calendar.annuals_<type>` | Eén per evenement*type* (elf in totaal, met Feestdag en Beurs), met een naam in het meervoud (bijv. "Verjaardagen"), die elk evenement van dat type over al je items verzamelt - open hem vanuit het ingebouwde dashboard Agenda. |
 
 Attributen op de sensor van elk evenement:
@@ -36,6 +36,7 @@ Attributen op de sensor van elk evenement:
 | `category`, `country`, `subdivision`, `holiday_key` | Alleen bij evenementen van type `holiday` en `market` - de categorie van de geïmporteerde feestdag (zie [Feestdagen importeren](../holidays/)), de landcode (een beurscode zoals `XNYS` bij een evenement van type `market`), de regiocode (leeg als er geen is gekozen), en de vaste sleutel (bijv. "New Year's Day") waarmee de werkelijke en de vervangende datum aan elkaar worden gekoppeld. `null`/afwezig bij elk ander type. |
 | `observed` | Alleen bij evenementen van type `holiday` - `true` als deze entiteit de vervangende (vanwege het weekend verschoven) datum van de feestdag volgt in plaats van de werkelijke, zie [Feestdagen importeren](../holidays/). `false`/afwezig bij elk ander type. |
 | `end_date`, `days_until_end`, `duration_days`, `in_progress`, `reminder_message_end` | Alleen bij meerdaagse eenmalige evenementen (zie [Evenementen van meerdere dagen](../one-time/#evenementen-van-meerdere-dagen)) - de laatste dag als ISO-datum, de aftelling ernaartoe, hoeveel dagen het evenement beslaat, of het op dit moment loopt, en de vertaalde aftelzin voor het einde. Ontbreken allemaal bij eendaagse evenementen en bij elk ander type. |
+| `days_since` | Alleen bij eenmalige evenementen die [na hun datum worden bewaard](../one-time/#een-evenement-na-zijn-datum-bewaren), en alleen zodra ze voorbij zijn - de dagen sinds de laatste dag van het evenement. Ontbreekt overal elders. |
 | `break_part` | Alleen bij evenementen van type `holiday` - welk deel van een meerdaagse vakantie deze entiteit is: `start`, `end` of `day` (zie [Schoolvakanties](../holidays/#schoolvakanties-en-andere-meerdaagse-vakanties)). `null` bij eendaagse feestdagen en bij elk ander type, waardoor een filter hierop die met rust laat. |
 
 Attributen op elke kalender per type (de standaardattributen van een kalenderentiteit in Home Assistant, van het evenement dat voor dat type nu loopt of als eerste volgt):

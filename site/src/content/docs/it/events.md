@@ -10,7 +10,7 @@ La prima schermata chiede **di che genere di evento si tratta**, perché la risp
 | | Genere | Comprende |
 |---|---|---|
 | 🎂 | **Una data annuale di qualcuno** | Compleanno, Anniversario, Onomastico, Anniversario di matrimonio, Anniversario della morte, Compleanno animale, Anniversario lavorativo |
-| ⏳ | **Un evento unico** | Evento unico - una data singola, eliminata automaticamente una volta passata |
+| ⏳ | **Un evento unico** | Evento unico - una data singola, eliminata automaticamente una volta passata, a meno che tu non la mantenga |
 | 🗓️ | **Un evento personalizzato** | Personalizzato - la tua data annuale, in un giorno preciso o secondo una [regola](#date-che-sono-una-regola-non-un-giorno) |
 
 Ogni genere riceve poi un modulo con i soli campi che lo riguardano, invece di un unico modulo con tutti i campi ed etichette che spiegano a quali tipi non si applicano. Modificando un evento in seguito questa schermata viene saltata: l'evento ha già scelto il suo genere, quindi **Configura** apre direttamente il suo modulo.
@@ -27,6 +27,7 @@ Ogni genere riceve poi un modulo con i soli campi che lo riguardano, invece di u
 | **Anno** | Digitalo direttamente (pochi tasti invece di un selettore). Facoltativo per un evento annuale o personalizzato - lascialo vuoto se sconosciuto e l'attributo `occurrence_number` viene nascosto, perché senza un anno di partenza non si può calcolare. Obbligatorio per un **evento unico**, che è una data esatta e non ha un anno sconosciuto da lasciare vuoto. |
 | **Data di fine** | **Solo per gli eventi unici**, facoltativa - vedi [Eventi che durano più giorni](../one-time/#eventi-che-durano-più-giorni). |
 | **Ora** / **Ora di fine** | **Solo per gli eventi unici**, facoltativa - vedi [Un orario](../one-time/#un-orario). |
+| **Mantieni dopo la data** / **Giorni di mantenimento** | **Solo per gli eventi unici**, facoltativi - vedi [Mantenere un evento dopo la data](../one-time/#mantenere-un-evento-dopo-la-data). |
 | **Posizione nel mese** / **Giorno della settimana** | **Solo per gli eventi personalizzati**, facoltativi, entrambi insieme - vedi [Date che sono una regola, non un giorno](#date-che-sono-una-regola-non-un-giorno). |
 | **Si ripete ogni** / **…mesi o anni** | **Solo per gli eventi personalizzati**, facoltativi, entrambi insieme - vedi [Date che si ripetono ogni pochi mesi o anni](#date-che-si-ripetono-ogni-pochi-mesi-o-anni). |
 | **Sovrascrivi icona** | Facoltativo. Il selettore di icone nativo di Home Assistant. Lascialo vuoto per usare l'icona predefinita del tipo. |
@@ -45,7 +46,7 @@ Ogni genere riceve poi un modulo con i soli campi che lo riguardano, invece di u
 | Personalizzato | `mdi:calendar-heart` |
 | Evento unico | `mdi:timer-sand` |
 
-L'**evento unico** è diverso da tutti gli altri tipi: non si ripete mai, quindi il suo anno è obbligatorio (non facoltativo), e non ha né numero di occorrenza né traguardi in Impostazioni Annual. Una volta passata la data, viene eliminato automaticamente alla mezzanotte successiva - nessuna pulizia a mano. È pensato per una singola cosa con una data verso cui vuoi un conto alla rovescia, ad es. una vacanza di famiglia prenotata, che non ha motivo di restare una volta finita.
+L'**evento unico** è diverso da tutti gli altri tipi: non si ripete mai, quindi il suo anno è obbligatorio (non facoltativo), e non ha né numero di occorrenza né traguardi in Impostazioni Annual. Una volta passata la data, viene eliminato automaticamente alla mezzanotte successiva - nessuna pulizia a mano. È pensato per una singola cosa con una data verso cui vuoi un conto alla rovescia, ad es. una vacanza di famiglia prenotata, che non ha motivo di restare una volta finita. Dove un motivo c'è - una data da cui contare i giorni trascorsi - attiva [Mantieni dopo la data](../one-time/#mantenere-un-evento-dopo-la-data).
 
 Altri due tipi, **Festività** e **Borsa**, non sono offerti in questo modulo - una festività non ha un proprio giorno/mese/anno unico (la data di una festività cambia secondo il paese e l'anno), quindi si crea solo tramite [Importare le festività](../holidays/), e il giorno di una borsa tramite [la sua importazione](../stock-exchange/).
 

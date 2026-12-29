@@ -3,7 +3,7 @@ title: "Eenmalige evenementen"
 description: "Aftellen naar één datum: over meerdere dagen, met een tijdstip, en op de eigen kaarten van Home Assistant."
 ---
 
-Een eenmalig evenement is één datum die niet terugkomt: een geboekte reis, een afspraak, een levering. Het heeft een jaar nodig, heeft geen jubileumnummer en wordt verwijderd op de middernacht nadat het voorbij is.
+Een eenmalig evenement is één datum die niet terugkomt: een geboekte reis, een afspraak, een levering. Het heeft een jaar nodig, heeft geen jubileumnummer en wordt verwijderd op de middernacht nadat het voorbij is - tenzij je het [bewaart](#een-evenement-na-zijn-datum-bewaren).
 
 ## Evenementen van meerdere dagen
 
@@ -29,6 +29,39 @@ Een eenmalig evenement kan een **Tijd** krijgen - het concert om 20:00, de vluch
 - De sensor heeft `time` en `end_time` als attributen, en de [CSV](../import-csv/) heeft ze als twee kolommen met dezelfde naam.
 
 Een eindtijd heeft een begintijd nodig en moet bij een eendaags evenement daarna liggen; bij een meerdaags evenement hoort ze bij de laatste dag, dus elke tijd van die dag is goed.
+
+## Een evenement na zijn datum bewaren
+
+Zet **Na de datum bewaren** aan en het evenement wordt niet verwijderd wanneer het voorbij is. Het telt dan de andere kant op: de dagen sindsdien. Dat is wat een kaart met "dagen sinds" nodig heeft - de dag waarop je bent verhuisd, de dag waarop je bent gestopt met roken.
+
+![De twee velden op het formulier van een eenmalig evenement: de schakelaar Na de datum bewaren en Dagen bewaren](../../../assets/docs/one-time-keep-event.png)
+
+- **Dagen bewaren** zegt hoe lang het blijft: het evenement wordt zoveel dagen nadat het voorbij is verwijderd. Laat je het leeg, dan blijft het tot je het zelf verwijdert. Het getal wordt alleen gebruikt zolang de schakelaar aanstaat.
+- De sensor telt door voorbij nul: `-1` de dag erna, `-2` de dag daarna. Hetzelfde getal zonder het minteken is het attribuut `days_since`, dat er alleen is zodra het evenement voorbij is. `reminder_message` luidt "Gisteren" en "12 dagen geleden".
+- Een [meerdaags evenement](#evenementen-van-meerdere-dagen) telt vanaf zijn **laatste** dag, en de dagen om te bewaren tellen ook vanaf daar.
+- De **[dashboardkaart](../card/)** toont het als voorbij evenement - *12 dagen geleden* - zolang het wordt bewaard, wat de eigen instelling *Dagen in het verleden* van de kaart ook zegt. Een meerdaags evenement is dan één rij, op zijn laatste dag.
+- De **kalenderentiteit** houdt het op zijn datum, zoals elk voorbij item.
+- De **[herinneringsblueprint](../blueprint/)** herinnert er niet aan: zijn "dagen van tevoren" komen nooit overeen met een negatieve teller.
+- De [CSV](../import-csv/) heeft beide als de kolommen `keep_after` en `keep_days`.
+
+![De kaart toont vier bewaarde eenmalige evenementen als voorbije rijen, van gisteren tot 3 jaar geleden, boven de evenementen die nog komen](../../../assets/docs/one-time-keep-event-card.png)
+
+Het evenement mag in het verleden liggen wanneer je het aanmaakt. Een Markdown-kaart die vanaf die datum optelt:
+
+```yaml
+type: markdown
+content: >
+  {% set event = 'sensor.annuals_one_time_moved_in' %}
+
+  ## {{ state_attr(event, 'full_name') }}
+
+  {% set days = state_attr(event, 'days_since') %}
+  {% if days is none %}
+  Not yet - {{ states(event) }} days to go
+  {% else %}
+  **{{ days }} days** since {{ state_attr(event, 'next_date') }}
+  {% endif %}
+```
 
 ## Op de eigen kaarten van Home Assistant
 

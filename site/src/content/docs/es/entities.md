@@ -7,7 +7,7 @@ Cada evento que añades es su propia entrada de configuración, titulada `<Type>
 
 | Entidad | Descripción |
 |---|---|
-| `sensor.annuals_<type>_<name>` | Una por evento. El estado es el número de días hasta su próxima ocurrencia; el nombre visible es el nombre del evento traducido y precedido por el tipo (p. ej. «Cumpleaños Anna»). El `<type>` en el entity_id evita que choquen dos eventos con el mismo nombre (p. ej. un cumpleaños y un aniversario de boda), y se aplica a todos los tipos, incluido «Personalizado». |
+| `sensor.annuals_<type>_<name>` | Una por evento. El estado es el número de días hasta su próxima ocurrencia (negativo en un evento puntual [conservado después de su fecha](../one-time/#conservar-un-evento-después-de-su-fecha)); el nombre visible es el nombre del evento traducido y precedido por el tipo (p. ej. «Cumpleaños Anna»). El `<type>` en el entity_id evita que choquen dos eventos con el mismo nombre (p. ej. un cumpleaños y un aniversario de boda), y se aplica a todos los tipos, incluido «Personalizado». |
 | `calendar.annuals_<type>` | Una por *tipo* de evento (once en total, con Festivo y Bolsa), con el nombre en plural (p. ej. «Cumpleaños»), que reúne todos los eventos de ese tipo de todas tus entradas; ábrela desde el panel Calendario integrado. |
 
 Atributos del sensor de cada evento:
@@ -36,6 +36,7 @@ Atributos del sensor de cada evento:
 | `category`, `country`, `subdivision`, `holiday_key` | Solo eventos `holiday` y `market`: la categoría del festivo importado (consulta [Importar festivos](../holidays/)), el código de país (un código de mercado como `XNYS` en un evento `market`), el código de subdivisión (vacío si no se eligió ninguna) y su clave de identidad estable (p. ej. «New Year's Day»), que sirve para emparejarlo con su versión real o trasladada. `null`/ausente en todos los demás tipos. |
 | `observed` | Solo eventos `holiday`: `true` si esta entidad sigue la fecha en que el festivo se celebra en la práctica (trasladada por el fin de semana) y no la literal; consulta [Importar festivos](../holidays/). `false`/ausente en todos los demás tipos. |
 | `end_date`, `days_until_end`, `duration_days`, `in_progress`, `reminder_message_end` | Solo eventos puntuales de varios días (consulta [Eventos que abarcan varios días](../one-time/#eventos-que-abarcan-varios-días)): el último día como fecha ISO, la cuenta atrás hasta él, cuántos días abarca el evento, si está en curso ahora mismo y la frase traducida de la cuenta atrás hasta el fin. Todos faltan en los eventos de un solo día y en todos los demás tipos. |
+| `days_since` | Solo eventos puntuales [conservados después de su fecha](../one-time/#conservar-un-evento-después-de-su-fecha), y solo una vez que han terminado: los días transcurridos desde el último día del evento. Ausente en todos los demás casos. |
 | `break_part` | Solo eventos `holiday`: qué parte de un período de varios días es esta entidad, `start`, `end` o `day` (consulta [Vacaciones escolares](../holidays/#vacaciones-escolares-y-otros-períodos-de-varios-días)). `null` en los festivos de un solo día y en todos los demás tipos, lo que permite que un filtro por él no los toque. |
 
 Atributos de cada calendario por tipo (los atributos estándar de una entidad de calendario de Home Assistant, que reflejan el evento de ese tipo que está en curso o es el siguiente):

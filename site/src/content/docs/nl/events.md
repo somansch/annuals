@@ -10,7 +10,7 @@ Het eerste scherm vraagt **wat voor evenement dit is**, omdat het antwoord bepaa
 | | Soort | Omvat |
 |---|---|---|
 | 🎂 | **Een jaarlijkse datum van iemand** | Verjaardag, Jaardag, Naamdag, Trouwdag, Sterfdag, Verjaardag huisdier, Werkjubileum |
-| ⏳ | **Een eenmalig evenement** | Eenmalig evenement - één datum, automatisch verwijderd zodra die voorbij is |
+| ⏳ | **Een eenmalig evenement** | Eenmalig evenement - één datum, automatisch verwijderd zodra die voorbij is, tenzij je het bewaart |
 | 🗓️ | **Een aangepast evenement** | Aangepast - je eigen jaarlijkse datum, op een dag of volgens een [regel](#datums-die-een-regel-zijn-geen-dag) |
 
 Elke soort krijgt daarna een formulier met alleen zijn eigen velden, in plaats van één formulier met alle velden en labels die uitleggen voor welke types ze niet gelden. Bij het later bewerken van een evenement wordt dit scherm overgeslagen: het evenement heeft zijn soort al gekozen, dus **Configureer** opent direct het juiste formulier.
@@ -27,6 +27,7 @@ Elke soort krijgt daarna een formulier met alleen zijn eigen velden, in plaats v
 | **Jaar** | Typ het direct in (geen kiezer nodig). Optioneel bij een jaarlijks of aangepast evenement - laat het leeg als het onbekend is, en het attribuut `occurrence_number` wordt verborgen, omdat het zonder beginjaar niet te berekenen is. Verplicht bij een **eenmalig evenement**, dat één exacte datum is en dus geen onbekend jaar heeft om leeg te laten. |
 | **Einddatum** | **Alleen eenmalige evenementen**, optioneel - zie [Evenementen van meerdere dagen](../one-time/#evenementen-van-meerdere-dagen). |
 | **Tijd** / **Eindtijd** | **Alleen eenmalige evenementen**, optioneel - zie [Een tijdstip](../one-time/#een-tijdstip). |
+| **Na de datum bewaren** / **Dagen bewaren** | **Alleen eenmalige evenementen**, optioneel - zie [Een evenement na zijn datum bewaren](../one-time/#een-evenement-na-zijn-datum-bewaren). |
 | **Positie in de maand** / **Dag van de week** | **Alleen aangepaste evenementen**, optioneel, beide samen - zie [Datums die een regel zijn, geen dag](#datums-die-een-regel-zijn-geen-dag). |
 | **Herhaalt zich elke** / **…maanden of jaren** | **Alleen aangepaste evenementen**, optioneel, beide samen - zie [Datums die zich om de paar maanden of jaren herhalen](#datums-die-zich-om-de-paar-maanden-of-jaren-herhalen). |
 | **Icoon overschrijven** | Optioneel. De eigen icoonkiezer van Home Assistant. Laat leeg om het standaardicoon van het type te gebruiken. |
@@ -45,7 +46,7 @@ Elke soort krijgt daarna een formulier met alleen zijn eigen velden, in plaats v
 | Aangepast | `mdi:calendar-heart` |
 | Eenmalig evenement | `mdi:timer-sand` |
 
-Een **Eenmalig evenement** verschilt van elk ander type: het komt nooit terug, dus het jaar is verplicht (niet optioneel), en er is geen jubileumnummer en geen mijlpaal uit de Annual-instellingen voor. Zodra de datum voorbij is, wordt het de eerstvolgende middernacht automatisch verwijderd - opruimen met de hand is niet nodig. Het is bedoeld voor één datum waar je naartoe wilt aftellen, bijv. een geboekte gezinsvakantie, en die daarna geen reden heeft om te blijven staan.
+Een **Eenmalig evenement** verschilt van elk ander type: het komt nooit terug, dus het jaar is verplicht (niet optioneel), en er is geen jubileumnummer en geen mijlpaal uit de Annual-instellingen voor. Zodra de datum voorbij is, wordt het de eerstvolgende middernacht automatisch verwijderd - opruimen met de hand is niet nodig. Het is bedoeld voor één datum waar je naartoe wilt aftellen, bijv. een geboekte gezinsvakantie, en die daarna geen reden heeft om te blijven staan. Waar die reden er wel is - een datum om de dagen sindsdien te tellen - zet je [Na de datum bewaren](../one-time/#een-evenement-na-zijn-datum-bewaren) aan.
 
 Twee andere types, **Feestdag** en **Beurs**, staan niet in dit formulier - een feestdag heeft geen eigen vaste dag/maand/jaar (de datum verschuift per land en jaar), dus die ontstaat alleen via [Feestdagen importeren](../holidays/), en de dag van een beurs via [zijn eigen import](../stock-exchange/).
 

@@ -122,7 +122,7 @@
         "step": {
             "user": {
                 "title": "Adicionar evento",
-                "description": "Que tipo de evento é este?\n\n**Anual** abrange aniversário, data comemorativa, dia do nome, aniversário de casamento, aniversário de falecimento, aniversário de animal de estimação e aniversário de trabalho. **Único** é uma só data, que se exclui sozinha depois de passar. **Personalizado** é a sua própria data anual, em um dia fixo ou segundo uma regra.",
+                "description": "Que tipo de evento é este?\n\n**Anual** abrange aniversário, data comemorativa, dia do nome, aniversário de casamento, aniversário de falecimento, aniversário de animal de estimação e aniversário de trabalho. **Único** é uma só data, que se exclui sozinha depois de passar, a menos que você a mantenha. **Personalizado** é a sua própria data anual, em um dia fixo ou segundo uma regra.",
                 "menu_options": {
                     "recurring": "{icon_recurring} Uma data anual de alguém",
                     "one_time": "{icon_one_time} Um evento único",
@@ -161,13 +161,17 @@
                     "end_date": "Data de término (opcional – transforma em evento de vários dias)",
                     "time": "Hora (opcional)",
                     "end_time": "Hora de término (opcional)",
+                    "keep_after": "Manter depois da data",
+                    "keep_days": "Dias para manter (opcional)",
                     "icon": "Substituir ícone (opcional)",
                     "vip": "VIP Annual"
                 },
-                "description": "Uma única data para a qual fazer a contagem regressiva. Ela nunca se repete, por isso o ano é obrigatório, e a entrada é excluída automaticamente na meia-noite seguinte ao seu término.\n\nCom uma data de término vira um evento de vários dias: uma viagem, um congresso, uma estadia.",
+                "description": "Uma única data para a qual fazer a contagem regressiva. Ela nunca se repete, por isso o ano é obrigatório, e a entrada é excluída automaticamente na meia-noite seguinte ao seu término – a menos que você a mantenha depois da data.\n\nCom uma data de término vira um evento de vários dias: uma viagem, um congresso, uma estadia.",
                 "data_description": {
                     "time": "A que horas começa nesse dia. A entrada do calendário passa a ter um horário, e o cartão do dashboard o mostra.",
-                    "end_time": "A que horas termina: na data de término, se houver, senão no mesmo dia. Precisa de uma hora de início; vazio, a entrada do calendário dura uma hora."
+                    "end_time": "A que horas termina: na data de término, se houver, senão no mesmo dia. Precisa de uma hora de início; vazio, a entrada do calendário dura uma hora.",
+                    "keep_after": "O evento fica depois que termina e conta os dias desde então.",
+                    "keep_days": "Ele é excluído esse número de dias depois que termina. Vazio, ele fica até você excluí-lo. Só é usado com o interruptor acima."
                 }
             },
             "custom": {
@@ -226,12 +230,16 @@
                     "end_date": "Data de término (opcional – transforma em evento de vários dias)",
                     "time": "Hora (opcional)",
                     "end_time": "Hora de término (opcional)",
+                    "keep_after": "Manter depois da data",
+                    "keep_days": "Dias para manter (opcional)",
                     "icon": "Substituir ícone (opcional)",
                     "vip": "VIP Annual"
                 },
                 "data_description": {
                     "time": "A que horas começa nesse dia. A entrada do calendário passa a ter um horário, e o cartão do dashboard o mostra.",
-                    "end_time": "A que horas termina: na data de término, se houver, senão no mesmo dia. Precisa de uma hora de início; vazio, a entrada do calendário dura uma hora."
+                    "end_time": "A que horas termina: na data de término, se houver, senão no mesmo dia. Precisa de uma hora de início; vazio, a entrada do calendário dura uma hora.",
+                    "keep_after": "O evento fica depois que termina e conta os dias desde então.",
+                    "keep_days": "Ele é excluído esse número de dias depois que termina. Vazio, ele fica até você excluí-lo. Só é usado com o interruptor acima."
                 }
             },
             "reconfigure_custom": {
@@ -553,12 +561,16 @@
                     "end_date": "Data de término (opcional – transforma em evento de vários dias)",
                     "time": "Hora (opcional)",
                     "end_time": "Hora de término (opcional)",
+                    "keep_after": "Manter depois da data",
+                    "keep_days": "Dias para manter (opcional)",
                     "icon": "Substituir ícone (opcional)",
                     "vip": "VIP Annual"
                 },
                 "data_description": {
                     "time": "A que horas começa nesse dia. A entrada do calendário passa a ter um horário, e o cartão do dashboard o mostra.",
-                    "end_time": "A que horas termina: na data de término, se houver, senão no mesmo dia. Precisa de uma hora de início; vazio, a entrada do calendário dura uma hora."
+                    "end_time": "A que horas termina: na data de término, se houver, senão no mesmo dia. Precisa de uma hora de início; vazio, a entrada do calendário dura uma hora.",
+                    "keep_after": "O evento fica depois que termina e conta os dias desde então.",
+                    "keep_days": "Ele é excluído esse número de dias depois que termina. Vazio, ele fica até você excluí-lo. Só é usado com o interruptor acima."
                 }
             },
             "edit_custom": {

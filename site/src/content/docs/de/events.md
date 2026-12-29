@@ -10,7 +10,7 @@ Der erste Schritt fragt, **um welche Art von Ereignis es geht**, denn davon hän
 | | Art | Umfasst |
 |---|---|---|
 | 🎂 | **Ein jährliches Ereignis für jemanden** | Geburtstag, Jahrestag, Namenstag, Hochzeitstag, Todestag, Tiergeburtstag, Firmenjubiläum |
-| ⏳ | **Ein einmaliges Ereignis** | Einmaliges Ereignis – ein einzelnes Datum, das automatisch gelöscht wird, sobald es vorbei ist |
+| ⏳ | **Ein einmaliges Ereignis** | Einmaliges Ereignis – ein einzelnes Datum, das automatisch gelöscht wird, sobald es vorbei ist, außer du behältst es |
 | 🗓️ | **Ein frei wählbares Ereignis** | Frei wählbar – dein eigener jährlicher Termin, an einem Tag oder nach einer [Regel](#termine-die-eine-regel-sind-kein-tag) |
 
 Jede Art bekommt dann ein Formular mit nur ihren eigenen Feldern, statt eines einzigen Formulars mit allen Feldern und Beschriftungen, die erklären, für welche Typen sie nicht gelten. Wenn du ein Ereignis später bearbeitest, entfällt dieser Schritt: Das Ereignis hat seine Art bereits, also öffnet **Konfigurieren** direkt sein Formular.
@@ -27,6 +27,7 @@ Jede Art bekommt dann ein Formular mit nur ihren eigenen Feldern, statt eines ei
 | **Jahr** | Tippe es direkt ein (ganz ohne Datumsauswahl). Optional bei einem jährlichen oder frei wählbaren Ereignis – lass es leer, wenn es unbekannt ist; dann wird das Attribut `occurrence_number` ausgeblendet, weil es sich ohne Startjahr nicht berechnen lässt. Pflicht bei einem **einmaligen Ereignis**, das ein genaues Datum ist und kein unbekanntes Jahr haben kann. |
 | **Enddatum** | **Nur bei einmaligen Ereignissen**, optional – siehe [Mehrtägige Ereignisse](../one-time/#mehrtägige-ereignisse). |
 | **Uhrzeit** / **Endzeit** | **Nur bei einmaligen Ereignissen**, optional – siehe [Eine Uhrzeit](../one-time/#eine-uhrzeit). |
+| **Nach dem Termin behalten** / **Tage behalten** | **Nur bei einmaligen Ereignissen**, optional – siehe [Ein Ereignis nach dem Termin behalten](../one-time/#ein-ereignis-nach-dem-termin-behalten). |
 | **Wiederholt sich am** / **…Wochentag des Monats** | **Nur bei frei wählbaren Ereignissen**, optional, beide zusammen – siehe [Termine, die eine Regel sind, kein Tag](#termine-die-eine-regel-sind-kein-tag). |
 | **Wiederholt sich alle** / **…Monate oder Jahre** | **Nur bei frei wählbaren Ereignissen**, optional, beide zusammen – siehe [Termine, die sich alle paar Monate oder Jahre wiederholen](#termine-die-sich-alle-paar-monate-oder-jahre-wiederholen). |
 | **Icon überschreiben** | Optional. Die eigene Icon-Auswahl von Home Assistant. Leer lassen, um das Standard-Icon des Typs zu verwenden. |
@@ -45,7 +46,7 @@ Jede Art bekommt dann ein Formular mit nur ihren eigenen Feldern, statt eines ei
 | Frei wählbar | `mdi:calendar-heart` |
 | Einmaliges Ereignis | `mdi:timer-sand` |
 
-Ein **einmaliges Ereignis** unterscheidet sich von allen anderen Typen: Es kehrt nie wieder, deshalb ist sein Jahr Pflicht (nicht optional), und es gibt für es weder eine Jubiläumszahl noch einen Meilenstein in den Annual-Einstellungen. Ist sein Datum vorbei, wird es um die folgende Mitternacht automatisch gelöscht – du musst nichts von Hand aufräumen. Es ist für ein einzelnes Datum gedacht, auf das du herunterzählen willst, z. B. ein gebuchter Familienurlaub, der danach keinen Grund mehr hat, stehen zu bleiben.
+Ein **einmaliges Ereignis** unterscheidet sich von allen anderen Typen: Es kehrt nie wieder, deshalb ist sein Jahr Pflicht (nicht optional), und es gibt für es weder eine Jubiläumszahl noch einen Meilenstein in den Annual-Einstellungen. Ist sein Datum vorbei, wird es um die folgende Mitternacht automatisch gelöscht – du musst nichts von Hand aufräumen. Es ist für ein einzelnes Datum gedacht, auf das du herunterzählen willst, z. B. ein gebuchter Familienurlaub, der danach keinen Grund mehr hat, stehen zu bleiben. Wo es einen gibt – ein Datum, ab dem die Tage gezählt werden –, schalte [Nach dem Termin behalten](../one-time/#ein-ereignis-nach-dem-termin-behalten) ein.
 
 Zwei weitere Typen, **Feiertag** und **Börse**, werden in diesem Formular nicht angeboten – ein Feiertag hat keinen eigenen festen Tag/Monat/Jahr (das Datum eines gesetzlichen Feiertags verschiebt sich je nach Land und Jahr), deshalb entsteht er nur über [Gesetzliche Feiertage importieren](../holidays/) und der Tag einer Börse über [deren eigenen Import](../stock-exchange/).
 

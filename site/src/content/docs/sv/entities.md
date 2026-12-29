@@ -7,7 +7,7 @@ Varje händelse du lägger till är en egen konfigurationspost med titeln `<Type
 
 | Entitet | Beskrivning |
 |---|---|
-| `sensor.annuals_<type>_<name>` | En per händelse. Tillståndet är antalet dagar till nästa gång; visningsnamnet är händelsens namn med den översatta typen framför (t.ex. ”Födelsedag Anna”). `<type>` i entity_id hindrar två händelser med samma namn (t.ex. en födelsedag och en bröllopsdag) från att krocka, och gäller varje typ, även ”Anpassad”. |
+| `sensor.annuals_<type>_<name>` | En per händelse. Tillståndet är antalet dagar till nästa gång (negativt på en engångshändelse som [behålls efter sitt datum](../one-time/#behålla-en-händelse-efter-dess-datum)); visningsnamnet är händelsens namn med den översatta typen framför (t.ex. ”Födelsedag Anna”). `<type>` i entity_id hindrar två händelser med samma namn (t.ex. en födelsedag och en bröllopsdag) från att krocka, och gäller varje typ, även ”Anpassad”. |
 | `calendar.annuals_<type>` | En per händelse*typ* (elva totalt, med Helgdag och Börs), med namnet i plural (t.ex. ”Födelsedagar”), som samlar varje händelse av den typen från alla dina poster – öppna den från den inbyggda kalenderpanelen. |
 
 Attribut på varje händelses sensor:
@@ -36,6 +36,7 @@ Attribut på varje händelses sensor:
 | `category`, `country`, `subdivision`, `holiday_key` | Bara `holiday`- och `market`-händelser – den importerade helgdagens kategori (se [importen av helgdagar](../holidays/)), landskod (en marknadskod som `XNYS` för en `market`-händelse), delregionens kod (tom om ingen valdes) och dess oföränderliga identitetsnyckel (t.ex. ”New Year's Day”) som används för att matcha dess faktiska/flyttade motsvarighet. `null`/saknas på alla andra typer. |
 | `observed` | Bara `holiday`-händelser – `true` om entiteten följer helgdagens i praktiken flyttade datum (flyttat från en helg) i stället för det faktiska, se [importen av helgdagar](../holidays/). `false`/saknas på alla andra typer. |
 | `end_date`, `days_until_end`, `duration_days`, `in_progress`, `reminder_message_end` | Bara engångshändelser på flera dagar (se [Händelser som sträcker sig över flera dagar](../one-time/#händelser-som-sträcker-sig-över-flera-dagar)) – den sista dagen som ISO-datum, nedräkningen till den, hur många dagar händelsen omfattar, om den pågår just nu, och den översatta nedräkningsfrasen för slutet. Alla saknas på händelser på en dag och på alla andra typer. |
+| `days_since` | Bara engångshändelser som [behålls efter sitt datum](../one-time/#behålla-en-händelse-efter-dess-datum), och bara när de har passerat – dagarna sedan händelsens sista dag. Saknas överallt annars. |
 | `break_part` | Bara `holiday`-händelser – vilken del av ett lov på flera dagar entiteten är: `start`, `end` eller `day` (se [Skollov](../holidays/#skollov-och-andra-lov-på-flera-dagar)). `null` på helgdagar på en dag och på alla andra typer, och det är det som låter ett filter på attributet lämna dem i fred. |
 
 Attribut på varje kalender per typ (Home Assistants vanliga attribut för kalenderentiteter, som visar den händelse som pågår eller kommer härnäst för den typen):

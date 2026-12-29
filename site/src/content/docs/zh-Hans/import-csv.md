@@ -22,19 +22,21 @@ description: "文件的各列、再次导入，以及按计划导入。"
 | `person` | 否 | 仅限七种年度类型——一个 `person.*` 实体 ID，其照片代表该事件，参见[添加事件](../events/)。 |
 | `interval`、`interval_unit` | 否 | 仅限 `custom` 行，必须两者一起使用，并且必须有 `year`——即[每隔几个月或几年重复的日期](../events/#每隔几个月或几年重复的日期)中所述的重复间隔。`interval` 是整数，`interval_unit` 是 `months` 或 `years`。 |
 | `time`、`end_time` | 否 | 仅限 `one_time` 行——`HH:MM`，参见[一天中的时间](../one-time/#一天中的时间)。`end_time` 需要有 `time`，单日行的结束时间必须晚于开始时间。 |
+| `keep_after`、`keep_days` | 否 | 仅限 `one_time` 行——`keep_after` 取值与 `vip` 相同，使事件在结束后保留；`keep_days` 是此后保留的天数（留空：直到你删除它），参见[在日期过后保留事件](../one-time/#在日期过后保留事件)。 |
 
 即使某个值为空，也要保留每一列——缺少末尾逗号的行会使后面的值向左移位。单元格过多的行会在忽略多出部分后读取。单元格可以用逗号、分号或制表符分隔——以标题行所用的为准——因此由使用分号的电子表格保存的文件可以直接导入。
 
 ```csv
-name,type,day,month,year,icon,vip,last_name,end_date,nth,weekday,person,interval,interval_unit,time,end_time,deceased
-Anna,birthday,12,4,1988,,,Miller,,,,person.anna,,,,
-Max,pet_birthday,3,9,2020,mdi:dog,,,,,,,,,,
-Acme Corp,work_anniversary,1,7,2015,,,,,,,,,,,
-Test Custom,custom,1,1,,mdi:test-tube,1,,,,,,,,,
-Family Vacation,one_time,15,7,2026,mdi:airplane,,,2026-07-29,,,,,,,
-Mothers Day,custom,1,5,,mdi:flower,,,,2,6,,,,,
-Dentist,custom,10,3,2026,mdi:tooth,,,,,,,6,months,,
-Concert,one_time,20,9,2026,mdi:music,,,,,,,,,20:00,22:30
+name,type,day,month,year,icon,vip,last_name,end_date,nth,weekday,person,interval,interval_unit,time,end_time,deceased,keep_after,keep_days
+Anna,birthday,12,4,1988,,,Miller,,,,person.anna,,,,,,,
+Max,pet_birthday,3,9,2020,mdi:dog,,,,,,,,,,,,,
+Acme Corp,work_anniversary,1,7,2015,,,,,,,,,,,,,,
+Test Custom,custom,1,1,,mdi:test-tube,1,,,,,,,,,,,,
+Family Vacation,one_time,15,7,2026,mdi:airplane,,,2026-07-29,,,,,,,,,,
+Mothers Day,custom,1,5,,mdi:flower,,,,2,6,,,,,,,,
+Dentist,custom,10,3,2026,mdi:tooth,,,,,,,6,months,,,,,
+Concert,one_time,20,9,2026,mdi:music,,,,,,,,,20:00,22:30,,,
+Moved In,one_time,1,3,2026,mdi:home,,,,,,,,,,,,1,
 ```
 
 以后重新导入同一个 CSV——例如一个集中维护、按计划同步的文件——不会创建重复的事件。每一行都按类型 + 日/月 + 名称与现有条目匹配（不看 year 或 last_name，因此更正错误的出生年份或补填之前缺少的姓氏仍会匹配到同一个人）；匹配成功会就地更新该事件的数据，而不是添加第二个。唯一的例外是姓氏与匹配条目已有的姓氏不同的行：Anna Miller 和 Anna Smith 都出生于 5 月 3 日，是两个人，仍为两个事件。这只适用于从 CSV 导入的事件——以后的导入绝不会改动或匹配手动添加的事件。

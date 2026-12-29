@@ -3,7 +3,7 @@ title: "Eventos puntuales"
 description: "Una cuenta atrás hasta una única fecha: de varios días, con una hora del día y en las tarjetas propias de Home Assistant."
 ---
 
-Un evento puntual es una única fecha que no vuelve: un viaje reservado, una cita, una entrega. Necesita un año, no tiene número de ocurrencia y se elimina la medianoche después de terminar.
+Un evento puntual es una única fecha que no vuelve: un viaje reservado, una cita, una entrega. Necesita un año, no tiene número de ocurrencia y se elimina la medianoche después de terminar, salvo que lo [conserves](#conservar-un-evento-después-de-su-fecha).
 
 ## Eventos que abarcan varios días
 
@@ -29,6 +29,39 @@ A un evento puntual se le puede dar una **Hora** - el concierto a las 20:00, el 
 - El sensor lleva `time` y `end_time` como atributos, y el [CSV](../import-csv/) como dos columnas con el mismo nombre.
 
 Una hora de fin necesita una hora de inicio, y en un evento de un solo día tiene que ser posterior a ella; en uno de varios días corresponde al último día, así que vale cualquier hora de ese día.
+
+## Conservar un evento después de su fecha
+
+Activa **Conservar tras la fecha** y el evento no se elimina cuando termina. A partir de entonces cuenta en el otro sentido: los días transcurridos desde entonces. Es lo que necesita una tarjeta de «días desde»: el día en que te mudaste, el día en que dejaste de fumar.
+
+![Los dos campos del formulario de un evento puntual: el interruptor Conservar tras la fecha y Días de conservación](../../../assets/docs/one-time-keep-event.png)
+
+- **Días de conservación** dice cuánto tiempo se queda: el evento se elimina ese número de días después de terminar. Si lo dejas vacío, se queda hasta que lo elimines tú. El número solo se usa mientras el interruptor está activado.
+- El sensor sigue contando más allá de cero: `-1` el día siguiente, `-2` el día después. El mismo número sin el signo menos es el atributo `days_since`, que solo existe una vez que el evento ha terminado. `reminder_message` dice «Ayer» y «hace 12 días».
+- Un [evento de varios días](#eventos-que-abarcan-varios-días) cuenta desde su **último** día, y los días de conservación también se cuentan desde ahí.
+- La **[tarjeta de panel](../card/)** lo muestra como evento pasado - *hace 12 días* - mientras se conserve, diga lo que diga el ajuste *Días pasados* de la propia tarjeta. Un evento de varios días es entonces una sola fila, en su último día.
+- La **entidad de calendario** lo mantiene en su fecha, como cualquier entrada pasada.
+- El **[plano de recordatorios](../blueprint/)** no recuerda este evento: sus «días antes» nunca coinciden con una cuenta negativa.
+- El [CSV](../import-csv/) lleva ambos como las columnas `keep_after` y `keep_days`.
+
+![La tarjeta, que muestra cuatro eventos puntuales conservados como filas pasadas, desde ayer hasta hace 3 años, encima de los eventos que aún están por venir](../../../assets/docs/one-time-keep-event-card.png)
+
+El evento puede estar en el pasado cuando lo creas. Una tarjeta Markdown que cuenta hacia delante desde él:
+
+```yaml
+type: markdown
+content: >
+  {% set event = 'sensor.annuals_one_time_moved_in' %}
+
+  ## {{ state_attr(event, 'full_name') }}
+
+  {% set days = state_attr(event, 'days_since') %}
+  {% if days is none %}
+  Not yet - {{ states(event) }} days to go
+  {% else %}
+  **{{ days }} days** since {{ state_attr(event, 'next_date') }}
+  {% endif %}
+```
 
 ## En las tarjetas propias de Home Assistant
 

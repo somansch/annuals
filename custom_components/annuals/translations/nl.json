@@ -122,7 +122,7 @@
         "step": {
             "user": {
                 "title": "Evenement toevoegen",
-                "description": "Wat voor soort evenement is dit?\n\n**Jaarlijks** omvat verjaardag, jaardag, naamdag, trouwdag, sterfdag, verjaardag huisdier en werkjubileum. **Eenmalig** is één datum, die zichzelf verwijdert zodra hij voorbij is. **Aangepast** is je eigen jaarlijkse datum – op een vaste dag of volgens een regel.",
+                "description": "Wat voor soort evenement is dit?\n\n**Jaarlijks** omvat verjaardag, jaardag, naamdag, trouwdag, sterfdag, verjaardag huisdier en werkjubileum. **Eenmalig** is één datum, die zichzelf verwijdert zodra hij voorbij is, tenzij je hem bewaart. **Aangepast** is je eigen jaarlijkse datum – op een vaste dag of volgens een regel.",
                 "menu_options": {
                     "recurring": "{icon_recurring} Een jaarlijkse datum van iemand",
                     "one_time": "{icon_one_time} Een eenmalig evenement",
@@ -161,13 +161,17 @@
                     "end_date": "Einddatum (optioneel – maakt er een meerdaags evenement van)",
                     "time": "Tijd (optioneel)",
                     "end_time": "Eindtijd (optioneel)",
+                    "keep_after": "Na de datum bewaren",
+                    "keep_days": "Dagen bewaren (optioneel)",
                     "icon": "Icoon overschrijven (optioneel)",
                     "vip": "VIP Annual"
                 },
-                "description": "Eén datum om naar af te tellen. Hij komt nooit terug, dus het jaar is verplicht, en het item wordt automatisch verwijderd om middernacht nadat hij voorbij is.\n\nMet een einddatum wordt het een meerdaags evenement – een reis, een congres, een verblijf.",
+                "description": "Eén datum om naar af te tellen. Hij komt nooit terug, dus het jaar is verplicht, en het item wordt automatisch verwijderd om middernacht nadat hij voorbij is – tenzij je het na de datum bewaart.\n\nMet een einddatum wordt het een meerdaags evenement – een reis, een congres, een verblijf.",
                 "data_description": {
                     "time": "Wanneer het die dag begint. Het kalenderitem krijgt dan een tijd, en de dashboardkaart toont die.",
-                    "end_time": "Wanneer het eindigt – op de einddatum als die er is, anders dezelfde dag. Heeft een begintijd nodig; leeg gelaten duurt het kalenderitem een uur."
+                    "end_time": "Wanneer het eindigt – op de einddatum als die er is, anders dezelfde dag. Heeft een begintijd nodig; leeg gelaten duurt het kalenderitem een uur.",
+                    "keep_after": "Het evenement blijft nadat het voorbij is en telt de dagen sindsdien.",
+                    "keep_days": "Het wordt zoveel dagen nadat het voorbij is verwijderd. Leeg gelaten blijft het tot je het verwijdert. Wordt alleen gebruikt met de schakelaar hierboven."
                 }
             },
             "custom": {
@@ -226,12 +230,16 @@
                     "end_date": "Einddatum (optioneel – maakt er een meerdaags evenement van)",
                     "time": "Tijd (optioneel)",
                     "end_time": "Eindtijd (optioneel)",
+                    "keep_after": "Na de datum bewaren",
+                    "keep_days": "Dagen bewaren (optioneel)",
                     "icon": "Icoon overschrijven (optioneel)",
                     "vip": "VIP Annual"
                 },
                 "data_description": {
                     "time": "Wanneer het die dag begint. Het kalenderitem krijgt dan een tijd, en de dashboardkaart toont die.",
-                    "end_time": "Wanneer het eindigt – op de einddatum als die er is, anders dezelfde dag. Heeft een begintijd nodig; leeg gelaten duurt het kalenderitem een uur."
+                    "end_time": "Wanneer het eindigt – op de einddatum als die er is, anders dezelfde dag. Heeft een begintijd nodig; leeg gelaten duurt het kalenderitem een uur.",
+                    "keep_after": "Het evenement blijft nadat het voorbij is en telt de dagen sindsdien.",
+                    "keep_days": "Het wordt zoveel dagen nadat het voorbij is verwijderd. Leeg gelaten blijft het tot je het verwijdert. Wordt alleen gebruikt met de schakelaar hierboven."
                 }
             },
             "reconfigure_custom": {
@@ -553,12 +561,16 @@
                     "end_date": "Einddatum (optioneel – maakt er een meerdaags evenement van)",
                     "time": "Tijd (optioneel)",
                     "end_time": "Eindtijd (optioneel)",
+                    "keep_after": "Na de datum bewaren",
+                    "keep_days": "Dagen bewaren (optioneel)",
                     "icon": "Icoon overschrijven (optioneel)",
                     "vip": "VIP Annual"
                 },
                 "data_description": {
                     "time": "Wanneer het die dag begint. Het kalenderitem krijgt dan een tijd, en de dashboardkaart toont die.",
-                    "end_time": "Wanneer het eindigt – op de einddatum als die er is, anders dezelfde dag. Heeft een begintijd nodig; leeg gelaten duurt het kalenderitem een uur."
+                    "end_time": "Wanneer het eindigt – op de einddatum als die er is, anders dezelfde dag. Heeft een begintijd nodig; leeg gelaten duurt het kalenderitem een uur.",
+                    "keep_after": "Het evenement blijft nadat het voorbij is en telt de dagen sindsdien.",
+                    "keep_days": "Het wordt zoveel dagen nadat het voorbij is verwijderd. Leeg gelaten blijft het tot je het verwijdert. Wordt alleen gebruikt met de schakelaar hierboven."
                 }
             },
             "edit_custom": {

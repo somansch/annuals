@@ -7,7 +7,7 @@ Eklediğiniz her etkinlik kendi yapılandırma girişidir ve `<Type>: <Name>` bi
 
 | Varlık | Açıklama |
 |---|---|
-| `sensor.annuals_<type>_<name>` | Etkinlik başına bir tane. Durum, sonraki tekrara kalan gün sayısıdır; görünen ad, tür önekli çevrilmiş etkinlik adıdır (örn. "Doğum günü Anna"). entity_id içindeki `<type>`, aynı adı paylaşan iki etkinliğin (örn. bir doğum günü ve bir evlilik yıl dönümü) çakışmasını önler ve "Özel" dahil her tür için geçerlidir. |
+| `sensor.annuals_<type>_<name>` | Etkinlik başına bir tane. Durum, sonraki tekrara kalan gün sayısıdır ([tarihinden sonra saklanan](../one-time/#bir-etkinliği-tarihinden-sonra-saklama) tek seferlik bir etkinlikte eksi); görünen ad, tür önekli çevrilmiş etkinlik adıdır (örn. "Doğum günü Anna"). entity_id içindeki `<type>`, aynı adı paylaşan iki etkinliğin (örn. bir doğum günü ve bir evlilik yıl dönümü) çakışmasını önler ve "Özel" dahil her tür için geçerlidir. |
 | `calendar.annuals_<type>` | Etkinlik *türü* başına bir tane (Tatil ve Borsa ile toplam on bir), çoğul adlandırılır (örn. "Doğum günleri") ve tüm girişlerinizdeki o türden her etkinliği bir araya toplar – onu yerleşik Takvim panelinden açın. |
 
 Her etkinliğin sensöründeki öznitelikler:
@@ -36,6 +36,7 @@ Her etkinliğin sensöründeki öznitelikler:
 | `category`, `country`, `subdivision`, `holiday_key` | Yalnızca `holiday` ve `market` etkinlikleri – içe aktarılan tatilin kategorisi ([Resmi tatilleri içe aktarma](../holidays/) bölümüne bakın), ülke kodu (bir `market` etkinliğinde `XNYS` gibi bir piyasa kodu), alt bölge kodu (seçilmediyse boş) ve gerçek/kaydırılmış karşılığıyla eşleştirmek için kullanılan değişmez kimlik anahtarı (örn. "New Year's Day"). Diğer her türde `null`/yok. |
 | `observed` | Yalnızca `holiday` etkinlikleri – bu varlık tatilin gerçek tarihi yerine uygulamadaki (hafta sonundan kaydırılmış) tarihini izliyorsa `true`, [Resmi tatilleri içe aktarma](../holidays/) bölümüne bakın. Diğer her türde `false`/yok. |
 | `end_date`, `days_until_end`, `duration_days`, `in_progress`, `reminder_message_end` | Yalnızca çok günlü tek seferlik etkinlikler ([Birkaç güne yayılan etkinlikler](../one-time/#birkaç-güne-yayılan-etkinlikler) bölümüne bakın) – ISO tarihi olarak son gün, ona geri sayım, etkinliğin kaç gün kapsadığı, şu anda sürüp sürmediği ve bitiş için çevrilmiş geri sayım ifadesi. Tek günlük etkinliklerde ve diğer her türde hiçbiri yoktur. |
+| `days_since` | Yalnızca [tarihinden sonra saklanan](../one-time/#bir-etkinliği-tarihinden-sonra-saklama) tek seferlik etkinlikler ve yalnızca bittikten sonra – etkinliğin son gününden beri geçen gün sayısı. Başka her yerde yoktur. |
 | `break_part` | Yalnızca `holiday` etkinlikleri – bu varlığın çok günlü bir tatilin hangi bölümü olduğu: `start`, `end` veya `day` ([Okul tatilleri](../holidays/#okul-tatilleri-ve-diğer-çok-günlü-tatiller) bölümüne bakın). Tek günlük tatillerde ve diğer her türde `null`; buna göre bir filtrenin onları rahat bırakmasını sağlayan da budur. |
 
 Tür başına takvimlerin öznitelikleri (o tür için şu anki ya da sıradaki etkinliği yansıtan standart Home Assistant takvim varlığı öznitelikleri):

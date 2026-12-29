@@ -10,7 +10,7 @@ Det første skærmbillede spørger, **hvilken slags begivenhed det er**, fordi s
 | | Slags | Omfatter |
 |---|---|---|
 | 🎂 | **En årlig dato for nogen** | Fødselsdag, Mærkedag, Navnedag, Bryllupsdag, Mindedag, Kæledyrs fødselsdag, Jubilæum på arbejdet |
-| ⏳ | **En engangsbegivenhed** | Engangsbegivenhed – en enkelt dato, der slettes automatisk, når den er forbi |
+| ⏳ | **En engangsbegivenhed** | Engangsbegivenhed – en enkelt dato, der slettes automatisk, når den er forbi, medmindre du beholder den |
 | 🗓️ | **En tilpasset begivenhed** | Tilpasset – din egen årlige dato, på en dag eller efter en [regel](#datoer-der-er-en-regel-ikke-en-dag) |
 
 Hver slags får derefter en formular med kun sine egne felter i stedet for én formular med alle felter og etiketter, der forklarer, hvilke typer de ikke gælder for. Når du senere redigerer en begivenhed, springes dette skærmbillede over: begivenheden har allerede valgt sin slags, så **Konfigurér** åbner dens formular direkte.
@@ -27,6 +27,7 @@ Hver slags får derefter en formular med kun sine egne felter i stedet for én f
 | **År** | Skriv det direkte (ét tastetryk i stedet for en vælger). Valgfrit for en årlig eller tilpasset begivenhed – lad det stå tomt, når det er ukendt, så skjules attributten `occurrence_number`, da den ikke kan beregnes uden et startår. Påkrævet for en **engangsbegivenhed**, som er én præcis dato og ikke har noget ukendt år at lade stå tomt. |
 | **Slutdato** | **Kun engangsbegivenheder**, valgfrit – se [Begivenheder, der strækker sig over flere dage](../one-time/#begivenheder-der-strækker-sig-over-flere-dage). |
 | **Tidspunkt** / **Sluttidspunkt** | **Kun engangsbegivenheder**, valgfrit – se [Et tidspunkt på dagen](../one-time/#et-tidspunkt-på-dagen). |
+| **Behold efter datoen** / **Dage at beholde** | **Kun engangsbegivenheder**, valgfrit – se [Behold en begivenhed efter dens dato](../one-time/#behold-en-begivenhed-efter-dens-dato). |
 | **Placering i måneden** / **Ugedag** | **Kun tilpassede begivenheder**, valgfrit, begge sammen – se [Datoer, der er en regel, ikke en dag](#datoer-der-er-en-regel-ikke-en-dag). |
 | **Gentages hver** / **…måneder eller år** | **Kun tilpassede begivenheder**, valgfrit, begge sammen – se [Datoer, der gentages med få måneders eller års mellemrum](#datoer-der-gentages-med-få-måneders-eller-års-mellemrum). |
 | **Tilsidesæt ikon** | Valgfrit. Home Assistants egen ikonvælger. Lad det stå tomt for at bruge typens standardikon. |
@@ -45,7 +46,7 @@ Hver slags får derefter en formular med kun sine egne felter i stedet for én f
 | Tilpasset | `mdi:calendar-heart` |
 | Engangsbegivenhed | `mdi:timer-sand` |
 
-**Engangsbegivenhed** adskiller sig fra alle andre typer: den gentages aldrig, så dens år er påkrævet (ikke valgfrit), og den har intet jubilæumsnummer og ingen milepæl under Annual Indstillinger. Når datoen er passeret, slettes den automatisk ved den følgende midnat – ingen manuel oprydning nødvendig. Den er tænkt til en enkelt dateret ting, du vil have en nedtælling til, f.eks. en bestilt familieferie, og som der ingen grund er til at beholde, når den er forbi.
+**Engangsbegivenhed** adskiller sig fra alle andre typer: den gentages aldrig, så dens år er påkrævet (ikke valgfrit), og den har intet jubilæumsnummer og ingen milepæl under Annual Indstillinger. Når datoen er passeret, slettes den automatisk ved den følgende midnat – ingen manuel oprydning nødvendig. Den er tænkt til en enkelt dateret ting, du vil have en nedtælling til, f.eks. en bestilt familieferie, og som der ingen grund er til at beholde, når den er forbi. Hvor der er en – en dato at tælle dagene siden – slår du [Behold efter datoen](../one-time/#behold-en-begivenhed-efter-dens-dato) til.
 
 To typer mere, **Helligdag** og **Børs**, tilbydes ikke i denne formular – en helligdag har ikke sin egen faste dag/måned/år (datoen skifter fra land til land og fra år til år), så den oprettes kun via [Import af helligdage](../holidays/), og en børsdag via [sin egen import](../stock-exchange/).
 

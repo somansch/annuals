@@ -30,12 +30,15 @@ import holidays as holidays_lib
 
 from .const import (
     CONF_DAY,
+    CONF_END_DATE,
     CONF_END_TIME,
     CONF_HOLIDAY_BLOCK,
     CONF_HOLIDAY_DAY,
     CONF_HOLIDAY_SPAN,
     CONF_INTERVAL,
     CONF_INTERVAL_UNIT,
+    CONF_KEEP_AFTER,
+    CONF_KEEP_DAYS,
     CONF_MONTH,
     CONF_NTH,
     CONF_TIME,
@@ -160,6 +163,29 @@ def one_time_span(year: int, month: int, day: int, end_date: str | None) -> tupl
     start = one_time_date(year, month, day)
     end = parse_iso_date(end_date)
     return start, end if end is not None and end > start else start
+
+
+def one_time_expired(data: dict, today: date) -> bool:
+    """Whether a one-time event is over and due to be removed.
+
+    Over means its last day is behind us (see one_time_span). An event that
+    is kept after its date (see CONF_KEEP_AFTER) is then due only once the
+    days it is kept for have passed as well - kept for 30, it is still there
+    on the 30th day after its last and gone on the 31st - and never where
+    no number was given.
+    """
+    _, last_day = one_time_span(
+        data[CONF_YEAR], data[CONF_MONTH], data[CONF_DAY], data.get(CONF_END_DATE)
+    )
+    if last_day >= today:
+        return False
+    if not data.get(CONF_KEEP_AFTER):
+        return True
+    try:
+        keep_days = int(data.get(CONF_KEEP_DAYS) or 0)
+    except (TypeError, ValueError):
+        keep_days = 0
+    return keep_days > 0 and (today - last_day).days > keep_days
 
 
 def interval_rule(data: dict) -> tuple[int, str] | None:

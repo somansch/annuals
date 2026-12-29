@@ -3,7 +3,7 @@ title: "One-time events"
 description: "A countdown to a single date: over several days, with a time of day, and on Home Assistant's own cards."
 ---
 
-A one-time event is a single date that does not come back: a booked trip, an appointment, a delivery. It needs a year, has no occurrence number, and is deleted the midnight after it is over.
+A one-time event is a single date that does not come back: a booked trip, an appointment, a delivery. It needs a year, has no occurrence number, and is deleted the midnight after it is over - unless you [keep it](#keeping-an-event-after-its-date).
 
 ## Events that span several days
 
@@ -29,6 +29,39 @@ A one-time event can be given a **Time** - the concert at 20:00, the flight at 0
 - The sensor carries `time` and `end_time` as attributes, and the [CSV](../import-csv/) as two columns of the same name.
 
 An end time needs a start time, and on a single-day event has to be after it; on a multi-day one it sits on the last day, so any time of that day is fine.
+
+## Keeping an event after its date
+
+Switch on **Keep after the date** and the event is not deleted when it is over. It then counts the other way: the days since. That is what a "days since" card needs - the day you moved in, the day you quit smoking.
+
+![The two fields on a one-time event's form: the Keep after the date switch and Days to keep](../../../assets/docs/one-time-keep-event.png)
+
+- **Days to keep** says how long it stays: the event is deleted that many days after it is over. Left empty, it stays until you delete it yourself. The number is only used while the switch is on.
+- The sensor counts on past zero: `-1` the day after, `-2` the day after that. The same number without the minus is the `days_since` attribute, which is only there once the event is over. `reminder_message` reads "Yesterday" and "12 days ago".
+- A [multi-day event](#events-that-span-several-days) counts from its **last** day, and the days to keep count from there too.
+- The **[dashboard card](../card/)** lists it as a past event - *12 days ago* - for as long as it is kept, whatever the card's own *Days in the past* says. A multi-day event is then one row, on its last day.
+- The **calendar entity** keeps it on its date, like any past entry.
+- The **[reminder blueprint](../blueprint/)** does not remind about it: its "days before" never match a negative count.
+- The [CSV](../import-csv/) carries both as the columns `keep_after` and `keep_days`.
+
+![The card listing four kept one-time events as past rows, from yesterday to 3 years ago, above the events still to come](../../../assets/docs/one-time-keep-event-card.png)
+
+The event can lie in the past when you create it. A Markdown card that counts up from it:
+
+```yaml
+type: markdown
+content: >
+  {% set event = 'sensor.annuals_one_time_moved_in' %}
+
+  ## {{ state_attr(event, 'full_name') }}
+
+  {% set days = state_attr(event, 'days_since') %}
+  {% if days is none %}
+  Not yet - {{ states(event) }} days to go
+  {% else %}
+  **{{ days }} days** since {{ state_attr(event, 'next_date') }}
+  {% endif %}
+```
 
 ## On Home Assistant's own cards
 
